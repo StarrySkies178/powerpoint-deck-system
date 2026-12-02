@@ -1,0 +1,124 @@
+{
+ "id": "H08-labelled-rows-mono",
+ "passed": true,
+ "standards": [
+  {
+   "check": "slide size",
+   "ok": true,
+   "detail": "ref [11.708, 8.28] in, got [11.708, 8.28] in"
+  },
+  {
+   "check": "title position",
+   "ok": true,
+   "detail": "ref left 2.15 top 0.61; got left 2.15 top 0.61 in"
+  },
+  {
+   "check": "title size",
+   "ok": true,
+   "detail": "ref 19.0 pt, got 19.0 pt"
+  },
+  {
+   "check": "title bold",
+   "ok": true,
+   "detail": "ref False, got False"
+  },
+  {
+   "check": "title colour",
+   "ok": true,
+   "detail": "ref #EEEEEE, got #EEEEEE (ΔE 0)"
+  },
+  {
+   "check": "title font",
+   "ok": true,
+   "detail": "ref Times New Roman, got Times New Roman"
+  },
+  {
+   "check": "body text size",
+   "ok": true,
+   "detail": "ref median 9.0 / min 6.0 pt; got 9.0 / 6.0 pt"
+  },
+  {
+   "check": "fonts",
+   "ok": true,
+   "detail": "ref ['Arial', 'Times New Roman'], got ['Arial', 'Times New Roman']"
+  },
+  {
+   "check": "Chinese font",
+   "ok": true,
+   "detail": "want ['Arial', 'Times New Roman'], got ['Arial', 'Times New Roman']"
+  },
+  {
+   "check": "body margins",
+   "ok": true,
+   "detail": "ref L 0.03 R 2.11; got L 0.03 R 2.11 in"
+  },
+  {
+   "check": "colours",
+   "ok": true,
+   "detail": "all colours in the reference palette"
+  }
+ ],
+ "layout": 0.98,
+ "visual": 0.98,
+ "n_std": 11,
+ "n_std_ok": 11,
+ "candidate": {
+  "size_in": [
+   11.708,
+   8.28
+  ],
+  "title": {
+   "text": "<Section Ghost>",
+   "left_in": 2.147,
+   "top_in": 0.613,
+   "box": [
+    2.097,
+    0.764,
+    7.5,
+    0.419
+   ],
+   "above": 0.593,
+   "pt": 19.0,
+   "bold": false,
+   "font": "Times New Roman",
+   "colour": "EEEEEE"
+  },
+  "body": {
+   "median_pt": 9.0,
+   "min_pt": 6.0
+  },
+  "margins": {
+   "left_in": 0.028,
+   "right_in": 2.111
+  },
+  "fonts": {
+   "latin": [
+    "Arial",
+    "Times New Roman"
+   ],
+   "ea": [
+    "Arial",
+    "Times New Roman"
+   ],
+   "cjk": true
+  },
+  "theme_colours": [
+   "002776",
+   "00A1DE",
+   "313131",
+   "575757",
+   "72C7E7",
+   "81BC00",
+   "8C8C8C",
+   "B4B4B4",
+   "DCDCDC",
+   "FFFFFF"
+  ],
+  "render_colours": [
+   "E4E4E4",
+   "CCCCCC",
+   "B4B4B4",
+   "9C9C9C"
+  ]
+ }
+}

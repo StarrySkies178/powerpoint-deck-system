@@ -1,0 +1,25 @@
+Reference: `Templates/Concept-graphics-mono.ppt`. Make this slide in the same style as that deck.
+
+The slide's text and numbers, read from the slide (top to bottom, left to right; ' / ' is a line break):
+
+"<Company Name>"
+"<Section Ghost>"
+"<Message>"
+"<TITLE>"
+"<Title>"
+"<Title>"
+"<label>"
+"<label>"
+"<label>"
+"<label>"
+"<label>"
+"<label>"
+"<label>"
+"<label>"
+"<label>"
+"<label>"
+"Last Modified: 2004兺06懍14粧  10:06 湰屃"
+"*	<footnote> / 	Source:	<source>"
+"CONFIDENTIAL"
+"26"
+"2004兺06懍14粧"

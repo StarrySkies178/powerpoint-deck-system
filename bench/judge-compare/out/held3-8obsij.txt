@@ -1,0 +1,2 @@
+NOT OK
+close mimic of pie and waterfall, but the added dashed connector lines run into the 47.0 and 18.2 labels (47.0 reads as -47.0)

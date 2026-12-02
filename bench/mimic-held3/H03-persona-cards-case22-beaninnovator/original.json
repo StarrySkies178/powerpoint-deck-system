@@ -1,0 +1,76 @@
+{
+ "size_in": [
+  13.333,
+  7.5
+ ],
+ "title": {
+  "text": "Genki Forest should keep on managing its original consumers who value both tasteand health, while targeting people who v",
+  "left_in": 0.423,
+  "top_in": 0.283,
+  "box": [
+   0.423,
+   0.283,
+   12.461,
+   0.816
+  ],
+  "above": 0.267,
+  "pt": 24.5,
+  "bold": true,
+  "font": "Arial",
+  "colour": "000000"
+ },
+ "body": {
+  "median_pt": 13.0,
+  "min_pt": 8.5
+ },
+ "margins": {
+  "left_in": 0.39,
+  "right_in": 0.415
+ },
+ "fonts": {
+  "latin": [
+   "Arial"
+  ],
+  "ea": [],
+  "cjk": false
+ },
+ "source": {
+  "pt": 8.5,
+  "top_in": 7.054
+ },
+ "theme_colours": [
+  "000000",
+  "0000FF",
+  "1F497D",
+  "4BACC6",
+  "4F81BD",
+  "800080",
+  "8064A2",
+  "9BBB59",
+  "C0504D",
+  "EEECE1",
+  "F79646",
+  "FFFFFF"
+ ],
+ "render_colours": [
+  "545454",
+  "6C6C6C",
+  "848484",
+  "9C240C",
+  "9C2424",
+  "9C9C9C",
+  "B42424",
+  "B4B4B4",
+  "CC240C",
+  "CC2424",
+  "CC3C24",
+  "CCCCCC",
+  "E4B4B4",
+  "E4CCCC",
+  "E4E4E4",
+  "FC8484",
+  "FCCCCC",
+  "FCE4E4",
+  "FCFCFC"
+ ]
+}

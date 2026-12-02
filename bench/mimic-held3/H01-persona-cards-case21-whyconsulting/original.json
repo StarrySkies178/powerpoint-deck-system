@@ -1,0 +1,78 @@
+{
+ "size_in": [
+  13.333,
+  7.5
+ ],
+ "title": {
+  "text": "There are 3 consumption trends, embodied by 4 types of Pagoda customers, andcustomer experience, convenience, proximity ",
+  "left_in": 0.4,
+  "top_in": 0.114,
+  "box": [
+   0.4,
+   0.114,
+   11.97,
+   0.811
+  ],
+  "above": 0,
+  "pt": 24.5,
+  "bold": false,
+  "font": "Arial",
+  "colour": "050506"
+ },
+ "body": {
+  "median_pt": 11.5,
+  "min_pt": 9.0
+ },
+ "margins": {
+  "left_in": 0.0,
+  "right_in": 0.3
+ },
+ "fonts": {
+  "latin": [
+   "Arial"
+  ],
+  "ea": [],
+  "cjk": false
+ },
+ "source": {
+  "pt": 7.5,
+  "top_in": 7.282
+ },
+ "theme_colours": [
+  "000000",
+  "0000FF",
+  "1F497D",
+  "4BACC6",
+  "4F81BD",
+  "800080",
+  "8064A2",
+  "9BBB59",
+  "C0504D",
+  "EEECE1",
+  "F79646",
+  "FFFFFF"
+ ],
+ "render_colours": [
+  "242424",
+  "3C2424",
+  "3C3C3C",
+  "543C24",
+  "543C3C",
+  "545454",
+  "6C6C6C",
+  "848484",
+  "9C849C",
+  "9C9C9C",
+  "9C9CB4",
+  "B4B4B4",
+  "CC0C0C",
+  "CCB4B4",
+  "CCB4CC",
+  "CCCCCC",
+  "E49C9C",
+  "E4CCCC",
+  "E4CCE4",
+  "E4E4E4",
+  "FCE4E4"
+ ]
+}

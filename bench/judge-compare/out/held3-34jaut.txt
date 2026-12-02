@@ -1,0 +1,2 @@
+NOT OK
+near-exact mimic, but the build keeps broken text in the Part II column: bullet marks printed over option letters (B, C, E), stray vertical lines through "What"/"Which" and the income figures, "A." split from its option

@@ -1,0 +1,2 @@
+OK
+Same look as the copy with the new content; table, header band and spacing intact, no overlaps, clipped text or leftover old-client items

@@ -1,0 +1,2 @@
+NOT OK
+matrix broken: large 45% Convenience cell dropped leaving Carol floating in white, Alice icon a clumsy white patch cutting its circle, and dashed profile boxes and divider lost

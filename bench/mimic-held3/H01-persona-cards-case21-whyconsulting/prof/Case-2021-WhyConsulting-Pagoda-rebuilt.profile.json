@@ -1,0 +1,134 @@
+{
+ "source": "Case-2021-WhyConsulting-Pagoda-rebuilt.pptx",
+ "size": [
+  13.333,
+  7.5
+ ],
+ "fonts": {
+  "latin": "Arial",
+  "body": "Arial",
+  "ea": null
+ },
+ "title": {
+  "text_top": 0.114,
+  "text_bottom": 1.33,
+  "align_to": "top",
+  "x": 0.4,
+  "y": 0.114,
+  "w": 12.62,
+  "h": 0.81,
+  "ins_t": 0.0,
+  "ins_b": 0.0,
+  "pt": 24.5,
+  "lines": 2,
+  "bold": false,
+  "colour": "050506",
+  "anchor": "t",
+  "sub": {
+   "colour": "B3080A",
+   "pt": 24.5
+  },
+  "band": null,
+  "rule": null
+ },
+ "crumb": null,
+ "body": {
+  "pt": 14.0,
+  "label_pt": 11.5,
+  "text": "050506"
+ },
+ "margins": {
+  "left": 0.37,
+  "right": 0.41,
+  "body_top": 1.43
+ },
+ "source_line": {
+  "x": 0.4,
+  "y": 7.27,
+  "pt": 7.0,
+  "colour": "3A393A"
+ },
+ "page": null,
+ "footer": null,
+ "roles": {
+  "main": "CA5C62",
+  "secondary": "C19081",
+  "accent": "CC0103",
+  "text": "050506",
+  "grey1": "817E81",
+  "grey2": "A7A7A9",
+  "grey3": "C0BEC1",
+  "grey4": "D9D4D4",
+  "panel": "F2F2F2",
+  "tint": "F2F2F2"
+ },
+ "colours_ranked": [
+  "CA5C62",
+  "C19081",
+  "CC0103",
+  "8C5356",
+  "BA2227",
+  "E2754E"
+ ],
+ "neutrals_ranked": [
+  "D9D4D4",
+  "F2F2F2",
+  "817E81",
+  "C0BEC1",
+  "A7A7A9",
+  "FCDCDF"
+ ],
+ "chart": {
+  "value_axis": false,
+  "gridlines": false,
+  "pt": 10.6
+ },
+ "table": {
+  "header_fill": null,
+  "header_text": null,
+  "body_fill": "CD0102",
+  "pt": null,
+  "header_rule": null,
+  "row_rule": null,
+  "header_bold": true,
+  "style": "bands"
+ },
+ "panel": null,
+ "theme": [
+  "000000",
+  "0000FF",
+  "1F497D",
+  "4BACC6",
+  "4F81BD",
+  "800080",
+  "8064A2",
+  "9BBB59",
+  "C0504D",
+  "EEECE1",
+  "F79646",
+  "FFFFFF"
+ ],
+ "variants": {
+  "dark_panel": {
+   "slide": 4,
+   "fill": "2C2B2D",
+   "x": 0.0,
+   "y": 0.0,
+   "w": 13.32,
+   "h": 7.48,
+   "title": {
+    "colour": "050405",
+    "bold": false,
+    "pt": 24.5,
+    "x": 0.4,
+    "y": 0.1,
+    "w": 12.51
+   },
+   "body": {
+    "colour": "181518",
+    "pt": 12.5,
+    "italic": null
+   }
+  }
+ }
+}

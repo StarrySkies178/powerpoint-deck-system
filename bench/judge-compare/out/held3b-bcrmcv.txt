@@ -1,0 +1,2 @@
+NOT OK
+same look with the new content, but the "Market Analysis" tab wraps onto a second line that runs into the red title band (Little Boat logo also kept from the old client)

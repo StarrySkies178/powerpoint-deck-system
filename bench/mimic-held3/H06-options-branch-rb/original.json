@@ -1,0 +1,79 @@
+{
+ "size_in": [
+  10.835,
+  7.5
+ ],
+ "title": {
+  "text": "投资方式…………",
+  "left_in": 5.515,
+  "top_in": 1.7,
+  "box": [
+   5.417,
+   1.509,
+   2.333,
+   1.083
+  ],
+  "above": 0,
+  "pt": 14.0,
+  "bold": true,
+  "font": "Arial",
+  "colour": "000000"
+ },
+ "body": {
+  "median_pt": 14.0,
+  "min_pt": 14.0
+ },
+ "margins": {
+  "left_in": 0.924,
+  "right_in": 1.085
+ },
+ "fonts": {
+  "latin": [
+   "Arial"
+  ],
+  "ea": [
+   "仿宋_GB2312"
+  ],
+  "cjk": true
+ },
+ "theme_colours": [
+  "000000",
+  "0000EE",
+  "0369A3",
+  "18A303",
+  "551A8B",
+  "8E03A3",
+  "A33E03",
+  "C9211E",
+  "C99C00",
+  "FFFFFF"
+ ],
+ "render_colours": [
+  "0C0C0C",
+  "0C8484",
+  "242424",
+  "3C3C3C",
+  "545454",
+  "6C6C6C",
+  "848484",
+  "9C9C9C",
+  "9CB4B4",
+  "9CB4CC",
+  "B4B4B4",
+  "B4CCCC",
+  "B4CCE4",
+  "CCCCCC",
+  "CCCCE4",
+  "CCE4E4",
+  "CCE4FC",
+  "E46C6C",
+  "E48484",
+  "E4E4E4",
+  "E4E4FC",
+  "FC8484",
+  "FC9C0C",
+  "FC9C9C",
+  "FCB40C",
+  "FCB424"
+ ]
+}

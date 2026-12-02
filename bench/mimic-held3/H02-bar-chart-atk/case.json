@@ -1,0 +1,48 @@
+{
+ "id": "H02-bar-chart-atk",
+ "deck": "AT-Kearney-charts",
+ "slide": 102,
+ "kind": "bar-chart",
+ "suite": "held-out",
+ "palette": "deck",
+ "floor": {
+  "layout": 0.503,
+  "visual": 0.606,
+  "others": [
+   39,
+   178,
+   162,
+   93,
+   45,
+   146,
+   187,
+   174
+  ],
+  "deck_colours": [
+   "242424",
+   "3C3C3C",
+   "545454",
+   "6C6C6C",
+   "6C843C",
+   "84846C",
+   "848484",
+   "9C0C0C",
+   "9C2424",
+   "9C9C84",
+   "9C9C9C",
+   "B43C3C",
+   "B45454",
+   "B49C9C",
+   "B4B49C",
+   "B4B4B4",
+   "CC8484",
+   "CC9C9C",
+   "CCCCCC",
+   "E4CCCC",
+   "E4E4CC",
+   "E4E4E4",
+   "FCE4E4"
+  ]
+ },
+ "skip_checks": []
+}

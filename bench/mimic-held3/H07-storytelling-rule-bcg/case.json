@@ -1,0 +1,35 @@
+{
+ "id": "H07-storytelling-rule-bcg",
+ "deck": "BCG-writing-clear-slides",
+ "slide": 51,
+ "kind": "storytelling-rule",
+ "suite": "held-out",
+ "palette": "deck",
+ "floor": {
+  "layout": 0.215,
+  "visual": 0.569,
+  "others": [
+   17,
+   34,
+   37,
+   12,
+   55,
+   16,
+   53,
+   18
+  ],
+  "deck_colours": [
+   "0C0C0C",
+   "242424",
+   "3C3C3C",
+   "545454",
+   "6C6C6C",
+   "848484",
+   "9C9C9C",
+   "B4B4B4",
+   "CCCCCC",
+   "E4E4E4"
+  ]
+ },
+ "skip_checks": []
+}

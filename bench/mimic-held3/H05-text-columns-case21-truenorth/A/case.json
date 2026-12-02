@@ -1,0 +1,52 @@
+{
+ "id": "H05-text-columns-case21-truenorth",
+ "deck": "Case-2021-TrueNorth-Xianfeng-rebuilt",
+ "slide": 33,
+ "kind": "text-columns",
+ "suite": "held-out",
+ "palette": "deck",
+ "floor": {
+  "layout": 0.512,
+  "visual": 0.612,
+  "others": [
+   20,
+   7,
+   22,
+   9,
+   10,
+   17,
+   29,
+   19
+  ],
+  "deck_colours": [
+   "0C0C54",
+   "0C2454",
+   "0C246C",
+   "0C9CFC",
+   "3C240C",
+   "3C3C54",
+   "543C24",
+   "545454",
+   "54546C",
+   "6C546C",
+   "6C6C6C",
+   "6C849C",
+   "6C84B4",
+   "846C3C",
+   "848484",
+   "84849C",
+   "84CCE4",
+   "9C9C9C",
+   "9C9CB4",
+   "B49C6C",
+   "B4B4B4",
+   "B4B4CC",
+   "CC9C6C",
+   "CCCCCC",
+   "CCCCE4",
+   "E4E4E4",
+   "FCFCFC"
+  ]
+ },
+ "skip_checks": []
+}

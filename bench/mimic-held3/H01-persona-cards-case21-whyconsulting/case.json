@@ -1,0 +1,46 @@
+{
+ "id": "H01-persona-cards-case21-whyconsulting",
+ "deck": "Case-2021-WhyConsulting-Pagoda-rebuilt",
+ "slide": 7,
+ "kind": "persona-cards",
+ "suite": "held-out",
+ "palette": "deck",
+ "floor": {
+  "layout": 0.75,
+  "visual": 0.647,
+  "others": [
+   15,
+   9,
+   11,
+   21,
+   2,
+   3,
+   13,
+   16
+  ],
+  "deck_colours": [
+   "242424",
+   "3C2424",
+   "3C3C3C",
+   "543C24",
+   "543C3C",
+   "545454",
+   "6C6C6C",
+   "848484",
+   "9C849C",
+   "9C9C9C",
+   "9C9CB4",
+   "B4B4B4",
+   "CC0C0C",
+   "CCB4B4",
+   "CCB4CC",
+   "CCCCCC",
+   "E49C9C",
+   "E4CCCC",
+   "E4CCE4",
+   "E4E4E4",
+   "FCE4E4"
+  ]
+ },
+ "skip_checks": []
+}

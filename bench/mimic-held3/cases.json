@@ -1,0 +1,92 @@
+[
+ {
+  "id": "H01-persona-cards-case21-whyconsulting",
+  "deck": "Case-2021-WhyConsulting-Pagoda-rebuilt",
+  "key": "case21-whyconsulting",
+  "slide": 7,
+  "object": "case21-whyconsulting-007",
+  "why": "native chart",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H02-bar-chart-atk",
+  "deck": "AT-Kearney-charts",
+  "key": "atk",
+  "slide": 102,
+  "object": "atk-102",
+  "why": "table",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H03-persona-cards-case22-beaninnovator",
+  "deck": "Case-2022-BeAnInnovator-GenkiForest-rebuilt",
+  "key": "case22-beaninnovator",
+  "slide": 7,
+  "object": "case22-beaninnovator-007",
+  "why": "connectors",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H04-timeline-case24-basil",
+  "deck": "Case-2024-BASIL-Taikang-rebuilt",
+  "key": "case24-basil",
+  "slide": 7,
+  "object": "case24-basil-007",
+  "why": "timeline",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H05-text-columns-case21-truenorth",
+  "deck": "Case-2021-TrueNorth-Xianfeng-rebuilt",
+  "key": "case21-truenorth",
+  "slide": 33,
+  "object": "case21-truenorth-033",
+  "why": "text-led",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H06-options-branch-rb",
+  "deck": "Roland-Berger-modules",
+  "key": "rb",
+  "slide": 116,
+  "object": "rb-116",
+  "why": "Chinese",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H07-storytelling-rule-bcg",
+  "deck": "BCG-writing-clear-slides",
+  "key": "bcg",
+  "slide": 51,
+  "object": "bcg-051",
+  "why": "random",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H08-labelled-rows-mono",
+  "deck": "Concept-graphics-mono",
+  "key": "mono",
+  "slide": 27,
+  "object": "mono-027",
+  "why": "random",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H09-converge-case-littleboat-gree",
+  "deck": "Case-2017-LittleBoat-GREE-digital",
+  "key": "case-littleboat-gree",
+  "slide": 13,
+  "object": "case-littleboat-gree-013",
+  "why": "random",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H10-before-after-bp",
+  "deck": "BearingPoint-diagrams",
+  "key": "bp",
+  "slide": 38,
+  "object": "bp-038",
+  "why": "random",
+  "original_from": "LibreOffice render, real fonts"
+ }
+]

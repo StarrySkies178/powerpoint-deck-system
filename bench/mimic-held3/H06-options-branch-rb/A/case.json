@@ -1,0 +1,47 @@
+{
+ "id": "H06-options-branch-rb",
+ "deck": "Roland-Berger-modules",
+ "slide": 116,
+ "kind": "options-branch",
+ "suite": "held-out",
+ "palette": "deck",
+ "floor": {
+  "layout": 0.392,
+  "visual": 0.617,
+  "others": [
+   425,
+   386,
+   312,
+   284,
+   374,
+   157,
+   6,
+   390
+  ],
+  "deck_colours": [
+   "0C0C0C",
+   "242424",
+   "3C3C3C",
+   "545454",
+   "6C6C6C",
+   "848484",
+   "9C9C9C",
+   "B4B4B4",
+   "B4CCCC",
+   "B4CCE4",
+   "CCCCCC",
+   "CCE4E4",
+   "CCE4FC",
+   "E46C6C",
+   "E48484",
+   "E4E4E4",
+   "E4E4FC",
+   "FC8484",
+   "FC9C0C",
+   "FC9C9C",
+   "FCB40C",
+   "FCB424"
+  ]
+ },
+ "skip_checks": []
+}

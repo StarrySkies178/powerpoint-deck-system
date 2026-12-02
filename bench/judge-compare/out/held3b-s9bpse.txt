@@ -1,0 +1,2 @@
+NOT OK
+same look with the new content, but labels overlap (52.3 on the pie edge, -12.4 and 11.2 on connector lines, 10.8 on a bar) and the old "140" total and bar heights are left over

@@ -1,0 +1,134 @@
+{
+ "id": "H09-converge-case-littleboat-gree",
+ "passed": true,
+ "standards": [
+  {
+   "check": "slide size",
+   "ok": true,
+   "detail": "ref [18.903, 14.181] in, got [18.903, 14.181] in"
+  },
+  {
+   "check": "title position",
+   "ok": true,
+   "detail": "ref left 0.69 top 0.87; got left 0.69 top 0.86 in"
+  },
+  {
+   "check": "title size",
+   "ok": true,
+   "detail": "ref 35.0 pt, got 35.0 pt"
+  },
+  {
+   "check": "title bold",
+   "ok": true,
+   "detail": "ref True, got True"
+  },
+  {
+   "check": "title colour",
+   "ok": true,
+   "detail": "ref #FFFFFF, got #FFFFFF (ΔE 0)"
+  },
+  {
+   "check": "title font",
+   "ok": true,
+   "detail": "ref Arial, got Arial"
+  },
+  {
+   "check": "body text size",
+   "ok": true,
+   "detail": "ref median 29.0 / min 24.0 pt; got 29.0 / 24.0 pt"
+  },
+  {
+   "check": "fonts",
+   "ok": true,
+   "detail": "ref ['Arial', 'Arial MT', 'Calibri'], got ['Arial', 'Arial MT', 'Calibri']"
+  },
+  {
+   "check": "body margins",
+   "ok": true,
+   "detail": "ref L 0.62 R 0.15; got L 0.62 R 0.15 in"
+  },
+  {
+   "check": "colours",
+   "ok": true,
+   "detail": "all colours in the reference palette"
+  },
+  {
+   "check": "source line",
+   "ok": true,
+   "detail": "ref 20.0 pt at 13.65 in; got 20.0 pt at 13.65 in"
+  }
+ ],
+ "layout": 1.0,
+ "visual": 0.99,
+ "n_std": 11,
+ "n_std_ok": 11,
+ "candidate": {
+  "size_in": [
+   18.903,
+   14.181
+  ],
+  "title": {
+   "text": "Strategy 1: integrate resources from online and offline channels, implement omni-channel strategy; Emphasize on building",
+   "left_in": 0.691,
+   "top_in": 0.857,
+   "box": [
+    0.691,
+    0.713,
+    17.518,
+    1.196
+   ],
+   "above": 0.539,
+   "pt": 35.0,
+   "bold": true,
+   "font": "Arial",
+   "colour": "FFFFFF"
+  },
+  "body": {
+   "median_pt": 29.0,
+   "min_pt": 24.0
+  },
+  "margins": {
+   "left_in": 0.623,
+   "right_in": 0.148
+  },
+  "fonts": {
+   "latin": [
+    "Arial",
+    "Arial MT",
+    "Calibri"
+   ],
+   "ea": [],
+   "cjk": false
+  },
+  "source": {
+   "pt": 20.0,
+   "top_in": 13.655
+  },
+  "theme_colours": [
+   "000000",
+   "0000FF",
+   "1F497D",
+   "4BACC6",
+   "4F81BD",
+   "800080",
+   "8064A2",
+   "9BBB59",
+   "C0504D",
+   "EEECE1",
+   "F79646",
+   "FFFFFF"
+  ],
+  "render_colours": [
+   "CC0C0C",
+   "CCCCCC",
+   "E4E4E4",
+   "B40C0C",
+   "B4B4B4",
+   "9C9C9C",
+   "848484",
+   "545454",
+   "E48484",
+   "FCE4E4"
+  ]
+ }
+}

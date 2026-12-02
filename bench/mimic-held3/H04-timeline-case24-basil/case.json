@@ -1,0 +1,46 @@
+{
+ "id": "H04-timeline-case24-basil",
+ "deck": "Case-2024-BASIL-Taikang-rebuilt",
+ "slide": 7,
+ "kind": "timeline",
+ "suite": "held-out",
+ "palette": "deck",
+ "floor": {
+  "layout": 0.631,
+  "visual": 0.664,
+  "others": [
+   10,
+   4,
+   11,
+   14,
+   2,
+   12,
+   9,
+   3
+  ],
+  "deck_colours": [
+   "6C6C6C",
+   "848484",
+   "9C9C9C",
+   "B40C0C",
+   "B4240C",
+   "B42424",
+   "B4B49C",
+   "B4B4B4",
+   "B4CCCC",
+   "B4E4E4",
+   "CC2424",
+   "CCB4B4",
+   "CCCCB4",
+   "CCCCCC",
+   "CCCCE4",
+   "CCE4E4",
+   "E49C9C",
+   "E4CCCC",
+   "E4E4E4",
+   "E4E4FC",
+   "FCE4E4"
+  ]
+ },
+ "skip_checks": []
+}

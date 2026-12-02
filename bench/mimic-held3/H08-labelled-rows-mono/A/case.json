@@ -1,0 +1,32 @@
+{
+ "id": "H08-labelled-rows-mono",
+ "deck": "Concept-graphics-mono",
+ "slide": 27,
+ "kind": "labelled-rows",
+ "suite": "held-out",
+ "palette": "deck",
+ "floor": {
+  "layout": 0.509,
+  "visual": 0.745,
+  "others": [
+   171,
+   127,
+   184,
+   75,
+   78,
+   55,
+   20,
+   18
+  ],
+  "deck_colours": [
+   "545454",
+   "6C6C6C",
+   "848484",
+   "9C9C9C",
+   "B4B4B4",
+   "CCCCCC",
+   "E4E4E4"
+  ]
+ },
+ "skip_checks": []
+}

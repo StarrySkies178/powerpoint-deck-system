@@ -1,0 +1,131 @@
+{
+ "id": "H01-persona-cards-case21-whyconsulting",
+ "passed": true,
+ "standards": [
+  {
+   "check": "slide size",
+   "ok": true,
+   "detail": "ref [13.333, 7.5] in, got [13.333, 7.5] in"
+  },
+  {
+   "check": "title position",
+   "ok": true,
+   "detail": "ref left 0.40 top 0.21; got left 0.40 top 0.21 in"
+  },
+  {
+   "check": "title size",
+   "ok": true,
+   "detail": "ref 24.5 pt, got 24.5 pt"
+  },
+  {
+   "check": "title bold",
+   "ok": true,
+   "detail": "ref False, got False"
+  },
+  {
+   "check": "title colour",
+   "ok": true,
+   "detail": "ref #050506, got #050506 (ΔE 0)"
+  },
+  {
+   "check": "title font",
+   "ok": true,
+   "detail": "ref Arial, got Arial"
+  },
+  {
+   "check": "body text size",
+   "ok": true,
+   "detail": "ref median 11.5 / min 9.0 pt; got 11.5 / 9.0 pt"
+  },
+  {
+   "check": "fonts",
+   "ok": true,
+   "detail": "ref ['Arial'], got ['Arial']"
+  },
+  {
+   "check": "body margins",
+   "ok": true,
+   "detail": "ref L 0.00 R 0.30; got L 0.00 R 0.30 in"
+  },
+  {
+   "check": "colours",
+   "ok": true,
+   "detail": "all colours in the reference palette"
+  },
+  {
+   "check": "source line",
+   "ok": true,
+   "detail": "ref 7.5 pt at 7.28 in; got 7.5 pt at 7.28 in"
+  }
+ ],
+ "layout": 0.76,
+ "visual": 0.97,
+ "n_std": 11,
+ "n_std_ok": 11,
+ "candidate": {
+  "size_in": [
+   13.333,
+   7.5
+  ],
+  "title": {
+   "text": "There are 3 consumption trends, embodied by 4 types of Pagoda customers, andcustomer experience, convenience, proximity ",
+   "left_in": 0.4,
+   "top_in": 0.208,
+   "box": [
+    0.4,
+    0.114,
+    12.62,
+    0.877
+   ],
+   "above": 0,
+   "pt": 24.5,
+   "bold": false,
+   "font": "Arial",
+   "colour": "050506"
+  },
+  "body": {
+   "median_pt": 11.5,
+   "min_pt": 9.0
+  },
+  "margins": {
+   "left_in": 0.0,
+   "right_in": 0.3
+  },
+  "fonts": {
+   "latin": [
+    "Arial"
+   ],
+   "ea": [],
+   "cjk": false
+  },
+  "source": {
+   "pt": 7.5,
+   "top_in": 7.282
+  },
+  "theme_colours": [
+   "00A1DE",
+   "050506",
+   "72C7E7",
+   "817E81",
+   "A7A7A9",
+   "C0BEC1",
+   "C19081",
+   "CA5C62",
+   "CC0103",
+   "D9D4D4",
+   "FFFFFF"
+  ],
+  "render_colours": [
+   "E4E4E4",
+   "B4B4B4",
+   "CCCCCC",
+   "9C9C9C",
+   "848484",
+   "6C6C6C",
+   "FCE4E4",
+   "E4CCCC",
+   "545454",
+   "3C3C3C"
+  ]
+ }
+}

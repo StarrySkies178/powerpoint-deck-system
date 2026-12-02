@@ -1,0 +1,2 @@
+OK
+same look with the new content (chevron rows, shadowed boxes, footnote, footer kept); four rows fill the space, no overlap, clipping or old-client leftovers, only boxes slightly taller than the chevrons

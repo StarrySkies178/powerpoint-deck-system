@@ -1,0 +1,130 @@
+{
+ "id": "H04-timeline-case24-basil",
+ "passed": true,
+ "standards": [
+  {
+   "check": "slide size",
+   "ok": true,
+   "detail": "ref [13.333, 7.5] in, got [13.333, 7.5] in"
+  },
+  {
+   "check": "title position",
+   "ok": true,
+   "detail": "ref left 0.30 top 0.35; got left 0.30 top 0.35 in"
+  },
+  {
+   "check": "title size",
+   "ok": true,
+   "detail": "ref 21.5 pt, got 21.5 pt"
+  },
+  {
+   "check": "title bold",
+   "ok": true,
+   "detail": "ref False, got False"
+  },
+  {
+   "check": "title colour",
+   "ok": true,
+   "detail": "ref #020204, got #020204 (ΔE 0)"
+  },
+  {
+   "check": "title font",
+   "ok": true,
+   "detail": "ref Arial, got Arial"
+  },
+  {
+   "check": "body text size",
+   "ok": true,
+   "detail": "ref median 13.5 / min 11.5 pt; got 13.5 / 11.5 pt"
+  },
+  {
+   "check": "fonts",
+   "ok": true,
+   "detail": "ref ['Arial'], got ['Arial']"
+  },
+  {
+   "check": "body margins",
+   "ok": true,
+   "detail": "ref L 0.23 R 0.31; got L 0.23 R 0.31 in"
+  },
+  {
+   "check": "colours",
+   "ok": true,
+   "detail": "all colours in the reference palette"
+  },
+  {
+   "check": "source line",
+   "ok": true,
+   "detail": "ref 10.0 pt at 7.20 in; got 10.0 pt at 7.20 in"
+  }
+ ],
+ "layout": 0.93,
+ "visual": 0.94,
+ "n_std": 11,
+ "n_std_ok": 11,
+ "candidate": {
+  "size_in": [
+   13.333,
+   7.5
+  ],
+  "title": {
+   "text": "Increased willingness of HK residents to live in Guangdong eldercare communities, adequateunits to accommodate them and ",
+   "left_in": 0.296,
+   "top_in": 0.354,
+   "box": [
+    0.296,
+    0.27,
+    12.95,
+    0.775
+   ],
+   "above": 0.25,
+   "pt": 21.5,
+   "bold": false,
+   "font": "Arial",
+   "colour": "020204"
+  },
+  "body": {
+   "median_pt": 13.5,
+   "min_pt": 11.5
+  },
+  "margins": {
+   "left_in": 0.231,
+   "right_in": 0.306
+  },
+  "fonts": {
+   "latin": [
+    "Arial"
+   ],
+   "ea": [],
+   "cjk": false
+  },
+  "source": {
+   "pt": 10.0,
+   "top_in": 7.196
+  },
+  "theme_colours": [
+   "002776",
+   "00A1DE",
+   "313131",
+   "575757",
+   "72C7E7",
+   "81BC00",
+   "8C8C8C",
+   "B4B4B4",
+   "DCDCDC",
+   "FFFFFF"
+  ],
+  "render_colours": [
+   "B4B4B4",
+   "E4E4E4",
+   "CCCCCC",
+   "9C9C9C",
+   "848484",
+   "6C0C0C",
+   "E4CCCC",
+   "CC2424",
+   "CC240C",
+   "6C6C6C"
+  ]
+ }
+}

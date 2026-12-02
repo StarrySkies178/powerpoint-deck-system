@@ -1,0 +1,82 @@
+{
+ "size_in": [
+  18.903,
+  14.181
+ ],
+ "title": {
+  "text": "Strategy1:integrateresourcesfrom onlineandofflinechannels,implement omni-channelstrategy;EmphasizeonbuildingO2M system",
+  "left_in": 0.691,
+  "top_in": 0.726,
+  "box": [
+   0.691,
+   0.712,
+   17.518,
+   1.196
+  ],
+  "above": 0.539,
+  "pt": 35.0,
+  "bold": true,
+  "font": "Arial",
+  "colour": "FFFFFF"
+ },
+ "body": {
+  "median_pt": 29.0,
+  "min_pt": 24.0
+ },
+ "margins": {
+  "left_in": 0.623,
+  "right_in": 0.148
+ },
+ "fonts": {
+  "latin": [
+   "Arial",
+   "Arial MT",
+   "Calibri"
+  ],
+  "ea": [],
+  "cjk": false
+ },
+ "source": {
+  "pt": 20.0,
+  "top_in": 13.655
+ },
+ "theme_colours": [
+  "000000",
+  "0000FF",
+  "1F497D",
+  "4BACC6",
+  "4F81BD",
+  "800080",
+  "8064A2",
+  "9BBB59",
+  "C0504D",
+  "EEECE1",
+  "F79646",
+  "FFFFFF"
+ ],
+ "render_colours": [
+  "0C0C0C",
+  "242424",
+  "3C3C3C",
+  "545454",
+  "54546C",
+  "6C6C6C",
+  "6C6C84",
+  "848484",
+  "9C9C9C",
+  "9C9CB4",
+  "9CCCE4",
+  "B40C0C",
+  "B42424",
+  "B4B4B4",
+  "B4FCFC",
+  "CC0C0C",
+  "CC3C3C",
+  "CCCCCC",
+  "E46C6C",
+  "E48484",
+  "E4B4B4",
+  "E4E4E4",
+  "FCE4E4"
+ ]
+}

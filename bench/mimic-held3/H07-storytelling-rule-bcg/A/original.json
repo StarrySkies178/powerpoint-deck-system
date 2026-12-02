@@ -1,0 +1,63 @@
+{
+ "size_in": [
+  10.83,
+  7.5
+ ],
+ "title": {
+  "text": "RECOMMENDED  FORMAT  FOR  TABLES  AND  BOXES",
+  "left_in": 1.311,
+  "top_in": 0.714,
+  "box": [
+   1.262,
+   0.694,
+   8.314,
+   0.773
+  ],
+  "above": 0,
+  "pt": 22.0,
+  "bold": true,
+  "font": "Arial",
+  "colour": "000000"
+ },
+ "body": {
+  "median_pt": 15.0,
+  "min_pt": 15.0
+ },
+ "margins": {
+  "left_in": 1.313,
+  "right_in": 1.32
+ },
+ "fonts": {
+  "latin": [
+   "Arial"
+  ],
+  "ea": [],
+  "cjk": false
+ },
+ "theme_colours": [
+  "000000",
+  "0000EE",
+  "0369A3",
+  "18A303",
+  "551A8B",
+  "8E03A3",
+  "A33E03",
+  "C9211E",
+  "C99C00",
+  "FFFFFF"
+ ],
+ "render_colours": [
+  "0C0C0C",
+  "242424",
+  "3C3C3C",
+  "545454",
+  "6C6C6C",
+  "848484",
+  "9C9C9C",
+  "B4B4B4",
+  "CCCC9C",
+  "CCCCCC",
+  "E4E4E4",
+  "FCFCB4"
+ ]
+}

@@ -1,0 +1,2 @@
+NOT OK
+same look with the new content, but text is broken: the ampersand overlaps "energy" in Bob's KPC, "shops" wraps loose below the Channels line, and the "% of 521 respondents" legend is garbled

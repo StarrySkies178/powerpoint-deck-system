@@ -1,0 +1,48 @@
+{
+ "id": "H09-converge-case-littleboat-gree",
+ "deck": "Case-2017-LittleBoat-GREE-digital",
+ "slide": 13,
+ "kind": "converge",
+ "suite": "held-out",
+ "palette": "deck",
+ "floor": {
+  "layout": 0.686,
+  "visual": 0.633,
+  "others": [
+   6,
+   18,
+   15,
+   16,
+   4,
+   5,
+   11,
+   8
+  ],
+  "deck_colours": [
+   "0C0C0C",
+   "242424",
+   "3C3C3C",
+   "545454",
+   "54546C",
+   "6C6C6C",
+   "6C6C84",
+   "848484",
+   "9C9C9C",
+   "9C9CB4",
+   "9CCCE4",
+   "B40C0C",
+   "B42424",
+   "B4B4B4",
+   "B4FCFC",
+   "CC0C0C",
+   "CC3C3C",
+   "CCCCCC",
+   "E46C6C",
+   "E48484",
+   "E4B4B4",
+   "E4E4E4",
+   "FCE4E4"
+  ]
+ },
+ "skip_checks": []
+}

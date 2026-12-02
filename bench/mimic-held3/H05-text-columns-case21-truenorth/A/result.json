@@ -1,0 +1,127 @@
+{
+ "id": "H05-text-columns-case21-truenorth",
+ "passed": true,
+ "standards": [
+  {
+   "check": "slide size",
+   "ok": true,
+   "detail": "ref [13.333, 7.5] in, got [13.333, 7.5] in"
+  },
+  {
+   "check": "title position",
+   "ok": true,
+   "detail": "ref left 0.60 top 0.73; got left 0.61 top 0.70 in"
+  },
+  {
+   "check": "title size",
+   "ok": true,
+   "detail": "ref 25.5 pt, got 26.5 pt"
+  },
+  {
+   "check": "title bold",
+   "ok": true,
+   "detail": "ref True, got True"
+  },
+  {
+   "check": "title colour",
+   "ok": true,
+   "detail": "ref #070708, got #000000 (ΔE 2)"
+  },
+  {
+   "check": "title font",
+   "ok": true,
+   "detail": "ref Arial, got Arial"
+  },
+  {
+   "check": "body text size",
+   "ok": true,
+   "detail": "ref median 14.5 / min 10.0 pt; got 14.5 / 10.0 pt"
+  },
+  {
+   "check": "fonts",
+   "ok": true,
+   "detail": "ref ['Arial'], got ['Arial']"
+  },
+  {
+   "check": "body margins",
+   "ok": true,
+   "detail": "ref L 0.73 R 0.01; got L 0.77 R 0.01 in"
+  },
+  {
+   "check": "colours",
+   "ok": true,
+   "detail": "all colours in the reference palette"
+  },
+  {
+   "check": "source line",
+   "ok": true,
+   "detail": "ref 10.5 pt at 7.16 in; got 10.5 pt at 7.16 in"
+  }
+ ],
+ "layout": 0.99,
+ "visual": 0.96,
+ "n_std": 11,
+ "n_std_ok": 11,
+ "candidate": {
+  "size_in": [
+   13.333,
+   7.5
+  ],
+  "title": {
+   "text": "Consumer survey questionnaires",
+   "left_in": 0.61,
+   "top_in": 0.698,
+   "box": [
+    0.61,
+    0.52,
+    12.03,
+    0.943
+   ],
+   "above": 0,
+   "pt": 26.5,
+   "bold": true,
+   "font": "Arial",
+   "colour": "000000"
+  },
+  "body": {
+   "median_pt": 14.5,
+   "min_pt": 10.0
+  },
+  "margins": {
+   "left_in": 0.767,
+   "right_in": 0.008
+  },
+  "fonts": {
+   "latin": [
+    "Arial"
+   ],
+   "ea": [],
+   "cjk": false
+  },
+  "source": {
+   "pt": 10.5,
+   "top_in": 7.16
+  },
+  "theme_colours": [
+   "00A1DE",
+   "031F63",
+   "2D2D2E",
+   "61B6E5",
+   "6F6774",
+   "72C7E7",
+   "758397",
+   "788DB4",
+   "B1ACB0",
+   "BBC0CE",
+   "FFFFFF"
+  ],
+  "render_colours": [
+   "CCCCCC",
+   "B4B4B4",
+   "E4E4E4",
+   "9C9C9C",
+   "848484",
+   "6C6C6C"
+  ]
+ }
+}

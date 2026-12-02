@@ -1,0 +1,2 @@
+NOT OK
+near-identical mimic, but the source line is cut off at the bottom edge and the first arrow still has overlapping "rate in community" text

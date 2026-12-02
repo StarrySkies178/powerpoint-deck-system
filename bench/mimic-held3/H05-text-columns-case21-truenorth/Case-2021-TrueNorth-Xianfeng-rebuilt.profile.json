@@ -1,0 +1,145 @@
+{
+ "source": "Case-2021-TrueNorth-Xianfeng-rebuilt.pptx",
+ "size": [
+  13.333,
+  7.5
+ ],
+ "fonts": {
+  "latin": "Arial",
+  "body": "Arial",
+  "ea": null
+ },
+ "title": {
+  "text_top": 0.52,
+  "text_bottom": 1.42,
+  "align_to": "top",
+  "x": 0.61,
+  "y": 0.52,
+  "w": 12.03,
+  "h": 0.45,
+  "ins_t": 0.0,
+  "ins_b": 0.0,
+  "pt": 26.5,
+  "lines": 1,
+  "bold": true,
+  "colour": "000000",
+  "anchor": "t",
+  "sub": {
+   "colour": "FFFFFF",
+   "pt": 26.0
+  },
+  "band": null,
+  "rule": null
+ },
+ "crumb": null,
+ "body": {
+  "pt": 14.0,
+  "label_pt": 12.5,
+  "text": "2D2D2E"
+ },
+ "margins": {
+  "left": 0.58,
+  "right": 0.32,
+  "body_top": 1.14
+ },
+ "source_line": {
+  "x": 0.59,
+  "y": 7.16,
+  "pt": 10.5,
+  "colour": "2F2F30"
+ },
+ "page": null,
+ "footer": null,
+ "roles": {
+  "main": "031F63",
+  "secondary": "788DB4",
+  "accent": "61B6E5",
+  "text": "2D2D2E",
+  "grey1": "6F6774",
+  "grey2": "758397",
+  "grey3": "B1ACB0",
+  "grey4": "BBC0CE",
+  "panel": "E7E7ED",
+  "tint": "EFF5CB"
+ },
+ "colours_ranked": [
+  "031F63",
+  "788DB4",
+  "61B6E5",
+  "AC8B62",
+  "3D4C77",
+  "A8C227"
+ ],
+ "neutrals_ranked": [
+  "DAD3D0",
+  "B1ACB0",
+  "6F6774",
+  "E7E7ED",
+  "758397",
+  "BBC0CE"
+ ],
+ "chart": {
+  "value_axis": false,
+  "gridlines": false,
+  "pt": 11.5
+ },
+ "table": {
+  "header_fill": null,
+  "header_text": null,
+  "body_fill": null,
+  "pt": null,
+  "header_rule": null,
+  "row_rule": null,
+  "header_bold": true,
+  "style": "bands"
+ },
+ "panel": {
+  "chip": "rect",
+  "fill": null,
+  "text": "929AA6",
+  "size": 0.19,
+  "chip_pt": 12.0,
+  "pt": 14.0,
+  "bold": false,
+  "colour": "040105",
+  "rule": null,
+  "n": 3
+ },
+ "theme": [
+  "000000",
+  "0000FF",
+  "1F497D",
+  "4BACC6",
+  "4F81BD",
+  "800080",
+  "8064A2",
+  "9BBB59",
+  "C0504D",
+  "EEECE1",
+  "F79646",
+  "FFFFFF"
+ ],
+ "variants": {
+  "dark_panel": {
+   "slide": 3,
+   "fill": "6F6774",
+   "x": 2.56,
+   "y": 0.33,
+   "w": 7.09,
+   "h": 7.15,
+   "title": {
+    "colour": "FFFFFF",
+    "bold": true,
+    "pt": 37.0,
+    "x": 5.9,
+    "y": 0.77,
+    "w": 1.82
+   },
+   "body": {
+    "colour": "FFFFFF",
+    "pt": 25.0,
+    "italic": null
+   }
+  }
+ }
+}

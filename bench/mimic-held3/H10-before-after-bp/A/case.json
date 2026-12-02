@@ -1,0 +1,46 @@
+{
+ "id": "H10-before-after-bp",
+ "deck": "BearingPoint-diagrams",
+ "slide": 38,
+ "kind": "before-after",
+ "suite": "held-out",
+ "palette": "deck",
+ "floor": {
+  "layout": 0.463,
+  "visual": 0.633,
+  "others": [
+   168,
+   112,
+   114,
+   28,
+   18,
+   98,
+   123,
+   100
+  ],
+  "deck_colours": [
+   "0C0C0C",
+   "6C6C6C",
+   "848484",
+   "9C8484",
+   "9C9C84",
+   "9C9C9C",
+   "9C9CE4",
+   "B49C9C",
+   "B4B4B4",
+   "B4B4E4",
+   "B4B4FC",
+   "CC9C54",
+   "CC9C6C",
+   "CCCCCC",
+   "CCCCE4",
+   "CCCCFC",
+   "E4E4CC",
+   "E4E4E4",
+   "E4E4FC",
+   "FCE4E4",
+   "FCFCCC"
+  ]
+ },
+ "skip_checks": []
+}

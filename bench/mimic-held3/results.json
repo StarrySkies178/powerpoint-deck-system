@@ -1,0 +1,149 @@
+{
+ "H01-persona-cards-case21-whyconsulting": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 0.9391,
+  "floor": 0.75,
+  "std": "11/11"
+ },
+ "H02-bar-chart-atk": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [
+   "(b) one-line label wrapped onto 2 lines: 'Chart 1 title'"
+  ],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 0.9742,
+  "floor": 0.503,
+  "std": "8/10"
+ },
+ "H03-persona-cards-case22-beaninnovator": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [
+   "(g) 15 of the original's 16 connector lines are missing"
+  ],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 0.7611,
+  "floor": 0.734,
+  "std": "11/11"
+ },
+ "H04-timeline-case24-basil": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 0.975,
+  "floor": 0.631,
+  "std": "11/11"
+ },
+ "H05-text-columns-case21-truenorth": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 0.9934,
+  "floor": 0.512,
+  "std": "11/11"
+ },
+ "H06-options-branch-rb": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 1.0,
+  "floor": 0.392,
+  "std": "11/11"
+ },
+ "H07-storytelling-rule-bcg": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 1.0,
+  "floor": 0.215,
+  "std": "9/10"
+ },
+ "H08-labelled-rows-mono": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [
+   "(a) text overlaps: '<label>' and '<label>'",
+   "(a) text overlaps: '<label>' and '<label>'",
+   "(a) text overlaps: '<label>' and '<label>'",
+   "(a) text overlaps: '<label>' and '<label>'",
+   "(a) text overlaps: '<label>' and '<label>'",
+   "(h?) 2 run(s) in Arial where the original has Times New Roman, e.g. '06' (a note: does not fail the check)"
+  ],
+  "B": "built",
+  "handover_B": [
+   "(a) text overlaps: 'Net' and 'Net'",
+   "(a) text overlaps: 'TVPI*' and 'TVPI*'",
+   "(a) text overlaps: 'above' and 'above'",
+   "(a) text overlaps: '2.0x' and '2.0x'",
+   "(a) text overlaps: 'across' and 'across'",
+   "(a) text overlaps: 'the' and 'the'",
+   "(a) text overlaps: 'last' and 'last'",
+   "(a) text overlaps: 'two' and 'two'",
+   "(a) text overlaps: 'funds' and 'funds'",
+   "(a) text overlaps: 'Same' and 'Same'",
+   "(a) text overlaps: 'three' and 'three'",
+   "(a) text overlaps: 'lead' and 'lead'",
+   "(a) text overlaps: 'partners' and 'partners'",
+   "(a) text overlaps: 'for' and 'for'",
+   "(a) text overlaps: 'least' and 'least'",
+   "(a) text overlaps: 'eight' and 'eight'",
+   "(a) text overlaps: 'years' and 'years'",
+   "(a) text overlaps: 'Early-stage' and 'Early-stage'",
+   "(a) text overlaps: 'focus,' and 'focus,'",
+   "(a) text overlaps: '60%' and '60%'",
+   "(a) text overlaps: 'capital' and 'capital'",
+   "(a) text overlaps: 'Series' and 'Series'",
+   "(a) text overlaps: 'Management' and 'Management'",
+   "(a) text overlaps: 'fee' and 'fee'",
+   "(a) text overlaps: 'or' and 'or'",
+   "(a) text overlaps: 'below' and 'below'",
+   "(a) text overlaps: '2.0%,' and '2.0%,'",
+   "(a) text overlaps: 'carry' and 'carry'",
+   "(a) text overlaps: '20%' and '20%'"
+  ],
+  "layout_raw": 0.9898,
+  "floor": 0.509,
+  "std": "11/11"
+ },
+ "H09-converge-case-littleboat-gree": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [
+   "(b) one-line label wrapped onto 2 lines: 'Market Analysis'",
+   "(h?) 3 run(s) in Calibri where the original has Arial MT, e.g. 'in' (a note: does not fail the check)",
+   "(h?) 12 run(s) in Calibri where the original has Arial, e.g. 'and' (a note: does not fail the check)"
+  ],
+  "B": "built",
+  "handover_B": [
+   "(b) one-line label wrapped onto 2 lines: 'Market Analysis'"
+  ],
+  "layout_raw": 1.0,
+  "floor": 0.686,
+  "std": "11/11"
+ },
+ "H10-before-after-bp": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 1.0,
+  "floor": 0.463,
+  "std": "9/9"
+ }
+}

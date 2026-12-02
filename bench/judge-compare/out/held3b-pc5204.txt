@@ -1,0 +1,2 @@
+NOT OK
+bar chart and three pie charts dropped, leaving labels over a white blank gap; leftover "community"/"Social Ser" fragments overlap the arrow and source line

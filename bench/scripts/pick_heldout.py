@@ -19,6 +19,9 @@ THE RULE (written before the run; the seed and the order below are part of it):
 SECOND SET (v2.114, rule fixed before any build of it): `--seed 20261202 --exclude bench/mimic-held/selection.json
 --out bench/mimic-held2`: the same rule with seed 20261202, and the ten slides of the first held-out set are left out
 of the pool as well (the ten C-case slides already are: their decks are excluded).
+
+THIRD SET (v2.136, fixed before any build of it): `--seed 20261203 --exclude bench/mimic-held/selection.json,bench/mimic-held2/selection.json
+--out bench/mimic-held3`: the same rule, seed 20261203, the twenty slides of the first two held-out sets left out as well.
 """
 import csv, json, os, random, re, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -26,7 +29,7 @@ SEED, N, PER_DECK = 20261124, 10, 2
 if "--seed" in sys.argv: SEED = int(sys.argv[sys.argv.index("--seed") + 1])
 EXCLUDE = set()
 if "--exclude" in sys.argv:
-    EXCLUDE = {o["id"] for o in json.load(open(sys.argv[sys.argv.index("--exclude") + 1], encoding="utf-8"))["slides"]}
+    EXCLUDE = {o["id"] for f_ in sys.argv[sys.argv.index("--exclude") + 1].split(",") for o in json.load(open(f_, encoding="utf-8"))["slides"]}
 OUT = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else os.path.join("bench", "mimic-held")
 C_DECKS = {"case19-polaris", "case19-ecluster", "case19-mindcraft", "case-truenorth-pola"}
 TEXT_TAGS = {"text-columns", "exec-summary-tree", "evidence-panels", "quotes", "case-study"}

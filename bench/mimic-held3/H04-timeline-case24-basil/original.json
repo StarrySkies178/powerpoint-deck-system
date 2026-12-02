@@ -1,0 +1,80 @@
+{
+ "size_in": [
+  13.333,
+  7.5
+ ],
+ "title": {
+  "text": "Increased willingness of HK residents to live in Guangdong eldercare communities, adequateunits to accommodate them and ",
+  "left_in": 0.296,
+  "top_in": 0.27,
+  "box": [
+   0.296,
+   0.27,
+   12.648,
+   0.775
+  ],
+  "above": 0.25,
+  "pt": 21.5,
+  "bold": false,
+  "font": "Arial",
+  "colour": "020204"
+ },
+ "body": {
+  "median_pt": 13.5,
+  "min_pt": 11.5
+ },
+ "margins": {
+  "left_in": 0.231,
+  "right_in": 0.306
+ },
+ "fonts": {
+  "latin": [
+   "Arial"
+  ],
+  "ea": [],
+  "cjk": false
+ },
+ "source": {
+  "pt": 10.0,
+  "top_in": 7.196
+ },
+ "theme_colours": [
+  "000000",
+  "0000FF",
+  "1F497D",
+  "4BACC6",
+  "4F81BD",
+  "800080",
+  "8064A2",
+  "9BBB59",
+  "C0504D",
+  "EEECE1",
+  "F79646",
+  "FFFFFF"
+ ],
+ "render_colours": [
+  "6C0C0C",
+  "6C6C6C",
+  "848484",
+  "9C9C9C",
+  "B40C0C",
+  "B4240C",
+  "B42424",
+  "B4B49C",
+  "B4B4B4",
+  "B4CCCC",
+  "B4E4E4",
+  "CC240C",
+  "CC2424",
+  "CCB4B4",
+  "CCCCB4",
+  "CCCCCC",
+  "CCCCE4",
+  "CCE4E4",
+  "E49C9C",
+  "E4CCCC",
+  "E4E4E4",
+  "E4E4FC",
+  "FCE4E4"
+ ]
+}

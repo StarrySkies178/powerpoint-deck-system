@@ -1,0 +1,2 @@
+NOT OK
+same look and no old-client leftovers, but text is broken: bullet marks print on top of letters (B•, C•, E•), a stray vertical line cuts through "Which"/"What" and the income ranges, and the income options sit out of line with their letters

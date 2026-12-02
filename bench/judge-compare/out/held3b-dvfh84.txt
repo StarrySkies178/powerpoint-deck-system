@@ -1,0 +1,2 @@
+OK
+same look with the new content, all text fits with no overlap or old-client leftovers; left column drops to one box, leaving a small gap below it

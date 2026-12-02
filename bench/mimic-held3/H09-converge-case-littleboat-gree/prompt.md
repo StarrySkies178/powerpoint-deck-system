@@ -1,0 +1,26 @@
+Reference: `Templates/Case-2017-LittleBoat-GREE-digital.pptx`. Make this slide in the same style as that deck.
+
+The slide's text and numbers, read from the slide (top to bottom, left to right; ' / ' is a line break):
+
+"Market Analysis"
+"Strategy 1: Omni-channel"
+"Strategy 2: Product intelligentization"
+"Strategy 1: integrate resources from online and offline channels, implement  omni-channel strategy; Emphasize on building O2M system"
+"operate official website  to build brand loyalty"
+"Omni-channel: combination of online and offline"
+"Offline channels"
+"O2O"
+"Have advantage in  purchase experience  and product display"
+"seek for in-depth  cooperation with Tmall  and implement omni-  channel strategy by using  its online payment & VR  technology"
+"Excellent  experience  &service"
+"Model"
+"communicate"
+"Omni-channel"
+"Convenience: online  payment;	Home  delivery service"
+"Convenience in  searching,  comparing and  purchasing"
+"offline costumer flow  connect to mobile-  experience at offline store  and purchase through  mobile end / online PC end customer  connect to mobile-enable  PC end consumers to pay  for products at mobile end  through QR code sharing  and App links."
+"Online channels"
+"O2M"
+"Model"
+"Mobile end plays a significant role in  combination of online and offline channels"
+"Source: Analysys Research, Little Boat Analysis"
