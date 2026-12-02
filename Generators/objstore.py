@@ -1038,6 +1038,39 @@ def _extend(obj, n, indices=None, strict=True):
     obj["id"] += f".x{n}"; obj["extend_mode"] = "ring-rebuilt" if circular else mode
     return _store(obj, f)
 
+def set_cell_style(obj, cells, like, which=0):
+    """v2.133: give table cells the look of another cell of the same table: its fill and its text colour, weight and
+    size (a highlighted day moving to another date, a status cell turning green). cells: [(row, col), ...];
+    like: (row, col) of the cell whose look they take, as the table is before this call; which: the table's index in
+    the object. Text stays as it is. Row and column count from 0, the header row included."""
+    obj = copy.deepcopy(obj); f = _frag(obj)
+    gfs = [g for g in f.iter(P + "graphicFrame") if g.find(".//a:tbl", NS) is not None]
+    if not gfs: raise ValueError("object has no table")
+    rows = gfs[which].find(".//a:tbl", NS).findall("a:tr", NS)
+    cell = lambda r, c: rows[r].findall("a:tc", NS)[c]
+    src = copy.deepcopy(cell(*like))
+    fill_tags = ("noFill", "solidFill", "gradFill", "blipFill", "pattFill", "grpFill")
+    s_fill = next((e for e in (src.find("a:tcPr", NS) if src.find("a:tcPr", NS) is not None else []) if etree.QName(e).localname in fill_tags), None)
+    s_rpr = src.find(".//a:r/a:rPr", NS) if src.find(".//a:r/a:rPr", NS) is not None else src.find(".//a:endParaRPr", NS)
+    for r, c in cells:
+        tc = cell(r, c); pr = tc.find("a:tcPr", NS)
+        if pr is None: pr = etree.SubElement(tc, A + "tcPr")
+        for e in [e for e in pr if etree.QName(e).localname in fill_tags]: pr.remove(e)
+        if s_fill is not None:   # the fill goes after the borders (lnL ... lnBlToTr), before the rest
+            after = [e for e in pr if etree.QName(e).localname.startswith("ln")]
+            (after[-1].addnext(copy.deepcopy(s_fill)) if after else pr.insert(0, copy.deepcopy(s_fill)))
+        if s_rpr is not None:
+            for rp in list(tc.iter(A + "rPr")) + list(tc.iter(A + "endParaRPr")):
+                for k in ("b", "sz", "i"):
+                    if s_rpr.get(k) is not None: rp.set(k, s_rpr.get(k))
+                    elif k in rp.attrib: del rp.attrib[k]
+                for e in [e for e in rp if etree.QName(e).localname in ("solidFill", "noFill")]: rp.remove(e)
+                sf = s_rpr.find("a:solidFill", NS)
+                if sf is not None:
+                    ln = rp.find("a:ln", NS)
+                    (ln.addnext(copy.deepcopy(sf)) if ln is not None else rp.insert(0, copy.deepcopy(sf)))
+    return _store(obj, f)
+
 def table_size(obj, rows=None, cols=None, which=0):
     """Resize a stored table: add rows/columns (copies of the last body row/column, emptied) or remove them.
     The table keeps its total width (columns re-divided) and grows/shrinks in height by row height."""
