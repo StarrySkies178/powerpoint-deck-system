@@ -15,10 +15,11 @@ OUT = "candidate.pptx"
 EMU = 914400
 
 frame = o.frame_object(DECK, 241, "rb")
+SW, SH = 9907588 / EMU, 6858000 / EMU
 # Same tool gap as build A (report.md): the frame's footer text and page number come with no position or format,
 # so only the logo (element 0) is placed; rule, separator, footer text and page number are left out.
-logo = o.element(frame, 0)
-o.place(OUT, 1, logo, tuple(v / EMU for v in logo["bbox"]), STORE, layer="back", colours="original", fonts="original")
+# v2.115 (fix F2): frame_object positions the footer and page number from the master, so the whole frame goes in
+o.place(OUT, 1, frame, (0, 0, SW, SH), STORE, layer="back", colours="original", fonts="original")
 
 obj = o.get(STORE, "rb-241")   # o.extend(obj, 5): tool gap, see report.md
 heads = ["Procurement", "Production", "Logistics", "Pricing"]

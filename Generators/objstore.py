@@ -395,28 +395,39 @@ def frame_object(deck_path, slide_no, deck_key="deck"):
     if mroot is not None and show(sroot) and show(lroot): own(mroot, mas, mrels)
     if lroot is not None and show(sroot): own(lroot, lay, lrels)
     frame = _frame_keys(z, order)
-    def ph_src(typ):
+    def ph_srcs(typ):   # v2.115: the layout's placeholder, then the master's: each property from the first that has it
+        out = []
         for root in (lroot, mroot):
             if root is None: continue
             for el in root.find(".//p:cSld/p:spTree", NS):
                 ph = el.find(".//p:nvPr/p:ph", NS)
-                if ph is not None and ph.get("type") == typ: return el
+                if ph is not None and ph.get("type") == typ: out.append(el); break
+        return out
     for el in sroot.find(".//p:cSld/p:spTree", NS):
         if el.tag not in SHAPE_TAGS: continue
         ph = el.find(".//p:nvPr/p:ph", NS)
         if ph is not None:
             if ph.get("type") not in FRAME_PH or not _text(el): continue
-            e = copy.deepcopy(el); src = ph_src(ph.get("type"))
+            e = copy.deepcopy(el); srcs = ph_srcs(ph.get("type"))
+            first = lambda path: next((x.find(path, NS) for x in srcs if x.find(path, NS) is not None and
+                                       (len(x.find(path, NS)) or len(x.find(path, NS).attrib))), None)
             sp = e.find("p:spPr", NS)
-            if sp.find("a:xfrm", NS) is None and src is not None and src.find("p:spPr/a:xfrm", NS) is not None:
-                sp.insert(0, copy.deepcopy(src.find("p:spPr/a:xfrm", NS)))
+            if sp.find("a:xfrm", NS) is None and first("p:spPr/a:xfrm") is not None:
+                sp.insert(0, copy.deepcopy(first("p:spPr/a:xfrm")))
+            if sp.find("a:prstGeom", NS) is None and sp.find("a:custGeom", NS) is None:   # a shape with geometry (lint, renderers)
+                g = etree.SubElement(sp, A + "prstGeom"); g.set("prst", "rect"); etree.SubElement(g, A + "avLst")
+                xf = sp.find("a:xfrm", NS)
+                if xf is not None: xf.addnext(g)
             tb = e.find("p:txBody", NS)
-            if src is not None and src.find("p:txBody/a:lstStyle", NS) is not None and tb is not None:
+            ls = first("p:txBody/a:lstStyle")
+            if ls is not None and tb is not None:
                 old = tb.find("a:lstStyle", NS)
-                if old is not None: tb.remove(old)
-                tb.insert(1, copy.deepcopy(src.find("p:txBody/a:lstStyle", NS)))
-                if src.find("p:txBody/a:bodyPr", NS) is not None and tb.find("a:bodyPr", NS) is not None and not len(tb.find("a:bodyPr", NS).attrib):
-                    tb.replace(tb.find("a:bodyPr", NS), copy.deepcopy(src.find("p:txBody/a:bodyPr", NS)))
+                if old is None or not len(old):
+                    if old is not None: tb.remove(old)
+                    tb.insert(1, copy.deepcopy(ls))
+            bp = first("p:txBody/a:bodyPr")
+            if bp is not None and tb is not None and tb.find("a:bodyPr", NS) is not None and not len(tb.find("a:bodyPr", NS).attrib):
+                tb.replace(tb.find("a:bodyPr", NS), copy.deepcopy(bp))
             e.find(".//p:nvPr", NS).remove(e.find(".//p:nvPr/p:ph", NS))
             picked.append((e, sname, srels)); continue
         bb = _xfrm(el)

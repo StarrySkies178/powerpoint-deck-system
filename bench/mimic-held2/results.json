@@ -60,7 +60,7 @@
   "handover_A": [],
   "B": "built",
   "handover_B": [],
-  "layout_raw": 0.7285,
+  "layout_raw": 1.0,
   "floor": 0.391,
   "std": "10/10"
  },
@@ -118,7 +118,7 @@
   "handover_A": [],
   "B": "built",
   "handover_B": [],
-  "layout_raw": 0.9913,
+  "layout_raw": 1.0,
   "floor": 0.365,
   "std": "9/10"
  }
