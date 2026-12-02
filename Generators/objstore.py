@@ -1043,7 +1043,35 @@ def _fill_para(tmpl, line, keep_marR=True):
         else: np_.append(r)
     return np_
 
-def set_texts(obj, texts):
+def _norm_text(tb):
+    return re.sub(r"[ \t]+", " ", "\n".join(_para_text(p_) for p_ in tb.findall("a:p", NS)).strip())
+
+def _fixed_bodies(f, skip, pos):
+    """Text bodies the slots do not cover: boxes with text in reading order, then table cells."""
+    boxes = [tb for tb in f.iter(P + "txBody") if id(tb) not in skip and "".join(t.text or "" for t in tb.iter(A + "t")).strip()]
+    boxes.sort(key=pos)
+    return boxes + [tb for tb in _cell_bodies(f) if id(tb) not in skip and "".join(t.text or "" for t in tb.iter(A + "t")).strip()]
+
+def _reading_pos(tb):
+    """(row, x) of a text body on the slide, through any groups: the reading order set_texts uses."""
+    el = tb.getparent()
+    if el.tag == A + "tc": return (0, 0)
+    bb = _xfrm(el) or [0, 0, 0, 0]; par = el.getparent()
+    while par is not None and etree.QName(par).localname == "grpSp":
+        xf = par.find("p:grpSpPr/a:xfrm", NS)
+        if xf is None: break
+        o, e_, co, ce = (xf.find("a:" + t, NS) for t in ("off", "ext", "chOff", "chExt"))
+        sx = int(e_.get("cx")) / max(1, int(ce.get("cx"))); sy = int(e_.get("cy")) / max(1, int(ce.get("cy")))
+        bb = [int(o.get("x")) + (bb[0] - int(co.get("x"))) * sx, int(o.get("y")) + (bb[1] - int(co.get("y"))) * sy, bb[2] * sx, bb[3] * sy]
+        par = par.getparent()
+    return (round(bb[1] / 200000), bb[0])
+
+def fixed_texts(obj):
+    """[(index, text)] of the text set_texts(fixed=...) can reach beyond the slots (v2.102)."""
+    f = _frag(obj); slot = [tb for tb in f.iter(P + "txBody") if (tb.getparent().find("p:nvSpPr/p:cNvPr", NS) is not None and tb.getparent().find("p:nvSpPr/p:cNvPr", NS).get("descr") == "slot")]
+    return [(k, _norm_text(tb)) for k, tb in enumerate(_fixed_bodies(f, set(map(id, slot)), _reading_pos))]
+
+def set_texts(obj, texts, fixed=None):
     """Fill text in reading order (top-to-bottom, left-to-right), keeping each paragraph's and each run's own format.
     Uses the object's SLOTS (former filler text) when it has them; otherwise all text boxes with text, then every
     table cell (table by table, row by row), so a table is filled by passing one item per cell after the boxes.
@@ -1055,7 +1083,11 @@ def set_texts(obj, texts):
     text is unchanged keeps its original runs exactly. Empty spacer paragraphs before and after the text stay. On new
     text, letter spacing (spc) is dropped, and in text boxes (not table cells) the paragraph's right margin (marR, a
     PDF import's line-break margin) too.
-    An item None leaves that box as it is."""
+    An item None leaves that box as it is.
+    fixed (v2.102): text the slots do not cover (headers, day letters, calendar cells, labels of an object that has
+    slots): a dict {key: item}, where key is an index into fixed_texts(obj) or a string; a string replaces every
+    non-slot box or cell whose whole text equals it (spaces collapsed, paragraphs joined by "\n"). Items as above.
+    A key that matches nothing raises KeyError."""
     obj = copy.deepcopy(obj); f = _frag(obj)
     bodies = []
     for tb in f.iter(P + "txBody"):
@@ -1082,7 +1114,18 @@ def set_texts(obj, texts):
     lvl = lambda p_: int((p_.find("a:pPr", NS).get("lvl") if p_.find("a:pPr", NS) is not None else None) or 0)
     has_t = lambda p_: p_.find(".//a:t", NS) is not None and _para_text(p_) != ""
     all_paras = [p_ for p_ in f.iter(A + "p") if has_t(p_)]
-    for tb, s_ in zip(bodies, texts):
+    pairs = list(zip(bodies, texts))
+    if fixed:
+        others = _fixed_bodies(f, set(map(id, bodies)) if slotted else set(), _reading_pos)
+        for key, item in fixed.items():
+            if isinstance(key, int):
+                if not 0 <= key < len(others): raise KeyError(f"fixed text index {key}: object has {len(others)} (see fixed_texts)")
+                pairs.append((others[key], item))
+            else:
+                hit = [tb for tb in others if _norm_text(tb) == re.sub(r"[ \t]+", " ", key.strip())]
+                if not hit: raise KeyError(f"fixed text {key!r} not found (see fixed_texts)")
+                pairs += [(tb, item) for tb in hit]
+    for tb, s_ in pairs:
         if s_ is None: continue
         paras = tb.findall("a:p", NS); lines = s_ if isinstance(s_, list) else [s_]
         if not paras: paras = [etree.SubElement(tb, A + "p")]

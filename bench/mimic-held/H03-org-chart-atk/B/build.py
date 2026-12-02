@@ -13,7 +13,9 @@ texts = ["CEO",
          "Plant North", "Logistics", "Marketing", "Treasury",
          "Plant South", "Purchasing", "Key accounts",
          "Quality"]
-obj = O.set_texts(O.get(STORE, "atk-001"), texts)
+obj = O.set_texts(O.get(STORE, "atk-001"), texts,   # v2.102 (fix A5): non-slot text reachable through fixed=
+                  fixed={"Elbow connectors, boxes are rectangle or left-right arrows": "Three divisions after the restructuring",
+                         "Organizational chart": "Group structure"})
 # v2.101 (fix A2): place() now keeps connector links, so the object is placed whole, connectors included.
 X, Y, W, H = [v / E for v in obj["bbox"]]
 r = O.place("candidate.pptx", 1, obj, (X, Y, W, H), STORE, colours="original")

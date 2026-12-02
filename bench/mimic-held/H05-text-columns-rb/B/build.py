@@ -27,5 +27,6 @@ TEXTS = ["Market scan", "Cost baseline",
          ["Phase III", "", "Roll-out"],
          ["8", "weeks"],
          ["Wave plan for 3 plants and 14 sales offices", "Monthly KPI tracking and progress review"]]
-r = O.place(deck, 1, obj, box, STORE, colours="original", texts=TEXTS)
+obj = O.set_texts(obj, TEXTS, fixed={"Project features": "Workstreams", "Time required": "Duration"})   # v2.102 (fix A5)
+r = O.place(deck, 1, obj, box, STORE, colours="original")
 print("placed rb-217", r)

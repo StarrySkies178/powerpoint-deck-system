@@ -15,6 +15,6 @@ print("task rows (bullet slots):", rows)          # [2, 4, 5]
 obj = S.extend(obj, 2, indices=rows)
 print("extended:", obj["id"], obj.get("extend_mode"), "slots", S.slots(obj))
 box = (X / EMU, Y / EMU, W / EMU, H / EMU)
-r = S.place("candidate.pptx", 1, obj, box, STORE, colours="original",
-            texts=["Week 14", "Week 15", "Workstream", "Customer interviews", "Pricing model"])
+obj = S.set_texts(obj, ["Week 14", "Week 15", "Workstream", "Customer interviews", "Pricing model"], fixed={"Responsibility": "Owner"})   # v2.102 (fix A5)
+r = S.place("candidate.pptx", 1, obj, box, STORE, colours="original")
 print("placed", r)
