@@ -844,13 +844,60 @@ def _is_ring_geom(el):
     return False
 
 def extend(obj, n, indices=None, strict=True):
-    """Change the count in place when the layout is regular; otherwise raise NeedsGenerator(pattern)."""
+    """Change the count in place when the layout is regular; otherwise raise NeedsGenerator(pattern).
+    A territory map (pattern "map", v2.135) can lose items: see _extend_map."""
+    if obj.get("pattern") == "map": return _extend_map(obj, n, indices)
     try:
         return _extend(obj, n, indices, strict)
     except NeedsGenerator:
         raise
     except ValueError as e:
         raise NeedsGenerator(_route(obj, str(e)))
+
+def _extend_map(obj, n, indices=None):
+    """v2.135: a territory map with n items instead of its labelled territories: the territories dropped are merged
+    into their neighbour (the neighbour's fill, so the area reads as one), and their label and city dot are removed.
+    indices: the label elements in play, in the order to keep (the last ones are dropped); default: all labels in
+    reading order. A map cannot gain a territory: more items raise NeedsGenerator."""
+    obj = copy.deepcopy(obj); f = _frag(obj); kids = list(f)
+    E = 914400
+    labels = indices or sorted([i for i, e in enumerate(kids) if _text(e) and not _filled(e) and _xfrm(e)],
+                               key=lambda i: (round(_xfrm(kids[i])[1] / 200000), _xfrm(kids[i])[0]))
+    if n >= len(labels):
+        if n == len(labels): return obj
+        raise NeedsGenerator(_route(obj, "a map cannot gain a territory"))
+    cen = lambda b: (b[0] + b[2] / 2, b[1] + b[3] / 2)
+    small = [i for i, e in enumerate(kids) if _xfrm(e) and _filled(e) and max(_xfrm(e)[2], _xfrm(e)[3]) <= 0.16 * E]
+    terr = [i for i, e in enumerate(kids) if _xfrm(e) and _filled(e) and _geom(e) == "custom" and min(_xfrm(e)[2], _xfrm(e)[3]) > 0.3 * E]
+    inside = lambda pt, b: b[0] <= pt[0] <= b[0] + b[2] and b[1] <= pt[1] <= b[1] + b[3]
+    area = lambda b: b[2] * b[3]
+    gone = set()
+    for li in labels[n:]:
+        lc = cen(_xfrm(kids[li]))
+        dots = sorted(small, key=lambda i: math.dist(lc, cen(_xfrm(kids[i]))))
+        dot = dots[0] if dots and math.dist(lc, cen(_xfrm(kids[dots[0]]))) < 0.6 * E else None
+        pt = cen(_xfrm(kids[dot])) if dot is not None else lc
+        own = sorted([i for i in terr if inside(pt, _xfrm(kids[i]))], key=lambda i: area(_xfrm(kids[i])))
+        if not own: raise NeedsGenerator(_route(obj, f"no territory found under label {li}"))
+        t = own[0]; tb = _xfrm(kids[t])
+        def ov(i):
+            b = _xfrm(kids[i]); w = min(b[0] + b[2], tb[0] + tb[2]) - max(b[0], tb[0]); h = min(b[1] + b[3], tb[1] + tb[3]) - max(b[1], tb[1])
+            return max(w, 0) * max(h, 0)
+        nbrs = [i for i in terr if i != t and i not in gone and ov(i) > 0 and not (inside((tb[0], tb[1]), _xfrm(kids[i])) and
+                inside((tb[0] + tb[2], tb[1] + tb[3]), _xfrm(kids[i])) and area(_xfrm(kids[i])) > 3 * area(tb))]
+        if nbrs:
+            nb = max(nbrs, key=ov)
+            src = next((c for c in kids[nb].find("p:spPr", NS) if etree.QName(c).localname in ("solidFill", "gradFill", "pattFill")), None)
+            sp = kids[t].find("p:spPr", NS)
+            for c in [c for c in sp if etree.QName(c).localname in ("solidFill", "gradFill", "pattFill", "noFill")]: sp.remove(c)
+            if src is not None:
+                ln = sp.find("a:ln", NS)
+                (ln.addprevious(copy.deepcopy(src)) if ln is not None else sp.append(copy.deepcopy(src)))
+        gone.add(t)
+        for i in [li] + ([d for d in small if dot is not None and math.dist(cen(_xfrm(kids[d])), pt) < 0.1 * E]):
+            if kids[i].getparent() is f: f.remove(kids[i])
+    obj["id"] += f".x{n}"; obj["extend_mode"] = "map-merged"
+    return _store(obj, f)
 
 def _extend(obj, n, indices=None, strict=True):
     """Change how many times the object's repeated element appears (e.g. 4 arrows -> 5).
