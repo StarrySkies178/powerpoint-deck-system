@@ -1,0 +1,13 @@
+{
+ "_note": "Per C case: names of the original deck's client or brand (a new-content build must not keep them) and of the authoring team (allowed: its logo stays). Used by bench/scripts/handover_check.py --mimic.",
+ "C01": {"old": ["Pandora"], "keep": ["Polaris"]},
+ "C02": {"old": ["Pandora"], "keep": ["Polaris"]},
+ "C03": {"old": ["Pandora"], "keep": ["Polaris"]},
+ "C04": {"old": ["Chow Tai Fook", "CTF"], "keep": ["E-Cluster", "Cluster"]},
+ "C05": {"old": ["Chow Tai Fook", "CTF"], "keep": ["E-Cluster", "Cluster"]},
+ "C06": {"old": ["CSS", "Chow Sang Sang"], "keep": ["MindCraft"]},
+ "C07": {"old": ["CSS", "Chow Sang Sang"], "keep": ["MindCraft"]},
+ "C08": {"old": ["CSS", "Chow Sang Sang"], "keep": ["MindCraft"]},
+ "C09": {"old": ["Pola", "Jurlique"], "keep": ["TrueNorth", "True North"]},
+ "C10": {"old": ["Pola", "Jurlique"], "keep": ["TrueNorth", "True North"]}
+}
