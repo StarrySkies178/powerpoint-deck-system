@@ -361,6 +361,107 @@ def find(store_dir, words, limit=20):
     return hits[:limit]
 
 def _frag(obj): return etree.fromstring(obj["xml"])
+
+FRAME_PH = ("ftr", "sldNum", "dt")
+
+def frame_object(deck_path, slide_no, deck_key="deck"):
+    """v2.112: the slide's FRAME from its source deck, as an object to place at (0, 0, slide width, slide height):
+    the master's and layout's own shapes (logo pictures, rules, footer texts; none when the slide or layout hides
+    master shapes), the slide's elements the extraction leaves out as frame (repeated on 40% of the deck's slides),
+    and the slide's footer, date and page-number placeholders with text, turned into plain text boxes in their
+    master's format. Colours and fonts are the source deck's own (theme references resolved). Pictures are read from
+    deck_path when placed (obj["media_src"]); nothing is written to the store. Title and body placeholders are not
+    frame: the slide's title comes from the build's own frame."""
+    z = zipfile.ZipFile(deck_path)
+    pres = etree.fromstring(z.read("ppt/presentation.xml")); sz = pres.find("p:sldSz", NS); SW, SH = int(sz.get("cx")), int(sz.get("cy"))
+    rid2t = {r.get("Id"): r.get("Target") for r in etree.fromstring(z.read("ppt/_rels/presentation.xml.rels"))}
+    order = ["ppt/" + rid2t[x.get(RNS + "id")] for x in pres.find("p:sldIdLst", NS)]
+    sname = order[slide_no - 1]
+    def rels_of(part):
+        rp = os.path.dirname(part) + "/_rels/" + os.path.basename(part) + ".rels"; out = {}
+        if rp in z.namelist():
+            for r in etree.fromstring(z.read(rp)):
+                out[r.get("Id")] = (r.get("Type").split("/")[-1], os.path.normpath(os.path.join(os.path.dirname(part), r.get("Target"))).replace("\\", "/"), r.get("TargetMode"))
+        return out
+    srels = rels_of(sname); lay = next((t for ty, t, _ in srels.values() if ty == "slideLayout"), None)
+    lrels = rels_of(lay) if lay else {}; mas = next((t for ty, t, _ in lrels.values() if ty == "slideMaster"), None)
+    mrels = rels_of(mas) if mas else {}
+    sroot = etree.fromstring(z.read(sname)); lroot = etree.fromstring(z.read(lay)) if lay else None; mroot = etree.fromstring(z.read(mas)) if mas else None
+    show = lambda r: r is None or r.get("showMasterSp") != "0"
+    picked = []                                          # (element, part, rels)
+    def own(root, part, rels):
+        for el in root.find(".//p:cSld/p:spTree", NS):
+            if el.tag in SHAPE_TAGS and el.find(".//p:nvPr/p:ph", NS) is None: picked.append((copy.deepcopy(el), part, rels))
+    if mroot is not None and show(sroot) and show(lroot): own(mroot, mas, mrels)
+    if lroot is not None and show(sroot): own(lroot, lay, lrels)
+    frame = _frame_keys(z, order)
+    def ph_src(typ):
+        for root in (lroot, mroot):
+            if root is None: continue
+            for el in root.find(".//p:cSld/p:spTree", NS):
+                ph = el.find(".//p:nvPr/p:ph", NS)
+                if ph is not None and ph.get("type") == typ: return el
+    for el in sroot.find(".//p:cSld/p:spTree", NS):
+        if el.tag not in SHAPE_TAGS: continue
+        ph = el.find(".//p:nvPr/p:ph", NS)
+        if ph is not None:
+            if ph.get("type") not in FRAME_PH or not _text(el): continue
+            e = copy.deepcopy(el); src = ph_src(ph.get("type"))
+            sp = e.find("p:spPr", NS)
+            if sp.find("a:xfrm", NS) is None and src is not None and src.find("p:spPr/a:xfrm", NS) is not None:
+                sp.insert(0, copy.deepcopy(src.find("p:spPr/a:xfrm", NS)))
+            tb = e.find("p:txBody", NS)
+            if src is not None and src.find("p:txBody/a:lstStyle", NS) is not None and tb is not None:
+                old = tb.find("a:lstStyle", NS)
+                if old is not None: tb.remove(old)
+                tb.insert(1, copy.deepcopy(src.find("p:txBody/a:lstStyle", NS)))
+                if src.find("p:txBody/a:bodyPr", NS) is not None and tb.find("a:bodyPr", NS) is not None and not len(tb.find("a:bodyPr", NS).attrib):
+                    tb.replace(tb.find("a:bodyPr", NS), copy.deepcopy(src.find("p:txBody/a:bodyPr", NS)))
+            e.find(".//p:nvPr", NS).remove(e.find(".//p:nvPr/p:ph", NS))
+            picked.append((e, sname, srels)); continue
+        bb = _xfrm(el)
+        if bb and ((etree.QName(el).localname, _text(el)[:30], round(bb[0] / 50000), round(bb[1] / 50000), round(bb[2] / 50000)) in frame
+                   or bb[1] > SH * 0.91):                  # repeated frame elements, and the footer zone extraction leaves out
+            picked.append((copy.deepcopy(el), sname, srels))
+    for el, _p, _r in picked:                             # fields become the text they showed on this slide
+        for f_ in list(el.iter(A + "fld")):
+            slidenum = (f_.get("type") or "") == "slidenum"; f_.tag = A + "r"; f_.attrib.clear()
+            for c in list(f_):
+                if c.tag not in (A + "rPr", A + "t"): f_.remove(c)
+            if f_.find("a:t", NS) is None: etree.SubElement(f_, A + "t")
+            if slidenum: f_.find("a:t", NS).text = str(slide_no)
+    frag = etree.Element(P + "spTree", nsmap={"a": NS["a"], "p": NS["p"], "r": NS["r"], "ds": DS[1:-1]})
+    media, media_src = {}, {}
+    theme = _theme_colors(z, sname); fonts = _theme_font_names(z, sname)
+    for el, part, rels in picked:
+        for e in el.iter():
+            for att in list(e.attrib):
+                if not att.startswith(RNS): continue
+                rid = e.get(att)
+                if rid in rels and rels[rid][2] != "External" and rels[rid][1] in z.namelist() and e.tag == A + "blip":
+                    data = z.read(rels[rid][1]); h = hashlib.sha1(data).hexdigest()[:16] + os.path.splitext(rels[rid][1])[1].lower()
+                    media_src[h] = (deck_path, rels[rid][1]); e.set(att, "MEDIA:" + h)
+                else: del e.attrib[att]
+            if e.tag == A + "hlinkClick": e.getparent().remove(e)
+        frag.append(el)
+    for c in list(frag.iter(A + "schemeClr")):
+        v = c.get("val"); hx = theme.get(v) or theme.get({"tx1": "dk1", "bg1": "lt1", "tx2": "dk2", "bg2": "lt2"}.get(v, v))
+        if hx: c.tag = A + "srgbClr"; c.set("val", hx)
+    for t in frag.iter(A + "latin", A + "ea", A + "cs"):
+        tf = t.get("typeface") or ""
+        if tf.startswith("+"):
+            k = tf[1:3] + "-" + ("lt" if tf.endswith("lt") else tf[-2:])
+            if fonts.get(k): t.set("typeface", fonts[k])
+    for rp in list(frag.iter(A + "rPr", A + "defRPr", A + "endParaRPr")):   # runs that name no font take the deck's
+        if rp.find("a:latin", NS) is None and fonts.get("mn-lt"):
+            lat = etree.Element(A + "latin"); lat.set("typeface", fonts["mn-lt"])
+            kids = [c for c in rp if etree.QName(c).localname in ("ln", "noFill", "solidFill", "gradFill", "blipFill", "pattFill", "grpFill", "effectLst", "effectDag", "highlight", "uLnTx", "uLn", "uFillTx", "uFill")]
+            (kids[-1].addnext(lat) if kids else rp.insert(0, lat))
+    if not len(frag): raise ValueError(f"slide {slide_no} of {os.path.basename(deck_path)} has no frame")
+    return dict(id=f"{deck_key}-{slide_no:03d}-frame", deck=deck_key, slide=slide_no, pattern="frame", title="frame", note="",
+                bbox=[0, 0, SW, SH], src_slide=[SW, SH], n_shapes=len(frag), text=" | ".join(filter(None, (_text(e)[:40] for e in frag)))[:200],
+                roles_used=[], media=sorted(media_src), media_src=media_src, complete=True, slots=0, charts={}, role_src={},
+                xml=etree.tostring(frag, encoding="unicode"))
 def _store(obj, frag):
     obj["xml"] = etree.tostring(frag, encoding="unicode")
     bbs = [_xfrm(el) for el in frag if _xfrm(el)]
@@ -1452,6 +1553,7 @@ def place(pptx_path, slide_no, obj, box_in, store_dir, keep_aspect=True, align="
         if warnings and move_labels: warnings = _move_labels_out(frag, obj["bbox"], k, warnings)
     for el in frag.iter(P + "sp"):            # short labels: never wrap mid-word when resized (also at scale 1: a
                                               # stored box sized to its font can wrap under another font, see v2.80)
+        if obj.get("pattern") == "frame": break   # v2.112: a deck's frame is copied as drawn, wrapping included
         if not _filled(el) and (len(_text(el).split()) <= 3 or _one_line(el)):
             bp = el.find("p:txBody/a:bodyPr", NS)
             if bp is not None: bp.set("wrap", "none")
@@ -1477,7 +1579,9 @@ def place(pptx_path, slide_no, obj, box_in, store_dir, keep_aspect=True, align="
     for m in _used_media(copy.deepcopy(obj)).get("media", []):   # only pictures the placed shapes use
         target = f"ppt/media/obj_{m}"
         mp = os.path.join(store_dir, "media", m)
-        files[target] = open(mp, "rb").read() if os.path.exists(mp) else zipfile.ZipFile(os.path.join(store_dir, "media.zip")).read(m)
+        src = (obj.get("media_src") or {}).get(m)   # v2.112: a frame object reads its pictures from its source deck
+        files[target] = (zipfile.ZipFile(src[0]).read(src[1]) if src else
+                         open(mp, "rb").read() if os.path.exists(mp) else zipfile.ZipFile(os.path.join(store_dir, "media.zip")).read(m))
         rid = next(f"rIdO{i}" for i in range(1, 9999) if f"rIdO{i}" not in used); used.add(rid)
         etree.SubElement(rels, "{http://schemas.openxmlformats.org/package/2006/relationships}Relationship",
                          Id=rid, Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image", Target=f"../media/obj_{m}")

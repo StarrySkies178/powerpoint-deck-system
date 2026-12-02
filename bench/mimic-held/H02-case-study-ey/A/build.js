@@ -9,5 +9,5 @@ L.P.useStyle(prof);
 const pptxgen = require("pptxgenjs");
 const pres = L.HOUSE.newDeck(pptxgen, "Bringing patients into focus");
 const slide = pres.addSlide({ masterName: L.HOUSE.LAYOUT.titleOnly });
-L.P.frame(pres, slide, { title: "Bringing patients into focus", subtitle: "Using analytics to create a 360-degree view", source: "Page 15" });
+L.P.frame(pres, slide, { title: "Bringing patients into focus", subtitle: "Using analytics to create a 360-degree view" });   // v2.112: the footer and page number come with the deck's frame (build.py)
 L.save(pres, path.join(__dirname, "candidate.pptx")).then(() => console.log("wrote candidate.pptx"));
