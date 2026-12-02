@@ -1607,13 +1607,29 @@ def place(pptx_path, slide_no, obj, box_in, store_dir, keep_aspect=True, align="
         if bp.get("wrap") == "none":          # wrap="none" box that carries spAutoFit (C08 "Top priority", v2.88)
             for af in bp.findall("a:spAutoFit", NS): bp.replace(af, etree.Element(A + "noAutofit"))
     tables = []
+    # v2.132: a native table keeps its place in the object's stacking: the shapes before it and after it go into
+    # separate groups around it (before: one group, the tables on top, covering bars drawn over a table)
+    segs, cur = [], []
+    for e in list(frag):
+        if etree.QName(e).localname == "graphicFrame" and e.find(".//a:tbl", NS) is not None:
+            segs.append(cur); cur = []; segs.append(e)
+        else: cur.append(e)
+    segs.append(cur)
     for gf in [e for e in frag if etree.QName(e).localname == "graphicFrame" and e.find(".//a:tbl", NS) is not None]:
         frag.remove(gf); kx = tw / W; ky = th / H
         b = _xfrm(gf); _set_xfrm(gf, ax + (b[0] - X) * kx, ay + (b[1] - Y) * ky, b[2] * kx, b[3] * ky)
         for gc in gf.iter(A + "gridCol"): gc.set("w", str(int(int(gc.get("w")) * kx)))
         for tr in gf.iter(A + "tr"): tr.set("h", str(int(int(tr.get("h", "370840")) * ky)))
         tables.append(gf)
-    g = _group(frag, X, Y, W, H, (ax, ay), (tw, th)) if len(frag) else None
+    roots = []
+    for sg in segs:
+        if isinstance(sg, list):
+            if not sg: continue
+            sub = etree.Element(P + "spTree")
+            for e in sg: sub.append(e)
+            roots.append(_group(sub, X, Y, W, H, (ax, ay), (tw, th)))
+        else: roots.append(sg)
+    g = roots[0] if roots and roots[0].tag == P + "grpSp" else None
     z = zipfile.ZipFile(pptx_path); files = {n: z.read(n) for n in z.namelist()}; z.close()
     pres = etree.fromstring(files["ppt/presentation.xml"])
     prels = {r.get("Id"): r.get("Target") for r in etree.fromstring(files["ppt/_rels/presentation.xml.rels"])}
@@ -1668,7 +1684,7 @@ def place(pptx_path, slide_no, obj, box_in, store_dir, keep_aspect=True, align="
                          Id=rid, Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/chart", Target=f"../charts/chartObj{n}.xml")
         chart_rid[key] = rid
     files["[Content_Types].xml"] = ctypes.encode()
-    for root_ in ([g] if g is not None else []) + tables:
+    for root_ in roots:
         for e in root_.iter():
             for att, v in list(e.attrib.items()):
                 if v.startswith("MEDIA:"): e.set(att, media_rid[v[6:]])
@@ -1677,11 +1693,12 @@ def place(pptx_path, slide_no, obj, box_in, store_dir, keep_aspect=True, align="
     nid = max([int(c.get("id")) for c in sl.iter(P + "cNvPr") if c.get("id", "").isdigit()] + [1]) + 1
     kids = [c for c in tree if c.tag in (P + "sp", P + "grpSp", P + "graphicFrame", P + "cxnSp", P + "pic", P + "contentPart")]
     at = _layer_index(tree, kids, layer, (ax, ay, tw, th))
-    for root_ in ([g] if g is not None else []) + tables:
-        remap = {}
-        for c in root_.iter(P + "cNvPr"):
+    remap = {}
+    for root_ in roots:                                   # ids first over all the parts, so a connector in one part
+        for c in root_.iter(P + "cNvPr"):                 # finds a shape in another
             if c.get("id"): remap.setdefault(c.get("id"), str(nid))
             c.set("id", str(nid)); nid += 1
+    for root_ in roots:
         for cx in list(root_.iter(A + "stCxn", A + "endCxn")):   # v2.101: connector ends follow their shapes' new ids
             if cx.get("id") in remap: cx.set("id", remap[cx.get("id")])
             else: cx.getparent().remove(cx)                       # end on a shape not placed with it: leave it free
