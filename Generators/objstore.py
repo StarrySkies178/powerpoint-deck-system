@@ -482,16 +482,18 @@ def _lane_units(f, idx, unit):
     horiz = (max(c[0] for c in cs) - min(c[0] for c in cs)) >= (max(c[1] for c in cs) - min(c[1] for c in cs))
     lo = (lambda b: b[0]) if horiz else (lambda b: b[1]); sz = (lambda b: b[2]) if horiz else (lambda b: b[3])
     taken = {t for v in unit.values() for t in v} | set(idx)
+    def peer(el, b):   # v2.105: an item of another lane (same form and size as a repeat) is not part of this one
+        return any(_geom(el) == _geom(kids[i]) and abs(b[2] - rb[2]) <= 0.15 * rb[2] and abs(b[3] - rb[3]) <= 0.15 * rb[3] for i, rb in bbs.items())
     for j, el in enumerate(kids):
         if j in taken: continue
         b = _xfrm(el)
-        if not b: continue
+        if not b or peer(el, b): continue
         hits = []
         clo = (lambda b: b[1]) if horiz else (lambda b: b[0]); csz = (lambda b: b[3]) if horiz else (lambda b: b[2])
         for i, rb in bbs.items():
             ov = min(lo(b) + sz(b), lo(rb) + sz(rb)) - max(lo(b), lo(rb))
             gap = max(clo(b) - (clo(rb) + csz(rb)), clo(rb) - (clo(b) + csz(b)), 0)      # distance across the flow
-            if ov > 0.6 * sz(b) and sz(b) <= 1.3 * sz(rb) and gap <= 0.5 * max(csz(rb), 1): hits.append(i)
+            if ov > 0.6 * sz(b) and sz(b) <= 1.3 * sz(rb) and gap <= 0.5 * max(min(csz(rb), csz(b)), 1): hits.append(i)   # v2.105: min, not the repeat's own size
         if len(hits) == 1: unit[hits[0]].append(j)
     return unit
 
@@ -508,11 +510,20 @@ def _units(f, idx):
             if b[0] - mx <= tc[0] <= b[0] + b[2] + mx and b[1] - my <= tc[1] <= b[1] + b[3] + my:
                 unit[i].append(t); free.discard(t); break
     if len(free) >= len(idx):  # pair outside labels by nearest distance
+        paired = {}
         for i in idx:
             if unit[i] or not free: continue
             c = cen(_xfrm(kids[i])); b = _xfrm(kids[i])
             t = min(free, key=lambda t: math.dist(c, cen(_xfrm(kids[t]))))
-            if math.dist(c, cen(_xfrm(kids[t]))) < 1.6 * max(b[2], b[3]): unit[i].append(t); free.discard(t)
+            if math.dist(c, cen(_xfrm(kids[t]))) < 1.6 * max(b[2], b[3]): paired[i] = t; free.discard(t)
+        # v2.105: outside labels belong to their repeats only when every repeat has one, at the same offset (a caption
+        # under each box); otherwise they are other parts of the drawing (a header row, another chart) and stay put
+        offs = [(cen(_xfrm(kids[t]))[0] - cen(_xfrm(kids[i]))[0], cen(_xfrm(kids[t]))[1] - cen(_xfrm(kids[i]))[1]) for i, t in paired.items()]
+        bs = [_xfrm(kids[i]) for i in paired]
+        tol = 0.25 * max(max(max(b[2], b[3]) for b in bs), 1) if bs else 0
+        same = offs and all(abs(o[0] - offs[0][0]) <= tol and abs(o[1] - offs[0][1]) <= tol for o in offs)
+        if paired and (len(paired) == len([i for i in idx if not unit[i]])) and same:
+            for i, t in paired.items(): unit[i].append(t)
     return unit
 
 class NeedsGenerator(ValueError):
