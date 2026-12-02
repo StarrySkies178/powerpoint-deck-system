@@ -57,7 +57,7 @@
    "(h) symbol character U+F0FC in font 'Arial': draws as a box"
   ],
   "B": "blocked",
-  "layout_raw": 0.9953,
+  "layout_raw": 0.993,
   "floor": 0.423,
   "std": "10/10"
  },
@@ -103,16 +103,11 @@
  "H09-icon-infographic-del": {
   "original_from": "PowerPoint PDF export",
   "A": "built",
-  "handover_A": [
-   "(f) no text where the original has 'LOREM IPSUM This is dummy text it is not here to b' (at 7.34, 1.69 in)",
-   "(f) no text where the original has 'LOREM IPSUM This is dummy text it is not here to b' (at 7.34, 5.52 in)",
-   "(f) no text where the original has 'LOREM IPSUM This is dummy text it is not here to b' (at 0.43, 1.73 in)",
-   "(f) no text where the original has 'LOREM IPSUM This is dummy text it is not here to b' (at 0.43, 5.52 in)"
-  ],
+  "handover_A": [],
   "B": "blocked",
-  "layout_raw": 0.6728,
+  "layout_raw": 0.9171,
   "floor": 0.35,
-  "std": "8/9"
+  "std": "10/10"
  },
  "H10-text-columns-ey": {
   "original_from": "LibreOffice render, real fonts",

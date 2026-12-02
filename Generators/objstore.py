@@ -113,7 +113,7 @@ FILLER = re.compile(r"^(text( \d+)?|header|heading|headline|title( text)?|sub-?t
 INSTRUCTION = re.compile(r"(graphic title goes here|chart title goes here|subtitle runs here|^tip[:!]|right-click|use this slide|click (here|on)|"
     r"insert appropriate|member firms|place notes|subtitle is \d+ ?point|this is an example of a tombstone|check language settings|"
     r"assign .*template|use .*template|copy and paste|keep source formatting|all phrases can be replaced|n\.b\.|"
-    r"dummy text|is not here to be read|last modified|<company name>|<message>|<title>|<footnote>|unit of measure|^\* ?\t?footnote|^source:? *source$|^source$)", re.I)
+    r"last modified|<company name>|<message>|<title>|<footnote>|unit of measure|^\* ?\t?footnote|^source:? *source$|^source$)", re.I)
 
 def _frame_keys(z, order):
     """Elements repeated on >=40% of a deck's slides (logos, 'Last Modified', company-name boxes) = frame, not content."""
@@ -135,7 +135,13 @@ def _clean_text(el):
     """Filler text -> empty fillable SLOT (hint kept in the shape name); returns 'drop' for instruction boxes."""
     t = _text(el)
     if not t: return None
-    if INSTRUCTION.search(t) and (etree.QName(el).localname == "sp" and not _filled(el) or len(t) > 60): return "drop"
+    if INSTRUCTION.search(t) and etree.QName(el).localname == "sp" and _filled(el):
+        # v2.110: a filled box (a banner, a callout) is part of the drawing even when its words are a note to the
+        # template's user: the shape stays and its text becomes a fillable slot, the note kept in the shape's name
+        for x in el.iter(A + "t"): x.text = ""
+        c = el.find("p:nvSpPr/p:cNvPr", NS); c.set("name", "Slot: " + t[:40]); c.set("descr", "slot")
+        return 1
+    if INSTRUCTION.search(t) and (etree.QName(el).localname == "sp" or len(t) > 60): return "drop"
     nslots = 0
     shapes = [el] if etree.QName(el).localname == "sp" else list(el.iter(P + "sp")) + list(el.iter(P + "graphicFrame"))
     for sp in shapes:
@@ -1057,9 +1063,17 @@ def _fill_para(tmpl, line, keep_marR=True):
             rp = copy.deepcopy(src); rp.tag = A + "rPr"
             if "spc" in rp.attrib: del rp.attrib["spc"]   # letter spacing fitted to the old words (PDF imports)
             r.append(rp)
-        etree.SubElement(r, A + "t").text = text
-        if end is not None: end.addprevious(r)
-        else: np_.append(r)
+        for j, piece in enumerate(text.split("\v")):   # v2.111: "\v" is a line break inside the paragraph (a:br)
+            if j:
+                br = etree.Element(A + "br")
+                if r.find("a:rPr", NS) is not None: br.append(copy.deepcopy(r.find("a:rPr", NS)))
+                if end is not None: end.addprevious(br)
+                else: np_.append(br)
+                r = copy.deepcopy(r); r.remove(r.find("a:t", NS))
+            if not j: etree.SubElement(r, A + "t").text = piece
+            else: etree.SubElement(r, A + "t").text = piece
+            if end is not None: end.addprevious(r)
+            else: np_.append(r)
     return np_
 
 def _norm_text(tb):

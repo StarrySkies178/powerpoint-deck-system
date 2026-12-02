@@ -12,12 +12,8 @@ inch = lambda bb: [v / EMU for v in bb]
 # 1. the Gantt: atk-015 as is, at its own box, original colours; its 15 slots refilled with the slide's text
 g = O.get(STORE, "atk-015")
 print("slots", len(O.slots(g)))
-texts = ["Text"] * 15      # reading order: Activity 1 row ... ; every slot on the original reads "Text"
+texts = ["Text"] * 15 + [["Check language settings before creation!", "Calendar depends on language setting!"]]   # + banner slot (v2.110); reading order: Activity 1 row ... ; every slot on the original reads "Text"
 r = O.place(CAND, 1, g, inch(g["bbox"]), STORE, texts=texts, colours="original")
 print("gantt", r)
 
-# 2. the red banner: the deck's own banner shape (atk-096, element 4, same place on its slide), refilled
-b = O.element(O.get(STORE, "atk-096"), 4)
-b = O.set_texts(b, [["Check language settings before creation!", "Calendar depends on language setting!"]])
-r = O.place(CAND, 1, b, inch(b["bbox"]), STORE, colours="original")
-print("banner", r)
+# 2. the red banner is a slot of atk-015 now (fix A3, v2.110), filled above
