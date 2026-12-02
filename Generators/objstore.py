@@ -1279,10 +1279,34 @@ def _strip_ds(tree):
     etree.cleanup_namespaces(tree)
     return tree
 
-def place(pptx_path, slide_no, obj, box_in, store_dir, keep_aspect=True, align="center", scale_text=True, out_path=None, texts=None, move_labels=True, colours="theme"):
+TITLE_PH = ("title", "ctrTitle", "subTitle")
+
+def _layer_index(tree, kids, layer, box):
+    """Position in spTree for a newly placed object (see place(layer=...)); None = append on top."""
+    if layer == "top" or not kids: return None
+    if layer == "back": return list(tree).index(kids[0])
+    if isinstance(layer, int): return None if layer >= len(kids) else list(tree).index(kids[max(layer, 0)])
+    bx, by, bw, bh = box
+    for c in kids:
+        ph = c.find(".//p:nvPr/p:ph", NS)
+        is_title = ph is not None and ph.get("type") in TITLE_PH
+        if not (is_title or c.tag == P + "pic"): continue
+        xf = c.find("p:spPr/a:xfrm", NS) if c.tag != P + "grpSp" else c.find("p:grpSpPr/a:xfrm", NS)
+        if xf is None or xf.find("a:off", NS) is None:
+            if is_title: return list(tree).index(c)        # inherited position: a title sits over the slide's top
+            continue
+        o, e = xf.find("a:off", NS), xf.find("a:ext", NS)
+        x, y, w, h = int(o.get("x")), int(o.get("y")), int(e.get("cx")), int(e.get("cy"))
+        if min(x + w, bx + bw) - max(x, bx) > 0 and min(y + h, by + bh) - max(y, by) > 0: return list(tree).index(c)
+    return None
+
+def place(pptx_path, slide_no, obj, box_in, store_dir, keep_aspect=True, align="center", scale_text=True, out_path=None, texts=None, move_labels=True, colours="theme", layer="auto"):
     """Insert obj into slide `slide_no` (1-based) of a .pptx, fitted into box_in=(x,y,w,h) inches.
     Vector scaling via a group; text sizes scaled with it (min 8 pt); media copied and linked.
-    At scale 1 (the object's own size) text is not scaled and not fitted: sizes stay as stored."""
+    At scale 1 (the object's own size) text is not scaled and not fitted: sizes stay as stored.
+    layer (v2.98): "auto" puts the object behind the slide's title placeholders and pictures it would cover (the
+    first of them in the shape order), else on top; "top" always on top (the old behaviour); "back" behind every
+    shape; an int puts it at that position among the slide's shapes (0 = back)."""
     X, Y, W, H = obj["bbox"]
     bx, by, bw, bh = [v * EMU for v in box_in]
     s = min(bw / W, bh / H) if keep_aspect else None
@@ -1382,9 +1406,12 @@ def place(pptx_path, slide_no, obj, box_in, store_dir, keep_aspect=True, align="
                 elif v.startswith("CHART:"): e.set(att, chart_rid[v[6:]])
     sl = etree.fromstring(files[sname]); tree = sl.find(".//p:cSld/p:spTree", NS)
     nid = max([int(c.get("id")) for c in sl.iter(P + "cNvPr") if c.get("id", "").isdigit()] + [1]) + 1
+    kids = [c for c in tree if c.tag in (P + "sp", P + "grpSp", P + "graphicFrame", P + "cxnSp", P + "pic", P + "contentPart")]
+    at = _layer_index(tree, kids, layer, (ax, ay, tw, th))
     for root_ in ([g] if g is not None else []) + tables:
         for c in root_.iter(P + "cNvPr"): c.set("id", str(nid)); nid += 1
-        tree.append(root_)
+        if at is None: tree.append(root_)
+        else: tree.insert(at, root_); at += 1
     files[sname] = etree.tostring(sl, xml_declaration=True, encoding="UTF-8", standalone=True)
     files[rpath] = etree.tostring(rels, xml_declaration=True, encoding="UTF-8", standalone=True)
     out = out_path or pptx_path
