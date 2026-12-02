@@ -32,7 +32,9 @@ for c in cases:
     for k, p in (("A", A), ("B", Bd)):
         f = os.path.join(p, "candidate.pptx")
         r[k] = "built" if os.path.exists(f) else "blocked"
-        if os.path.exists(f): r[f"handover_{k}"] = [f"({x}) {m}" for x, m in hc.check(f)]
+        if os.path.exists(f):
+            orig = hc.original_for(c["deck"], c["slide"]) if k == "A" else None   # v2.103: copy checks (f) to (h) against the original
+            r[f"handover_{k}"] = [f"({x}) {m}" for x, m in hc.check(f, 1, (), (), orig, c["slide"] if orig else 1)]
     if r["A"] == "built":
         for f in ("case.json", "original.json", "original.png"): shutil.copyfile(os.path.join(d, f), os.path.join(A, f))
         s = score_case(A); r.update(layout_raw=round(layout_raw(os.path.join(A, "original.png"), os.path.join(A, "candidate.png")), 4),

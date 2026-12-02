@@ -13,6 +13,14 @@ Checks (each finding is printed; exit code 1 when there is any):
       just above each (tolerance 12%).
   (d) LEFT-OVER NAMES: for a build with new content, a word of the original client's or brand's names (--old-names) is
       still on the slide. Names in --keep (the authoring team) are allowed.
+  (e) TEXT COVERED (v2.103): drawn text lies under a filled shape or picture that comes later in the shape order (it
+      is hidden in the picture), e.g. a title under a header band.
+  With --original <pptx> [--orig-slide N], for a copy of that slide (build A):
+  (f) TEXT MISSING: a text box of the original (not a footer, date or page number) has no drawn text at its place.
+  (g) CONNECTORS: fewer connector lines than the original, or a connector end tied to an id no shape on the slide has.
+  (h) SYMBOL BOX: in any build, a symbol character (U+F000-F0FF) in a run without a symbol font (it draws as a box).
+  (h?) FONT FELL BACK, a note that does not fail the check: runs the original sets in its own font (Tahoma, Calibri,
+      ...) are in another font in the build (fonts that draw alike, e.g. Arial and Arial MT, count as the same).
 The text checks read the deck as LibreOffice draws it (soffice -> PDF -> pdftotext -bbox-layout), so run it where the
 pictures are made, after scripts/setup_render_fonts.sh, or the line breaks are not the ones in the picture."""
 import json, os, re, subprocess, sys, tempfile, zipfile
@@ -54,6 +62,19 @@ def _filled(el):
     sp = el.find("p:spPr", NS)
     return sp is not None and sp.find("a:solidFill", NS) is not None or (sp is not None and sp.find("a:gradFill", NS) is not None)
 
+SOLID_PRST = {"rect", "roundRect", "snip1Rect", "snip2SameRect", "round1Rect", "round2SameRect", "ellipse", "triangle", "rtTriangle",
+              "parallelogram", "trapezoid", "diamond", "pentagon", "hexagon", "octagon", "homePlate", "chevron", "flowChartProcess",
+              "flowChartAlternateProcess", "wedgeRectCallout", "wedgeRoundRectCallout", "plaque"}   # shapes that fill their whole box (a ring or a freeform does not)
+
+def _font_key(f):
+    """Font names that draw alike compare equal: 'Arial MT' = 'Arial', 'Arial-BoldMT' = 'Arial'."""
+    f = (f or "").lower().replace(" ", "")
+    f = {"微软雅黑": "microsoftyahei", "宋体": "simsun", "黑体": "simhei", "等线": "dengxian", "楷体": "kaiti", "仿宋": "fangsong",
+         "ｍｓゴシック": "msgothic", "ｍｓ明朝": "msmincho", "맑은고딕": "malgungothic"}.get(f, f)
+    for t in ("-boldmt", "-italicmt", "-bolditalicmt", "mt", "ps"):
+        if f.endswith(t): f = f[: -len(t)]
+    return f
+
 def shapes(pptx, slide=1):
     z = zipfile.ZipFile(pptx)
     pres = etree.fromstring(z.read("ppt/presentation.xml")); sz = pres.find("p:sldSz", NS)
@@ -90,7 +111,7 @@ def shapes(pptx, slide=1):
             rectlike = 3 <= len(pts) <= 5 and len({x for x, _ in pts}) == 2 and len({y for _, y in pts}) == 2
         out.append(dict(tag=etree.QName(el).localname, bbox=bb, text=" ".join(_ptext(p_) for p_ in paras), turned=turned,
                         wrap=(bp.get("wrap", "square") if bp is not None else None), one_line=one_line,
-                        filled=_filled(el), geom=(geom.get("prst") if geom is not None else ("rect" if rectlike else ("custom" if cg is not None else None))),
+                        filled=_filled(el), opaque=el.find(".//a:blip", NS) is not None or (_filled(el) and ((geom.get("prst") in SOLID_PRST) if geom is not None else rectlike)), geom=(geom.get("prst") if geom is not None else ("rect" if rectlike else ("custom" if cg is not None else None))),
                         name=(el.find("./*/p:cNvPr", NS).get("name") if el.find("./*/p:cNvPr", NS) is not None else "")))
     return out, int(sz.get("cx")), int(sz.get("cy")), root
 
@@ -114,8 +135,9 @@ norm = lambda s: re.sub(r"[^\w%¥$€£]+", "", s.lower())
 def _inside(b, s, tx, ty):
     return b[0] >= s[0] - tx and b[2] <= s[0] + s[2] + tx and b[1] >= s[1] - ty and b[3] <= s[1] + s[3] + ty
 
-def check(pptx, slide=1, old_names=(), keep=()):
+def check(pptx, slide=1, old_names=(), keep=(), original=None, orig_slide=1):
     S, sw, sh, root = shapes(pptx, slide); W = words(pptx, slide, sw, sh); found = []
+    found_more = more_checks(pptx, slide, S, W, sw, sh, root, original, orig_slide)
     texts = [s for s in S if s["text"].strip()]
     tok = [set(norm(x) for x in re.split(r"\s+", s["text"]) if norm(x)) for s in texts]
     # assign each drawn word to the text box that holds that word and lies nearest
@@ -213,7 +235,84 @@ def check(pptx, slide=1, old_names=(), keep=()):
         for part in re.split(r"\s+", n.strip()):
             if len(norm(part)) >= 3 and norm(part) not in keepset and re.search(r"\b" + re.escape(part) + r"\b", alltext, re.I):
                 found.append(("d", f"old client or brand name still on the slide: '{part}'")); break
+    return found + found_more
+
+SYMBOL_FONTS = ("wingdings", "webdings", "symbol", "marlett", "zapf")
+
+def _theme_fonts(z):
+    try:
+        t = etree.fromstring(z.read("ppt/theme/theme1.xml"))
+        return {"+mj-lt": t.find(".//a:majorFont/a:latin", NS).get("typeface"), "+mn-lt": t.find(".//a:minorFont/a:latin", NS).get("typeface")}
+    except Exception: return {}
+
+def _runs(root):
+    for r in root.iter(A + "r"):
+        t = r.find("a:t", NS); rp = r.find("a:rPr", NS)
+        lat = rp.find("a:latin", NS) if rp is not None else None; sym = rp.find("a:sym", NS) if rp is not None else None
+        yield (t.text or "") if t is not None else "", (lat.get("typeface") if lat is not None else None), (sym.get("typeface") if sym is not None else None)
+
+def more_checks(pptx, slide, S, W, sw, sh, root, original, orig_slide):
+    found = []
+    # (e) text under a later filled shape or picture
+    for i, s in enumerate(S):
+        if not s["text"].strip() or s["tag"] == "cell": continue
+        toks = set(norm(x) for x in s["text"].split() if norm(x))
+        mine = [w for w in W if norm(w["w"]) in toks and _inside(w["box"], s["bbox"], 0.1 * EMU, 0.1 * EMU)]
+        for L in S[i + 1:]:
+            if not L.get("opaque") or L["text"].strip(): continue
+            hid = [w for w in mine if _inside(w["box"], L["bbox"], 0, 0)]
+            if hid and len(hid) >= max(1, len(mine) // 2):
+                found.append(("e", f"text covered by a later shape or picture '{L['name']}': '{s['text'][:50]}'")); break
+    z = zipfile.ZipFile(pptx); th = _theme_fonts(z)
+    ids = {c.get("id") for c in root.iter(P + "cNvPr")}
+    for cx in root.iter(A + "stCxn", A + "endCxn"):
+        if cx.get("id") not in ids: found.append(("g", f"connector end tied to id {cx.get('id')}, which no shape on the slide has"))
+    for t, lat, sym in _runs(root):
+        f = (sym or lat or "+mn-lt"); f = th.get(f, f) or ""
+        if any(0xF000 <= ord(ch) <= 0xF0FF for ch in t) and not any(k in f.lower() for k in SYMBOL_FONTS):
+            found.append(("h", f"symbol character U+{ord(next(ch for ch in t if 0xF000 <= ord(ch) <= 0xF0FF)):04X} in font '{f}': draws as a box"))
+    if not original: return found
+    O_, osw, osh, oroot = shapes(original, orig_slide); kx, ky = sw / osw, sh / osh
+    # (f) text missing where the original has text
+    for el, bb in _walk(oroot.find(".//p:cSld/p:spTree", NS)):
+        ph = el.find(".//p:nvPr/p:ph", NS)
+        if ph is not None and ph.get("type") in ("sldNum", "ftr", "dt"): continue
+        tb = el.find("p:txBody", NS)
+        txt = " ".join(_ptext(p_) for p_ in tb.findall("a:p", NS)).strip() if tb is not None else ""
+        if len(norm(txt)) < 6: continue                     # a stray syllable of a PDF import is not a text block
+        m = 0.15 * EMU
+        box = [bb[0] * kx - m, bb[1] * ky - m, bb[2] * kx + 2 * m, bb[3] * ky + 2 * m]
+        if not any(box[0] <= (w["box"][0] + w["box"][2]) / 2 <= box[0] + box[2] and box[1] <= (w["box"][1] + w["box"][3]) / 2 <= box[1] + box[3] for w in W):
+            found.append(("f", f"no text where the original has '{txt[:50]}' (at {(box[0] + m) / EMU:.2f}, {(box[1] + m) / EMU:.2f} in)"))
+    # (g) connectors lost
+    n_o = len(list(oroot.iter(P + "cxnSp"))); n_b = len(list(root.iter(P + "cxnSp")))
+    if n_b < n_o: found.append(("g", f"{n_o - n_b} of the original's {n_o} connector lines are missing"))
+    # (h) font fell back to the theme font
+    oz = zipfile.ZipFile(original); oth = _theme_fonts(oz)
+    own = {}
+    for t, lat, sym in _runs(oroot):
+        f = sym or lat
+        if sum(ch.isalnum() for ch in t) >= 2 and f and not f.startswith("+") and f != oth.get("+mn-lt") and f != oth.get("+mj-lt"): own.setdefault(t.strip(), f)
+    seen = set()
+    for t, lat, sym in _runs(root):
+        k = t.strip()
+        if k in own and k not in seen:
+            f = sym or lat or "+mn-lt"; real = th.get(f, f) if f.startswith("+") else f
+            if _font_key(real) != _font_key(own[k]) and (real, own[k]) not in seen:
+                n = sum(1 for t2, l2, s2 in _runs(root) if t2.strip() in own and own[t2.strip()] == own[k] and (th.get(s2 or l2 or "+mn-lt", s2 or l2) if (s2 or l2 or "+mn-lt").startswith("+") else (s2 or l2)) == real)
+                found.append(("h?", f"{n} run(s) in {real or 'the theme font'} where the original has {own[k]}, e.g. '{k[:30]}' (a note: does not fail the check)")); seen.add((real, own[k]))
     return found
+
+def original_for(deck, slide, pptx_dir="/tmp/conv"):
+    """The reference deck's .pptx for a case (a .ppt reference: <pptx_dir>/<name>.pptx, the store's conversion), or None."""
+    root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    refs = json.load(open(os.path.join(root, "Style", "refs", "references.json"), encoding="utf-8"))["references"]
+    r = next((r for r in refs if r["name"] == deck or r["key"] == deck), None)
+    if not r: return None
+    t = os.path.join(root, "Templates", r["template"])
+    if t.lower().endswith(".pptx"): return t
+    c = os.path.join(pptx_dir, os.path.splitext(r["template"])[0] + ".pptx")
+    return c if os.path.exists(c) else None
 
 def run_mimic(folder):
     B = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -226,7 +325,10 @@ def run_mimic(folder):
         for k in ("A", "B"):
             f = os.path.join(d, k, "candidate.pptx")
             if not os.path.exists(f): continue
-            got = check(f, 1, n.get("old", []) if k == "B" else (), n.get("keep", []))
+            cj = os.path.join(B, "cases", cid, "case.json"); orig = None
+            if k == "A" and os.path.exists(cj):
+                c = json.load(open(cj)); orig = original_for(c["deck"], int(c["slide"]))
+            got = check(f, 1, n.get("old", []) if k == "B" else (), n.get("keep", []), orig, int(c["slide"]) if orig else 1)
             res[f"{cid[:3]} {k}"] = got
             print(f"{cid[:3]} {k}: " + ("pass" if not got else "; ".join(f"({c}) {m}" for c, m in got)))
     return res
@@ -237,11 +339,12 @@ if __name__ == "__main__":
     if a[0] == "--mimic":
         r = run_mimic(a[1])
         if "--json" in a: json.dump(r, open(a[a.index("--json") + 1], "w"), indent=1, ensure_ascii=False)
-        sys.exit(1 if any(r.values()) else 0)
+        sys.exit(1 if any(c != "h?" for v in r.values() for c, _ in v) else 0)
     get = lambda k, d=None: a[a.index(k) + 1] if k in a else d
     split = lambda s: [x.strip() for x in s.split(",") if x.strip()] if s else []
-    f = check(a[0], int(get("--slide", 1)), split(get("--old-names")), split(get("--keep")))
+    f = check(a[0], int(get("--slide", 1)), split(get("--old-names")), split(get("--keep")), get("--original"), int(get("--orig-slide", 1)))
     for c, m in f: print(f"({c}) {m}")
-    print("pass" if not f else f"{len(f)} finding(s)")
+    fails = [x for x in f if x[0] != "h?"]
+    print("pass" if not fails else f"{len(fails)} finding(s)", f"({len(f) - len(fails)} note(s))" if len(f) > len(fails) else "")
     if get("--json"): json.dump(f, open(get("--json"), "w"), indent=1, ensure_ascii=False)
-    sys.exit(1 if f else 0)
+    sys.exit(1 if fails else 0)

@@ -9,7 +9,8 @@
    "(b) one-line label wrapped onto 2 lines: '2024E'",
    "(b) one-line label wrapped onto 2 lines: '2025E'",
    "(b) one-line label wrapped onto 2 lines: '2026E'",
-   "(b) one-line label wrapped onto 3 lines: 'Channel expansion in lower-tier cities'"
+   "(b) one-line label wrapped onto 3 lines: 'Channel expansion in lower-tier cities'",
+   "(g) 1 of the original's 14 connector lines are missing"
   ],
   "B": "built",
   "handover_B": [
@@ -24,7 +25,8 @@
   "original_from": "LibreOffice render, real fonts",
   "A": "built",
   "handover_A": [
-   "(a) text runs outside its box 'cell': on"
+   "(a) text runs outside its box 'cell': on",
+   "(h?) 18 run(s) in Tahoma where the original has Calibri, e.g. 'The' (a note: does not fail the check)"
   ],
   "B": "built",
   "handover_B": [
@@ -49,7 +51,10 @@
   "original_from": "LibreOffice render, real fonts",
   "A": "built",
   "handover_A": [
-   "(b) one-line label wrapped onto 2 lines: 'A.T. Kearney'"
+   "(b) one-line label wrapped onto 2 lines: 'A.T. Kearney'",
+   "(h) symbol character U+F0FC in font 'Arial': draws as a box",
+   "(h) symbol character U+F0FB in font 'Arial': draws as a box",
+   "(h) symbol character U+F0FC in font 'Arial': draws as a box"
   ],
   "B": "blocked",
   "layout_raw": 0.9953,
@@ -98,7 +103,12 @@
  "H09-icon-infographic-del": {
   "original_from": "PowerPoint PDF export",
   "A": "built",
-  "handover_A": [],
+  "handover_A": [
+   "(f) no text where the original has 'LOREM IPSUM This is dummy text it is not here to b' (at 7.34, 1.69 in)",
+   "(f) no text where the original has 'LOREM IPSUM This is dummy text it is not here to b' (at 7.34, 5.52 in)",
+   "(f) no text where the original has 'LOREM IPSUM This is dummy text it is not here to b' (at 0.43, 1.73 in)",
+   "(f) no text where the original has 'LOREM IPSUM This is dummy text it is not here to b' (at 0.43, 5.52 in)"
+  ],
   "B": "blocked",
   "layout_raw": 0.6728,
   "floor": 0.35,
@@ -114,7 +124,8 @@
    "(a) text overlaps: 'PowerPoint' and 'Advisory:'",
    "(a) text overlaps: 'PowerPoint' and 'focus'",
    "(a) text overlaps: 'graphics' and 'focus'",
-   "(a) text overlaps: 'graphics' and 'on'"
+   "(a) text overlaps: 'graphics' and 'on'",
+   "(h?) 22 run(s) in Calibri where the original has Tahoma, e.g. 'Opening' (a note: does not fail the check)"
   ],
   "B": "built",
   "handover_B": [
