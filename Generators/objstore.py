@@ -1388,6 +1388,7 @@ def set_texts(obj, texts, fixed=None):
         lead = paras[:ti[0]] if ti else []                    # empty spacer paragraphs before the text stay
         trail = paras[ti[-1] + 1:] if ti else []              # and after it
         cell = tb.tag == A + "txBody"
+        old_txt = _norm_text(tb)
         for p_ in paras: tb.remove(p_)
         for p_ in lead: tb.append(p_)
         for i, line in enumerate(lines):
@@ -1411,7 +1412,69 @@ def set_texts(obj, texts, fixed=None):
                 pp.set("lvl", str(want))
             tb.append(np_)
         for p_ in trail: tb.append(p_)
+        if not cell: _keep_one_line(tb, old_txt, f)
     return _store(obj, f)
+
+def _text_width(text, sz):
+    """Rough drawn width of one line in EMU (Arial-like advance widths), for deciding whether new text still fits."""
+    em = sz / 100 * 12700
+    w = sum(0.556 if ch.isdigit() else 0.28 if ch in ".,:;!'|i l" else 0.67 if ch.isupper() else 1.0 if ord(ch) > 0x2e80 else 0.52
+            for ch in text)
+    return w * em
+
+def _keep_one_line(tb, old, f):
+    """v2.134: a one-line label or number refilled with longer text (a PDF import's box sized to its old words) must not
+    wrap into the next row: it stays on one line, a number keeps its column's right edge, and when the wider box would
+    run into its neighbour the text steps down to the smallest size the object already uses."""
+    el = tb.getparent(); bb = _xfrm(el); new = _norm_text(tb)
+    numfrag = lambda t: all(re.fullmatch(r"[-+(•]?[\d.,%\s•]+\)?", x.strip() or "0") for x in t.split("\n"))
+    joined = False
+    if "\n" in new and numfrag(new) and numfrag(old):   # a number the PDF import broke over two lines: one number again
+        paras = [p_ for p_ in tb.findall("a:p", NS) if _para_text(p_).strip()]
+        last = paras[0].findall("a:r", NS)[-1].find("a:t", NS)
+        for p_ in paras[1:]:
+            last.text = (last.text or "") + "".join(t.text or "" for t in p_.iter(A + "t")).replace("•", "").strip(); tb.remove(p_)
+        new = _norm_text(tb); joined = True
+    if not bb or not new or new == old or "\n" in new or ("\n" in old and not joined): return
+    bp = tb.find("a:bodyPr", NS)
+    ins = lambda a, d: int(bp.get(a, d)) if bp is not None else d
+    szs = [int(r.get("sz")) for r in tb.iter(A + "rPr") if r.get("sz")] or [1800]
+    sz = max(szs); line = sz / 100 * 12700 * 1.2
+    if not joined and bb[3] - ins("tIns", 45720) - ins("bIns", 45720) > line * 1.6: return      # a box sized for several lines may wrap
+    inner = bb[2] - ins("lIns", 91440) - ins("rIns", 91440)
+    need = _text_width(new, sz)
+    if need <= inner * 1.02: return
+    numeric = re.fullmatch(r"[-+(]?[\d.,%\s]+\)?", new) is not None
+    pp = [p_.find("a:pPr", NS) for p_ in tb.findall("a:p", NS)]
+    algn = next((x.get("algn") for x in pp if x is not None and x.get("algn")), "l")
+    def grown(w):
+        grow = w - inner
+        if algn == "r" or numeric: return [bb[0] - grow, bb[1], bb[2] + grow, bb[3]]
+        if algn == "ctr": return [bb[0] - grow / 2, bb[1], bb[2] + grow, bb[3]]
+        return [bb[0], bb[1], bb[2] + grow, bb[3]]
+    def hits(b):
+        for o_ in el.getparent():
+            if o_ is el or etree.QName(o_).localname != "sp" or not _text(o_): continue
+            ob = _xfrm(o_)
+            if not ob: continue
+            if min(b[1] + b[3], ob[1] + ob[3]) - max(b[1], ob[1]) > 0.5 * min(b[3], ob[3]) and min(b[0] + b[2], ob[0] + ob[2]) - max(b[0], ob[0]) > 0:
+                return True
+        return False
+    nb = grown(need * 1.04)
+    if hits(nb):                                     # no room: the object's own smaller size, if that fits better
+        small = min([int(r.get("sz")) for r in f.iter(A + "rPr") if r.get("sz")] or [sz])
+        if small < sz:
+            for r in list(tb.iter(A + "rPr")) + list(tb.iter(A + "endParaRPr")): r.set("sz", str(small))
+            need = _text_width(new, small); nb = grown(max(need * 1.04, inner)) if need > inner else bb
+    if bp is not None:
+        bp.set("wrap", "none")
+        for af in bp.findall("a:spAutoFit", NS): bp.replace(af, etree.Element(A + "noAutofit"))
+    if numeric and algn != "r":
+        for x in pp:
+            if x is not None: x.set("algn", "r")
+        if not any(x is not None for x in pp):
+            for p_ in tb.findall("a:p", NS): p_.insert(0, etree.Element(A + "pPr", algn="r"))
+    _set_xfrm(el, *nb)
 
 def set_chart_data(obj, categories, series, chart=None):
     """Replace a stored chart's data. series = [(name, [values...]), ...]. Updates the chart's cached values
