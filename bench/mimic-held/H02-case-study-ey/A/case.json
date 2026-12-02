@@ -1,0 +1,35 @@
+{
+ "id": "H02-case-study-ey",
+ "deck": "EY-graphics",
+ "slide": 235,
+ "kind": "case-study",
+ "suite": "held-out",
+ "palette": "deck",
+ "floor": {
+  "layout": 0.412,
+  "visual": 0.37,
+  "others": [
+   90,
+   187,
+   133,
+   199,
+   11,
+   65,
+   21,
+   25
+  ],
+  "deck_colours": [
+   "3C3C3C",
+   "545454",
+   "6C6C6C",
+   "848484",
+   "9C9C9C",
+   "B4B4B4",
+   "CCCCCC",
+   "E4E4E4",
+   "FCCC0C",
+   "FCE484"
+  ]
+ },
+ "skip_checks": []
+}

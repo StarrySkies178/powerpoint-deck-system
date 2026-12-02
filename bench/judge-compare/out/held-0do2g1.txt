@@ -1,0 +1,2 @@
+NOT OK
+Org chart lost all its elbow connector lines, so the boxes float unlinked and the bottom "XX" hangs loose; it fails the slide subtitle's own point

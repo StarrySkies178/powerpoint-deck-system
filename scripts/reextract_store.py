@@ -23,6 +23,10 @@ sys.path.insert(0, os.path.join(ROOT, "Generators"))
 import objstore as O  # noqa: E402
 
 STORE = os.path.join(ROOT, "Objects", "store")
+# --pptx-dir D: for a .ppt reference use D/<name>.pptx. Another LibreOffice can convert a .ppt differently (other
+# pictures, even other slide counts: 26.2 on the Mac VM gave rb and mck 4 more slides than the store was built from)
+PPTX_DIR = sys.argv[sys.argv.index("--pptx-dir") + 1] if "--pptx-dir" in sys.argv else ""
+if PPTX_DIR: i = sys.argv.index("--pptx-dir"); del sys.argv[i:i + 2]
 IDX_KEYS = ("id", "deck", "slide", "pattern", "title", "note", "n_shapes", "text", "roles_used", "complete", "bbox", "src_slide", "slots")
 
 def slide_map_rows(name):
@@ -66,6 +70,13 @@ def reextract(key, dry=False):
     keep = [o for o in cur if o.get("part_of") or o.get("vector_of")]
     meta = {o["slide"]: dict(pattern=o.get("pattern", ""), title=o.get("title", ""), note=o.get("note", "")) for o in whole.values()}
     tmp = tempfile.mkdtemp()
+    given = os.path.join(PPTX_DIR, os.path.splitext(os.path.basename(tpl))[0] + ".pptx") if PPTX_DIR else ""
+    if tpl.lower().endswith(".ppt") and os.path.exists(given):
+        tpl = given   # a .pptx converted beforehand with the LibreOffice the store was first built with (--pptx-dir)
+    elif tpl.lower().endswith(".ppt"):   # v2.92: a .ppt reference is converted by LibreOffice first, as ingest_reference.py did
+        import subprocess
+        subprocess.run(["soffice", f"-env:UserInstallation=file://{tmp}/lo", "--headless", "--convert-to", "pptx", "--outdir", tmp, tpl], check=True, capture_output=True)
+        tpl = os.path.join(tmp, os.path.splitext(os.path.basename(tpl))[0] + ".pptx")
     new = O.extract(tpl, key, tmp, meta)
     changed, added, lost, sh_plus, sh_minus = [], [], [], 0, 0
     newd = {o["id"]: o for o in new}

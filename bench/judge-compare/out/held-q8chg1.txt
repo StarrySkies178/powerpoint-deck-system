@@ -1,0 +1,2 @@
+NOT OK
+all four text blocks (LOREM IPSUM headings and body) dropped, leaving the arrows pointing at white blank gaps

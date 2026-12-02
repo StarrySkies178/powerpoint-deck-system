@@ -1,0 +1,47 @@
+{
+ "id": "H03-org-chart-atk",
+ "deck": "AT-Kearney-charts",
+ "slide": 1,
+ "kind": "org-chart",
+ "suite": "held-out",
+ "palette": "deck",
+ "floor": {
+  "layout": 0.42,
+  "visual": 0.604,
+  "others": [
+   37,
+   148,
+   219,
+   208,
+   198,
+   19,
+   68,
+   33
+  ],
+  "deck_colours": [
+   "3C3C84",
+   "545454",
+   "6C6C6C",
+   "6C843C",
+   "84843C",
+   "84846C",
+   "848484",
+   "9C0C0C",
+   "9C2424",
+   "9C9C9C",
+   "B4B49C",
+   "B4B4B4",
+   "B4CC84",
+   "CCCC6C",
+   "CCCCB4",
+   "CCCCCC",
+   "E4CCCC",
+   "E4E4CC",
+   "E4E4E4",
+   "FC9C54",
+   "FCCCCC",
+   "FCE4E4"
+  ]
+ },
+ "skip_checks": []
+}

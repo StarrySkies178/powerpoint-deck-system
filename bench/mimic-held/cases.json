@@ -1,0 +1,92 @@
+[
+ {
+  "id": "H01-combo-chart-case22-beaninnovator",
+  "deck": "Case-2022-BeAnInnovator-GenkiForest-rebuilt",
+  "key": "case22-beaninnovator",
+  "slide": 17,
+  "object": "case22-beaninnovator-017",
+  "why": "native chart",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H02-case-study-ey",
+  "deck": "EY-graphics",
+  "key": "ey",
+  "slide": 235,
+  "object": "ey-235",
+  "why": "table",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H03-org-chart-atk",
+  "deck": "AT-Kearney-charts",
+  "key": "atk",
+  "slide": 1,
+  "object": "atk-001",
+  "why": "connectors",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H04-gantt-atk",
+  "deck": "AT-Kearney-charts",
+  "key": "atk",
+  "slide": 15,
+  "object": "atk-015",
+  "why": "timeline",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H05-text-columns-rb",
+  "deck": "Roland-Berger-modules",
+  "key": "rb",
+  "slide": 217,
+  "object": "rb-217",
+  "why": "text-led",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H06-map-map",
+  "deck": "Maps-world-US-China",
+  "key": "map",
+  "slide": 8,
+  "object": "map-008",
+  "why": "Chinese",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H07-issue-tree-rb",
+  "deck": "Roland-Berger-modules",
+  "key": "rb",
+  "slide": 352,
+  "object": "rb-352",
+  "why": "random",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H08-gantt-mck",
+  "deck": "McKinsey-frequently-used",
+  "key": "mck",
+  "slide": 266,
+  "object": "mck-266",
+  "why": "random",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H09-icon-infographic-del",
+  "deck": "Deloitte-timesaver",
+  "key": "del",
+  "slide": 220,
+  "object": "del-220",
+  "why": "random",
+  "original_from": "PowerPoint PDF export"
+ },
+ {
+  "id": "H10-text-columns-ey",
+  "deck": "EY-graphics",
+  "key": "ey",
+  "slide": 242,
+  "object": "ey-242",
+  "why": "random",
+  "original_from": "LibreOffice render, real fonts"
+ }
+]

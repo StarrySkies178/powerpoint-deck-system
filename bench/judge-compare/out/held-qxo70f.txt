@@ -1,0 +1,2 @@
+OK
+near-exact, polished mimic of the full Gantt chart and banner; only the two Remark check marks show as small empty boxes, a minor local glyph difference

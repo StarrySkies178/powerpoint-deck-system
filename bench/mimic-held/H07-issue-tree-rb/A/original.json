@@ -1,0 +1,68 @@
+{
+ "size_in": [
+  10.835,
+  7.5
+ ],
+ "title": {
+  "text": "TOP DOWN",
+  "left_in": 0.804,
+  "top_in": 1.102,
+  "box": [
+   0.804,
+   1.102,
+   9.361,
+   0.722
+  ],
+  "above": 0,
+  "pt": 21.0,
+  "bold": true,
+  "font": "Arial",
+  "colour": "000000"
+ },
+ "body": {
+  "median_pt": 17.0,
+  "min_pt": 17.0
+ },
+ "margins": {
+  "left_in": 0.866,
+  "right_in": 0.701
+ },
+ "fonts": {
+  "latin": [
+   "Arial"
+  ],
+  "ea": [],
+  "cjk": false
+ },
+ "theme_colours": [
+  "000000",
+  "0000EE",
+  "0369A3",
+  "18A303",
+  "551A8B",
+  "8E03A3",
+  "A33E03",
+  "C9211E",
+  "C99C00",
+  "FFFFFF"
+ ],
+ "render_colours": [
+  "3C6C84",
+  "545454",
+  "6C6C6C",
+  "6C9C9C",
+  "848484",
+  "849C9C",
+  "849CB4",
+  "9C9C9C",
+  "9CB4B4",
+  "9CB4CC",
+  "B4B4B4",
+  "B4CCCC",
+  "B4CCE4",
+  "B4E4E4",
+  "CCCCCC",
+  "CCE4E4",
+  "E4E4E4"
+ ]
+}

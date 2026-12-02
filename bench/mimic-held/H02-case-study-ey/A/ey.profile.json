@@ -1,0 +1,106 @@
+{
+ "source": "EY-graphics.pptx",
+ "size": [
+  10.0,
+  7.5
+ ],
+ "fonts": {
+  "latin": "Tahoma",
+  "body": "Tahoma",
+  "ea": null
+ },
+ "title": {
+  "text_top": 0.335,
+  "text_bottom": 1.51,
+  "align_to": "top",
+  "x": 0.376,
+  "y": 0.296,
+  "w": 5.6,
+  "h": 0.736,
+  "ins_t": 0.05,
+  "ins_b": 0.05,
+  "pt": 24.0,
+  "lines": 2,
+  "bold": false,
+  "colour": "FFD200",
+  "anchor": "t",
+  "sub": {
+   "colour": "FFD200",
+   "pt": 18
+  },
+  "band": null,
+  "rule": null
+ },
+ "crumb": null,
+ "body": {
+  "pt": 16.0,
+  "label_pt": 9.0,
+  "text": "646464"
+ },
+ "margins": {
+  "left": 0.376,
+  "right": 0.3,
+  "body_top": 1.45
+ },
+ "source_line": {
+  "x": 0.486,
+  "y": 7.006,
+  "pt": 18,
+  "colour": "999999"
+ },
+ "page": null,
+ "footer": {
+  "text": "Advisory: focus on performance",
+  "x": 3.031,
+  "y": 7.006,
+  "pt": 18,
+  "colour": "999999"
+ },
+ "roles": {
+  "main": "FFD200",
+  "secondary": "FFD200",
+  "accent": "FFD200",
+  "text": "646464",
+  "grey1": "646464",
+  "grey2": "808080",
+  "grey3": "999999",
+  "grey4": "CCCCCC",
+  "panel": "F2F2F2",
+  "tint": "FFD200"
+ },
+ "colours_ranked": [
+  "FFD200"
+ ],
+ "neutrals_ranked": [
+  "808080",
+  "CCCCCC",
+  "999999",
+  "646464"
+ ],
+ "chart": {
+  "value_axis": false,
+  "gridlines": false,
+  "pt": null
+ },
+ "table": {
+  "header_fill": null,
+  "header_text": null,
+  "body_fill": null,
+  "pt": null,
+  "header_rule": null,
+  "row_rule": null,
+  "header_bold": true,
+  "style": "bands"
+ },
+ "panel": null,
+ "theme": [
+  "545454",
+  "646464",
+  "808080",
+  "C0C0C0",
+  "E7BE00",
+  "FFD200",
+  "FFFFFF"
+ ],
+ "variants": {}
+}

@@ -1,0 +1,2 @@
+NOT OK
+Waterfall left over from the old content (2026 heading, "Revnue in 2021", same 7.0/6.0/1.9/10.4 values) and legend text overlaps its swatches

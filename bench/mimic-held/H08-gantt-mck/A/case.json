@@ -1,0 +1,40 @@
+{
+ "id": "H08-gantt-mck",
+ "deck": "McKinsey-frequently-used",
+ "slide": 266,
+ "kind": "gantt",
+ "suite": "held-out",
+ "palette": "deck",
+ "floor": {
+  "layout": 0.317,
+  "visual": 0.585,
+  "others": [
+   37,
+   282,
+   53,
+   230,
+   101,
+   286,
+   197,
+   215
+  ],
+  "deck_colours": [
+   "0C0C0C",
+   "242424",
+   "3C240C",
+   "3C3C3C",
+   "545454",
+   "6C3C0C",
+   "6C6C6C",
+   "845424",
+   "848484",
+   "9C5424",
+   "9C9C9C",
+   "B46C24",
+   "B4B4B4",
+   "CCCCCC",
+   "E4E4E4"
+  ]
+ },
+ "skip_checks": []
+}

@@ -1,0 +1,63 @@
+{
+ "size_in": [
+  10.0,
+  7.5
+ ],
+ "title": {
+  "text": "Thoughtleadership",
+  "left_in": 0.486,
+  "top_in": 0.172,
+  "box": [
+   0.486,
+   0.159,
+   3.568,
+   0.494
+  ],
+  "above": 0,
+  "pt": 30.0,
+  "bold": true,
+  "font": "Arial",
+  "colour": "646464"
+ },
+ "body": {
+  "median_pt": 12.0,
+  "min_pt": 10.0
+ },
+ "margins": {
+  "left_in": 0.569,
+  "right_in": 0.777
+ },
+ "fonts": {
+  "latin": [
+   "Arial",
+   "Calibri",
+   "Tahoma"
+  ],
+  "ea": [],
+  "cjk": false
+ },
+ "theme_colours": [
+  "545454",
+  "646464",
+  "808080",
+  "C0C0C0",
+  "E7BE00",
+  "FFD200",
+  "FFFFFF"
+ ],
+ "render_colours": [
+  "0C0C0C",
+  "242424",
+  "3C3C3C",
+  "545454",
+  "6C6C6C",
+  "848484",
+  "9C9C9C",
+  "B4B4B4",
+  "CCCCB4",
+  "CCCCCC",
+  "E4E4E4",
+  "FCCC0C",
+  "FCE484"
+ ]
+}

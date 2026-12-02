@@ -1,0 +1,133 @@
+{
+ "source": "EY-graphics.pptx",
+ "size": [
+  10.0,
+  7.5
+ ],
+ "fonts": {
+  "latin": "Calibri",
+  "body": "Tahoma",
+  "ea": null
+ },
+ "title": {
+  "text_top": 0.15,
+  "text_bottom": 1.17,
+  "align_to": "top",
+  "x": 0.49,
+  "y": 0.16,
+  "w": 3.6,
+  "h": 0.74,
+  "ins_t": 0.04,
+  "ins_b": 0.0,
+  "pt": 30.0,
+  "lines": 1,
+  "bold": true,
+  "colour": "646464",
+  "anchor": "t",
+  "sub": null,
+  "band": null,
+  "rule": {
+   "colour": "FFD200",
+   "x": 0.495,
+   "y": 1.14,
+   "w": 9.0
+  }
+ },
+ "crumb": null,
+ "body": {
+  "pt": 12.0,
+  "label_pt": 9.0,
+  "text": "646464"
+ },
+ "margins": {
+  "left": 0.5,
+  "right": 0.5,
+  "body_top": 1.47
+ },
+ "source_line": {
+  "x": 0.5,
+  "y": 7.4,
+  "pt": 8.0,
+  "colour": "646464"
+ },
+ "page": null,
+ "footer": null,
+ "roles": {
+  "main": "FFD200",
+  "secondary": "FFD200",
+  "accent": "FFD200",
+  "text": "646464",
+  "grey1": "303030",
+  "grey2": "4F4F4F",
+  "grey3": "646464",
+  "grey4": "9A9A9A",
+  "panel": "F0F0F0",
+  "tint": "FFD200"
+ },
+ "colours_ranked": [
+  "FFD200"
+ ],
+ "neutrals_ranked": [
+  "646464",
+  "303030",
+  "F0F0F0",
+  "9A9A9A",
+  "4F4F4F",
+  "C1C1C1"
+ ],
+ "chart": {
+  "value_axis": false,
+  "gridlines": false,
+  "pt": null
+ },
+ "table": {
+  "header_fill": "2E2E2E",
+  "header_text": "FFFFFF",
+  "body_fill": "F2F2F2",
+  "pt": 8.5,
+  "header_rule": [
+   "C1C1C1",
+   0.25
+  ],
+  "row_rule": [
+   "C1C1C1",
+   0.25
+  ],
+  "header_bold": false,
+  "style": "bands"
+ },
+ "panel": null,
+ "theme": [
+  "545454",
+  "646464",
+  "808080",
+  "C0C0C0",
+  "E7BE00",
+  "FFD200",
+  "FFFFFF"
+ ],
+ "variants": {
+  "dark_panel": {
+   "slide": 229,
+   "fill": "646464",
+   "x": 0.5,
+   "y": 1.29,
+   "w": 9.0,
+   "h": 5.38,
+   "title": {
+    "colour": "FFFFFF",
+    "bold": true,
+    "pt": 72.0,
+    "x": 0.74,
+    "y": 1.33,
+    "w": 8.28
+   },
+   "body": {
+    "colour": "FFFFFF",
+    "pt": 20.0,
+    "italic": null
+   }
+  }
+ },
+ "_note": "Measured by scripts/make_style_profile.py (slides 220-246), then edited by eye to slide 242: title box, yellow rule under the title, Calibri as theme font."
+}

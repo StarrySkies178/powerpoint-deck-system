@@ -1,0 +1,103 @@
+{
+ "source": "AT-Kearney-charts.ppt (slide 15, measured from the picture for this case)",
+ "size": [
+  10.0,
+  7.5
+ ],
+ "fonts": {
+  "latin": "Arial",
+  "body": "Arial",
+  "ea": null
+ },
+ "title": {
+  "text_top": 0.84,
+  "text_bottom": 1.24,
+  "align_to": "top",
+  "x": 0.267,
+  "y": 0.84,
+  "w": 9.45,
+  "h": 0.363,
+  "pt": 24.0,
+  "lines": 1,
+  "bold": false,
+  "colour": "000000",
+  "anchor": "t",
+  "sub": null,
+  "band": null,
+  "rule": {
+   "x": 0.0,
+   "y": 0.35,
+   "w": 10.0,
+   "colour": "9B1717"
+  }
+ },
+ "crumb": {
+  "x": 7.7,
+  "y": 0.13,
+  "pt": 14.0,
+  "bold": false,
+  "colours": [
+   "000000"
+  ]
+ },
+ "body": {
+  "pt": 12.0,
+  "label_pt": 10.0,
+  "text": "000000"
+ },
+ "margins": {
+  "left": 0.262,
+  "right": 0.287,
+  "body_top": 1.7
+ },
+ "source_line": {
+  "x": 0.267,
+  "y": 7.11,
+  "pt": 8.0,
+  "colour": "000000"
+ },
+ "page": null,
+ "footer": {
+  "x": 7.54,
+  "y": 7.23,
+  "pt": 8.0,
+  "colour": "9C9C9C",
+  "text": "A.T. Kearney Format_Library_MS2010"
+ },
+ "roles": {
+  "main": "9B1717",
+  "secondary": "FEDAB6",
+  "accent": "778242",
+  "text": "000000",
+  "grey1": "545454",
+  "grey2": "858274",
+  "grey3": "ADABA1",
+  "grey4": "EFEEEC",
+  "panel": "EFEEEC"
+ },
+ "colours_ranked": [
+  "9B1717",
+  "778242",
+  "FEDAB6"
+ ],
+ "neutrals_ranked": [
+  "EFEEEC",
+  "ADABA1",
+  "858274",
+  "545454"
+ ],
+ "chart": {
+  "value_axis": false,
+  "gridlines": false,
+  "pt": 10.0
+ },
+ "table": {
+  "header_fill": "858274",
+  "header_text": "FFFFFF",
+  "body_fill": "EFEEEC",
+  "pt": 12.0
+ },
+ "highlight": {
+  "chart": "main"
+ }
+}

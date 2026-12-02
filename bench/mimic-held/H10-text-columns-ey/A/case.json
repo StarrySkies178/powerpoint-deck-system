@@ -1,0 +1,35 @@
+{
+ "id": "H10-text-columns-ey",
+ "deck": "EY-graphics",
+ "slide": 242,
+ "kind": "text-columns",
+ "suite": "held-out",
+ "palette": "deck",
+ "floor": {
+  "layout": 0.425,
+  "visual": 0.511,
+  "others": [
+   87,
+   9,
+   129,
+   137,
+   161,
+   126,
+   133,
+   184
+  ],
+  "deck_colours": [
+   "545454",
+   "6C6C6C",
+   "848484",
+   "9C9C9C",
+   "B4B4B4",
+   "CCCCB4",
+   "CCCCCC",
+   "E4E4E4",
+   "FCCC0C",
+   "FCE484"
+  ]
+ },
+ "skip_checks": []
+}

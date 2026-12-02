@@ -1,0 +1,2 @@
+NOT OK
+Title and subtitle missing from the black header band, leaving it empty; rest of the slide matches closely

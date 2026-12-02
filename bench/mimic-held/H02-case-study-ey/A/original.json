@@ -1,0 +1,63 @@
+{
+ "size_in": [
+  10.0,
+  7.5
+ ],
+ "title": {
+  "text": "Bringing patients intofocusUsing analytics to create a 360-degreeview",
+  "left_in": 0.376,
+  "top_in": 0.335,
+  "box": [
+   0.376,
+   0.296,
+   4.582,
+   0.736
+  ],
+  "above": 0,
+  "pt": 24.0,
+  "bold": false,
+  "font": "Calibri",
+  "colour": "FFD200"
+ },
+ "body": {
+  "median_pt": 16.0,
+  "min_pt": 16.0
+ },
+ "margins": {
+  "left_in": 0.0,
+  "right_in": 0.3
+ },
+ "fonts": {
+  "latin": [
+   "Arial",
+   "Calibri",
+   "Tahoma"
+  ],
+  "ea": [],
+  "cjk": false
+ },
+ "theme_colours": [
+  "545454",
+  "646464",
+  "808080",
+  "C0C0C0",
+  "E7BE00",
+  "FFD200",
+  "FFFFFF"
+ ],
+ "render_colours": [
+  "0C0C0C",
+  "242424",
+  "3C3C3C",
+  "542424",
+  "545454",
+  "6C6C6C",
+  "848484",
+  "9C9C9C",
+  "B4B4B4",
+  "CCCCCC",
+  "E4E4E4",
+  "FCCC0C",
+  "FCE484"
+ ]
+}

@@ -1,0 +1,2 @@
+NOT OK
+Near-exact mimic, but text overlaps: "2B2O" runs into "New Product" and the chart legend ("Bearish" over its swatch, garbled "Ms Base").

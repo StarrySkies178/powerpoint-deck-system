@@ -1,0 +1,131 @@
+{
+ "H01-combo-chart-case22-beaninnovator": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [
+   "(b) one-line label wrapped onto 2 lines: 'Genki Forest is expected to achieve the revenue of'",
+   "(b) one-line label wrapped onto 2 lines: '2022E'",
+   "(b) one-line label wrapped onto 2 lines: '2023E'",
+   "(b) one-line label wrapped onto 2 lines: '2024E'",
+   "(b) one-line label wrapped onto 2 lines: '2025E'",
+   "(b) one-line label wrapped onto 2 lines: '2026E'",
+   "(b) one-line label wrapped onto 3 lines: 'Channel expansion in lower-tier cities'"
+  ],
+  "B": "built",
+  "handover_B": [
+   "(b) one-line label wrapped onto 2 lines: 'Genki Forest tea drinks could bring about 21.8 Bn '",
+   "(b) one-line label wrapped onto 2 lines: 'Outlet openings in county-level towns'"
+  ],
+  "layout_raw": 0.9439,
+  "floor": 0.676,
+  "std": "11/11"
+ },
+ "H02-case-study-ey": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [
+   "(a) text runs outside its box 'cell': on"
+  ],
+  "B": "built",
+  "handover_B": [
+   "(a) text runs outside its box 'cell': risk",
+   "(a) text runs outside its box 'cell': and"
+  ],
+  "layout_raw": 0.9305,
+  "floor": 0.412,
+  "std": "9/10"
+ },
+ "H03-org-chart-atk": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 0.9662,
+  "floor": 0.42,
+  "std": "9/10"
+ },
+ "H04-gantt-atk": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [
+   "(b) one-line label wrapped onto 2 lines: 'A.T. Kearney'"
+  ],
+  "B": "blocked",
+  "layout_raw": 0.9953,
+  "floor": 0.423,
+  "std": "10/10"
+ },
+ "H05-text-columns-rb": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 0.9974,
+  "floor": 0.408,
+  "std": "10/10"
+ },
+ "H06-map-map": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 1.0,
+  "floor": 0.451,
+  "std": "8/11"
+ },
+ "H07-issue-tree-rb": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [],
+  "B": "blocked",
+  "layout_raw": 1.0,
+  "floor": 0.448,
+  "std": "10/10"
+ },
+ "H08-gantt-mck": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 1.0,
+  "floor": 0.317,
+  "std": "9/10"
+ },
+ "H09-icon-infographic-del": {
+  "original_from": "PowerPoint PDF export",
+  "A": "built",
+  "handover_A": [],
+  "B": "blocked",
+  "layout_raw": 0.6728,
+  "floor": 0.35,
+  "std": "8/9"
+ },
+ "H10-text-columns-ey": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [
+   "(a) text overlaps: 'Page' and 'Page'",
+   "(a) text overlaps: '242' and 'Page'",
+   "(a) text overlaps: 'Useful' and 'Advisory:'",
+   "(a) text overlaps: 'PowerPoint' and 'Advisory:'",
+   "(a) text overlaps: 'PowerPoint' and 'focus'",
+   "(a) text overlaps: 'graphics' and 'focus'",
+   "(a) text overlaps: 'graphics' and 'on'"
+  ],
+  "B": "built",
+  "handover_B": [
+   "(a) text overlaps: 'Page' and 'Page'",
+   "(a) text overlaps: '118' and 'Page'",
+   "(a) text overlaps: 'Client' and 'Advisory:'",
+   "(a) text overlaps: 'briefing' and 'Advisory:'",
+   "(a) text overlaps: 'pack' and 'research'"
+  ],
+  "layout_raw": 0.9188,
+  "floor": 0.425,
+  "std": "10/10"
+ }
+}
