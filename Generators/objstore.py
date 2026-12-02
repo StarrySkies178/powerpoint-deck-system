@@ -644,6 +644,18 @@ def _lane_units(f, idx, unit):
         if len(hits) == 1: unit[hits[0]].append(j)
     return unit
 
+def _fresh_ids(f, placed, g):
+    """v2.113: a copied unit gets ids no other shape has, and its connectors' ends follow its own shapes."""
+    used = {int(c.get("id")) for c in f.iter(P + "cNvPr") if (c.get("id") or "").isdigit()}
+    used |= {int(c.get("id")) for e in placed for c in e.iter(P + "cNvPr") if (c.get("id") or "").isdigit()}
+    nxt = max(used | {0}) + 1; remap = {}
+    for e in g:
+        for c in e.iter(P + "cNvPr"):
+            remap[c.get("id")] = str(nxt); c.set("id", str(nxt)); nxt += 1
+    for e in g:
+        for cx in e.iter(A + "stCxn", A + "endCxn"):
+            if cx.get("id") in remap: cx.set("id", remap[cx.get("id")])
+
 def _units(f, idx):
     """Attach each repeated shape's label (text-only boxes inside or nearest to it) so they move together."""
     kids = list(f); reps = [kids[i] for i in idx]
@@ -860,6 +872,18 @@ def _extend(obj, n, indices=None, strict=True):
                          "Use a generator for the pattern, or pass indices=[...] (see elements())")
     unit = _units(f, idx) if mode == "shapes" else _label_units(f, idx, extra)
     if not circular_hint(f, idx): unit = _lane_units(f, idx, unit)
+    # v2.113: a connector that ends on a repeat (an org-chart line into a box) belongs to that repeat: it is copied,
+    # moved and removed with it, its end re-tied to the copy
+    taken = set(idx) | {t for v in unit.values() for t in v}
+    rid = {}
+    for i in idx:
+        for e in [kids[i]] + [kids[t] for t in unit[i]]:
+            for c in e.iter(P + "cNvPr"): rid[c.get("id")] = i
+    for j, el in enumerate(kids):
+        if j in taken or el.tag != P + "cxnSp": continue
+        ends = [c.get("id") for c in el.iter(A + "stCxn", A + "endCxn")]
+        hit = {rid[x] for x in ends if x in rid}
+        if len(hit) == 1: unit[hit.pop()].append(j)
     bbs = {i: _xfrm(kids[i]) for i in idx}
     cs = {i: (b[0] + b[2] / 2, b[1] + b[3] / 2) for i, b in bbs.items()}
     mx = sum(c[0] for c in cs.values()) / len(cs); my = sum(c[1] for c in cs.values()) / len(cs)
@@ -958,7 +982,7 @@ def _extend(obj, n, indices=None, strict=True):
         first, last = bbs[order[0]], bbs[order[-1]]
         start, end = key(first), key(last) + size_of(last)
         size = sum(size_of(bbs[i]) for i in order) / len(order)
-        gap = ((end - start) - len(order) * size) / max(1, len(order) - 1)
+        gap = ((end - start) - len(order) * size) / max(1, len(order) - 1); gap0 = gap
         new_size = min(size, ((end - start) - (n - 1) * gap) / n)
         pictured = any(e.tag == P + "pic" or e.find(".//a:blip", NS) is not None for i in order for e in members[i])
         if n < len(order) and n >= 2:   # v2.105: fewer items spread over the same span instead of keeping the old pitch
@@ -966,6 +990,9 @@ def _extend(obj, n, indices=None, strict=True):
             else: new_size = ((end - start) - (n - 1) * gap) / n                    # shapes grow along the flow; the gaps stay
         elif n > len(order) and n >= 2 and ((end - start) - n * size) / (n - 1) >= 0.25 * size:
             new_size = size; gap = ((end - start) - n * size) / (n - 1)            # small items with wide gaps: the gaps give way
+        if n > len(order):   # v2.113: more items that still fit inside the drawing at their own pitch keep size and pitch
+            ext = max((key(_xfrm(e)) + size_of(_xfrm(e)) for e in kids if _xfrm(e)), default=end)
+            if start + n * size + (n - 1) * gap0 <= ext + 0.02 * size: new_size = size; gap = gap0
         if new_size < size * 0.35:
             new_size = size * 0.35; gap = ((end - start) - n * new_size) / max(1, n - 1)
         k = new_size / size
@@ -974,11 +1001,18 @@ def _extend(obj, n, indices=None, strict=True):
             g = clone(src); b = bbs[src]; c = cs[src]
             # scale the unit along the flow axis only for the shape; labels keep height, get the new width
             shape_start = start + j * (new_size + gap)
+            pic0 = g[0].tag == P + "pic" or g[0].find(".//a:blip", NS) is not None
             for m_, e in enumerate(g):
                 eb = _xfrm(e)
-                if m_ == 0:                                            # the repeated shape: shrinks along the flow
-                    if horiz: _set_xfrm(e, shape_start, eb[1], eb[2] * k, eb[3])
-                    else: _set_xfrm(e, eb[0], shape_start, eb[2], eb[3] * k)
+                same_box = m_ and all(abs(eb[t] - b[t]) <= 0.1 * max(b[2], b[3]) for t in range(4))   # v2.113: its outline
+                if m_ == 0 or same_box:                                # the repeated shape (and a frame on it): shrinks along the flow
+                    if pic0 and k < 1:                                 # v2.113: a picture keeps its aspect (and its frame with it)
+                        off_ = ((eb[0] - b[0]) * k, (eb[1] - b[1]) * k)
+                        if horiz: _set_xfrm(e, shape_start + off_[0], b[1] + off_[1], eb[2] * k, eb[3] * k)
+                        else: _set_xfrm(e, b[0] + off_[0], shape_start + off_[1], eb[2] * k, eb[3] * k)
+                    elif horiz: _set_xfrm(e, shape_start + (eb[0] - b[0]) * k, eb[1], eb[2] * k, eb[3])
+                    else: _set_xfrm(e, eb[0], shape_start + (eb[1] - b[1]) * k, eb[2], eb[3] * k)
+                elif e.tag == P + "cxnSp": move([e], (shape_start - key(b)) if horiz else 0, 0 if horiz else (shape_start - key(b)))
                 else:                                                  # its labels: keep their size unless wider than a slot
                     off = key(eb) + size_of(eb) / 2 - key(b)                  # label centre relative to its shape
                     if 0 <= off <= size: ncen = shape_start + off / size * new_size  # on the shape: keeps its relative place
@@ -987,6 +1021,7 @@ def _extend(obj, n, indices=None, strict=True):
                     ew = min(size_of(eb), new_size + gap * 0.9) if size_of(eb) > new_size + gap else size_of(eb)
                     if horiz: _set_xfrm(e, ncen - ew / 2, eb[1], ew, eb[3])
                     else: _set_xfrm(e, eb[0], ncen - ew / 2, eb[2], ew)
+            if j >= len(order) or src != order[j]: _fresh_ids(f, new, g)
             new += g
     for j, e in enumerate(new): f.insert(insert_at + j, e)
     obj["id"] += f".x{n}"; obj["extend_mode"] = "ring-rebuilt" if circular else mode

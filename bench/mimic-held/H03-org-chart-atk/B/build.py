@@ -11,9 +11,11 @@ texts = ["CEO",
          "Operations", "Commercial", "Finance",
          "Plants", "Supply chain", "Sales", "Controlling",
          "Plant North", "Logistics", "Marketing", "Treasury",
-         "Plant South", "Purchasing", "Key accounts",
+         "Plant South", "Purchasing", "Key accounts", "Tax",
          "Quality"]
-obj = O.set_texts(O.get(STORE, "atk-001"), texts,   # v2.102 (fix A5): non-slot text reachable through fixed=
+# v2.113 (fix A7c): one box more in the Finance branch, its connector copied with it
+obj = O.extend(O.get(STORE, "atk-001"), 3, indices=[25, 26], strict=False)
+obj = O.set_texts(obj, texts,   # v2.102 (fix A5): non-slot text reachable through fixed=
                   fixed={"Elbow connectors, boxes are rectangle or left-right arrows": "Three divisions after the restructuring",
                          "Organizational chart": "Group structure"})
 # v2.101 (fix A2): place() now keeps connector links, so the object is placed whole, connectors included.
