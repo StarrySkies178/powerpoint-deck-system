@@ -14,9 +14,7 @@ texts = ["CEO",
          "Plant South", "Purchasing", "Key accounts",
          "Quality"]
 obj = O.set_texts(O.get(STORE, "atk-001"), texts)
-for e in O.elements(obj):
-    if e["kind"] == "cxnSp": continue
-    piece = O.element(obj, e["i"])
-    X, Y, W, H = [v / E for v in piece["bbox"]]
-    r = O.place("candidate.pptx", 1, piece, (X, Y, W, H), STORE, colours="original")
-    if r["warnings"]: print(e["i"], r["warnings"])
+# v2.101 (fix A2): place() now keeps connector links, so the object is placed whole, connectors included.
+X, Y, W, H = [v / E for v in obj["bbox"]]
+r = O.place("candidate.pptx", 1, obj, (X, Y, W, H), STORE, colours="original")
+if r["warnings"]: print(r["warnings"])

@@ -1409,7 +1409,13 @@ def place(pptx_path, slide_no, obj, box_in, store_dir, keep_aspect=True, align="
     kids = [c for c in tree if c.tag in (P + "sp", P + "grpSp", P + "graphicFrame", P + "cxnSp", P + "pic", P + "contentPart")]
     at = _layer_index(tree, kids, layer, (ax, ay, tw, th))
     for root_ in ([g] if g is not None else []) + tables:
-        for c in root_.iter(P + "cNvPr"): c.set("id", str(nid)); nid += 1
+        remap = {}
+        for c in root_.iter(P + "cNvPr"):
+            if c.get("id"): remap.setdefault(c.get("id"), str(nid))
+            c.set("id", str(nid)); nid += 1
+        for cx in list(root_.iter(A + "stCxn", A + "endCxn")):   # v2.101: connector ends follow their shapes' new ids
+            if cx.get("id") in remap: cx.set("id", remap[cx.get("id")])
+            else: cx.getparent().remove(cx)                       # end on a shape not placed with it: leave it free
         if at is None: tree.append(root_)
         else: tree.insert(at, root_); at += 1
     files[sname] = etree.tostring(sl, xml_declaration=True, encoding="UTF-8", standalone=True)

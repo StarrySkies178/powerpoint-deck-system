@@ -9,11 +9,7 @@ import objstore as O
 STORE = os.path.join(ROOT, "Objects/store")
 E = 914400
 obj = O.set_texts(O.get(STORE, "atk-001"), ["XXX"] + ["XX"] * 15)
-skipped = []
-for e in O.elements(obj):
-    if e["kind"] == "cxnSp": skipped.append(e["i"]); continue
-    piece = O.element(obj, e["i"])
-    X, Y, W, H = [v / E for v in piece["bbox"]]
-    r = O.place("candidate.pptx", 1, piece, (X, Y, W, H), STORE, colours="original")
-    if r["warnings"]: print(e["i"], r["warnings"])
-print("connectors left out:", skipped)
+# v2.101 (fix A2): place() now keeps connector links, so the object is placed whole, connectors included.
+X, Y, W, H = [v / E for v in obj["bbox"]]
+r = O.place("candidate.pptx", 1, obj, (X, Y, W, H), STORE, colours="original")
+if r["warnings"]: print(r["warnings"])
