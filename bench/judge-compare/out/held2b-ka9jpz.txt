@@ -1,0 +1,2 @@
+OK
+Same look with the new content; month labels and legend updated, nothing overlapping, cut or left over, only legend spacing a bit wider.

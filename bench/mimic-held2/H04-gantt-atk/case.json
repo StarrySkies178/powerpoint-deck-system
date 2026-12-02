@@ -1,0 +1,46 @@
+{
+ "id": "H04-gantt-atk",
+ "deck": "AT-Kearney-charts",
+ "slide": 11,
+ "kind": "gantt",
+ "suite": "held-out",
+ "palette": "deck",
+ "floor": {
+  "layout": 0.453,
+  "visual": 0.618,
+  "others": [
+   120,
+   226,
+   148,
+   224,
+   204,
+   124,
+   135,
+   223
+  ],
+  "deck_colours": [
+   "3C3C84",
+   "6C6C6C",
+   "6C843C",
+   "84843C",
+   "84846C",
+   "848484",
+   "9C0C0C",
+   "9C2424",
+   "9C9C9C",
+   "B45454",
+   "B49C9C",
+   "B4B49C",
+   "B4B4B4",
+   "CC8484",
+   "CCCCB4",
+   "CCCCCC",
+   "E4B4B4",
+   "E4CCCC",
+   "E4E4E4",
+   "FC9C54",
+   "FCE4E4"
+  ]
+ },
+ "skip_checks": []
+}

@@ -1,0 +1,120 @@
+{
+ "source": "Case-2024-CVCJ-JORU-rebuilt.pptx",
+ "size": [
+  13.333,
+  7.5
+ ],
+ "fonts": {
+  "latin": "Arial",
+  "body": "Arial",
+  "ea": null
+ },
+ "title": {
+  "text_top": 0.309,
+  "text_bottom": 0.751,
+  "align_to": "top",
+  "x": 0.148,
+  "y": 0.309,
+  "w": 4.7,
+  "h": 0.442,
+  "ins_t": 0.0,
+  "ins_b": 0.0,
+  "pt": 26.0,
+  "lines": 1,
+  "bold": false,
+  "colour": "000000",
+  "anchor": "t",
+  "sub": null,
+  "band": null,
+  "rule": null
+ },
+ "crumb": null,
+ "body": {
+  "pt": 14.5,
+  "label_pt": 12.0,
+  "text": "000000"
+ },
+ "margins": {
+  "left": 0.14,
+  "right": 0.1,
+  "body_top": 1.22
+ },
+ "source_line": {
+  "x": 0.21,
+  "y": 7.23,
+  "pt": 11.0,
+  "colour": "AFAFAF"
+ },
+ "page": null,
+ "footer": null,
+ "roles": {
+  "main": "8A3C45",
+  "secondary": "991E15",
+  "accent": "991E15",
+  "text": "000000",
+  "grey1": "6B6767",
+  "grey2": "897F7B",
+  "grey3": "CFCCCC",
+  "grey4": "EECBCD",
+  "panel": "F4E5E6",
+  "tint": "F4E5E6"
+ },
+ "colours_ranked": [
+  "8A3C45",
+  "991E15",
+  "D16064",
+  "D39EA4",
+  "6279B1",
+  "644D31"
+ ],
+ "neutrals_ranked": [
+  "897F7B",
+  "F4E5E6",
+  "CFCCCC",
+  "EECBCD",
+  "6B6767",
+  "F1D7BE"
+ ],
+ "chart": {
+  "value_axis": false,
+  "gridlines": false,
+  "pt": 11.5
+ },
+ "table": {
+  "header_fill": null,
+  "header_text": null,
+  "body_fill": null,
+  "pt": null,
+  "header_rule": null,
+  "row_rule": null,
+  "header_bold": true,
+  "style": "bands"
+ },
+ "panel": {
+  "chip": "rect",
+  "fill": null,
+  "text": "151416",
+  "size": 0.18,
+  "chip_pt": 14.5,
+  "pt": 14.5,
+  "bold": false,
+  "colour": "151416",
+  "rule": null,
+  "n": 4
+ },
+ "theme": [
+  "000000",
+  "0000FF",
+  "1F497D",
+  "4BACC6",
+  "4F81BD",
+  "800080",
+  "8064A2",
+  "9BBB59",
+  "C0504D",
+  "EEECE1",
+  "F79646",
+  "FFFFFF"
+ ],
+ "variants": {}
+}

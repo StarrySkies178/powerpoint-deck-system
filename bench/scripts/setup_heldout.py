@@ -15,7 +15,7 @@ import json, os, random, statistics as st, subprocess, sys
 B = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); ROOT = os.path.dirname(B); sys.path.insert(0, os.path.join(B, "scripts"))
 from bench_score import measure, render_pdf_page, dominant_colours, layout_raw, visual_raw
 from pptx import Presentation
-H = os.path.join(B, "mimic-held"); T = "/tmp/heldout"; os.makedirs(T, exist_ok=True)
+H = os.path.join(B, sys.argv[sys.argv.index("--dir") + 1] if "--dir" in sys.argv else "mimic-held"); T = "/tmp/heldout"; os.makedirs(T, exist_ok=True)
 
 def fonts_ok():
     bad = []
@@ -64,7 +64,8 @@ def slide_text(pptx, n):
 BRIEF = open(os.path.join(B, "mimic", "C08-risk-matrix-mindcraft", "brief.md"), encoding="utf-8").read()
 
 def brief(cid, ref, sid, case):
-    s = BRIEF.replace("C08-risk-matrix-mindcraft", cid).replace("bench/mimic/" + cid, "bench/mimic-held/" + cid)
+    hd = os.path.basename(H)
+    s = BRIEF.replace("C08-risk-matrix-mindcraft", cid).replace("bench/mimic/" + cid, f"bench/{hd}/" + cid)
     s = s.replace("# Open-book mimic brief:", "# Held-out open-book mimic brief:")
     s = s.replace("do not open `bench/cases/` except `bench/cases/" + cid + "/prompt.md`, and do not open other folders of `bench/` except this case's mimic folder",
                   "do not open `bench/cases/` or any other folder of `bench/` except this case's folder")
@@ -72,7 +73,7 @@ def brief(cid, ref, sid, case):
     if not case.get("ppt_pdf"):
         s = s.replace("(1920 px wide, from PowerPoint's PDF)", "(1920 px wide; no PowerPoint render of this deck exists, so it is LibreOffice's, drawn with the deck's real or metric-compatible fonts)")
         s = s.replace("The original slide as PowerPoint draws it", "The original slide")
-    s = s.replace("`bench/cases/" + cid + "/prompt.md`", "`bench/mimic-held/" + cid + "/prompt.md` (read from the slide itself)")
+    s = s.replace("`bench/cases/" + cid + "/prompt.md`", f"`bench/{hd}/" + cid + "/prompt.md` (read from the slide itself)")
     prof = os.path.join("Style", "refs", ref["name"] + ".profile.json")
     if os.path.exists(os.path.join(ROOT, prof)):
         s = s.replace("`Style/refs/Case-2019-Mindcraft.profile.json` (`L.start({ ref: \"Case-2019-Mindcraft\" })` in the harness applies it)",
@@ -92,6 +93,11 @@ def brief(cid, ref, sid, case):
                   "**Tool gaps**: the tool and the call, what it did, what the slide needed, and which build it blocked (A, B or both). Start report.md with one line: "
                   "`A: built` or `A: blocked`, and the same for B. Using the framework's generators for a part of the slide is allowed as before; "
                   "using them only because a store tool failed is a work-around: report the gap instead.")
+    tpl = ref["template"]; tp = f"Templates/{tpl}" if not tpl.lower().endswith(".ppt") else f"/tmp/conv/{os.path.splitext(tpl)[0]}.pptx (the store's conversion of Templates/{tpl})"
+    s += (f"\n\n## Store tools for a copy (v2.114)\n\nFor build A (a copy of the slide): place the stored objects with `colours=\"original\", fonts=\"original\"`; "
+          f"place the deck's own frame (logo, rules, footer and page texts) with `objstore.frame_object(\"{tp.split(' ')[0]}\", {case['slide']}, \"{case['deck']}\")` "
+          "at (0, 0, slide width, slide height) with `layer=\"back\"` instead of drawing a footer or logo from a profile; `set_texts(..., fixed=...)` "
+          "reaches text that is not a slot (see `objstore.fixed_texts`); `place(layer=...)` sets the stacking. Read each function's docstring in Generators/objstore.py.\n")
     return s
 
 def main(only):
@@ -134,4 +140,5 @@ PPTX_DIR = ""
 if __name__ == "__main__":
     a = sys.argv[1:]
     if "--pptx-dir" in a: i = a.index("--pptx-dir"); PPTX_DIR = a[i + 1]; del a[i:i + 2]
+    if "--dir" in a: i = a.index("--dir"); del a[i:i + 2]
     main(a)

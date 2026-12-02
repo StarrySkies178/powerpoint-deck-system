@@ -1,0 +1,2 @@
+NOT OK
+Same look with the new content, but the Stage labels float off their rows: WIP sits in the blank gap above "Due diligence" and above "IC memo", with uneven row spacing.

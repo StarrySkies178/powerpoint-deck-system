@@ -5,10 +5,12 @@ and make the review pictures. Builds are the builders' own candidate.pptx files;
 Run after scripts/setup_render_fonts.sh (the builds and most originals are LibreOffice renders with the real fonts).
 A blocked build (no candidate.pptx) is recorded as blocked; nothing is scored or drawn for it."""
 import json, os, shutil, subprocess, sys, tempfile
-H = os.path.dirname(os.path.abspath(__file__)); B = os.path.dirname(H); sys.path.insert(0, os.path.join(B, "scripts"))
+B = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(B, "scripts"))
+H = os.path.join(B, sys.argv[sys.argv.index("--dir") + 1]) if "--dir" in sys.argv else os.path.dirname(os.path.abspath(__file__))   # v2.114: other held sets
 from bench_score import score_case, layout_raw
 import handover_check as hc
 a = sys.argv[1:]; pics = "--pictures" in a; a = [x for x in a if x != "--pictures"]
+if "--dir" in a: i = a.index("--dir"); del a[i:i + 2]
 cases = json.load(open(os.path.join(H, "cases.json"), encoding="utf-8"))
 rf = os.path.join(H, "results.json"); res = json.load(open(rf)) if os.path.exists(rf) else {}
 if pics:
@@ -24,7 +26,8 @@ if pics:
     def pair(left, right, label, out):
         h = max(left.height, right.height); im = Image.new("RGB", (3880, h + 72), "white"); im.paste(left, (0, 72)); im.paste(right, (1960, 72))
         ImageDraw.Draw(im).text((20, 22), label, fill="black", font=font); im.save(out)
-    ra, rb = os.path.join(B, "review-mimic-held"), os.path.join(B, "review-mimic-held-b"); os.makedirs(ra, exist_ok=True); os.makedirs(rb, exist_ok=True)
+    nm = os.path.basename(H).replace("mimic-", "")
+    ra, rb = os.path.join(B, f"review-mimic-{nm}"), os.path.join(B, f"review-mimic-{nm}-b"); os.makedirs(ra, exist_ok=True); os.makedirs(rb, exist_ok=True)
 for c in cases:
     cid = c["id"]; d = os.path.join(H, cid)
     if a and cid[:3] not in a: continue

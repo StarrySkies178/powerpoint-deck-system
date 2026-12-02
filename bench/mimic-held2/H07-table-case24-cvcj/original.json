@@ -1,0 +1,76 @@
+{
+ "size_in": [
+  13.333,
+  7.5
+ ],
+ "title": {
+  "text": "Appendix 11: New expansion",
+  "left_in": 0.148,
+  "top_in": 0.309,
+  "box": [
+   0.148,
+   0.309,
+   4.648,
+   0.442
+  ],
+  "above": 0,
+  "pt": 26.0,
+  "bold": false,
+  "font": "Arial",
+  "colour": "000002"
+ },
+ "body": {
+  "median_pt": 14.5,
+  "min_pt": 9.5
+ },
+ "margins": {
+  "left_in": 0.0,
+  "right_in": 0.102
+ },
+ "fonts": {
+  "latin": [
+   "Arial"
+  ],
+  "ea": [],
+  "cjk": false
+ },
+ "theme_colours": [
+  "000000",
+  "0000FF",
+  "1F497D",
+  "4BACC6",
+  "4F81BD",
+  "800080",
+  "8064A2",
+  "9BBB59",
+  "C0504D",
+  "EEECE1",
+  "F79646",
+  "FFFFFF"
+ ],
+ "render_colours": [
+  "545454",
+  "6C6C6C",
+  "848484",
+  "9C0C0C",
+  "9C240C",
+  "9C3C3C",
+  "9C9C9C",
+  "B42424",
+  "B43C24",
+  "B48484",
+  "B49C9C",
+  "B4B4B4",
+  "CC546C",
+  "CC6C6C",
+  "CC9C9C",
+  "CCB4B4",
+  "CCCCCC",
+  "E4B4B4",
+  "E4CCCC",
+  "E4E4E4",
+  "FCCCB4",
+  "FCCCCC",
+  "FCE4E4"
+ ]
+}

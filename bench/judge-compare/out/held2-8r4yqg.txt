@@ -1,0 +1,2 @@
+NOT OK
+Faithful copy, but text is broken: "Total revenue" prints over "(month)" and the New beds year5 values wrap into split numbers with dotted lines through them

@@ -1,0 +1,2 @@
+NOT OK
+same look as the copy, but numbers break and collide: prices and revenues wrapped onto two lines, "Total revenue 4452350" and "1040456 1848000" run together, header "Fujian Xinjiang" jammed

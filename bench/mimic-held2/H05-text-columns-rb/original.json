@@ -1,0 +1,73 @@
+{
+ "size_in": [
+  10.835,
+  7.5
+ ],
+ "title": {
+  "text": "Text blocks (4)",
+  "left_in": 0.804,
+  "top_in": 1.102,
+  "box": [
+   0.804,
+   1.102,
+   9.361,
+   0.722
+  ],
+  "above": 0,
+  "pt": 21.0,
+  "bold": true,
+  "font": "Arial",
+  "colour": "000000"
+ },
+ "body": {
+  "median_pt": 12.5,
+  "min_pt": 12.0
+ },
+ "margins": {
+  "left_in": 0.75,
+  "right_in": 0.759
+ },
+ "fonts": {
+  "latin": [
+   "Arial"
+  ],
+  "ea": [],
+  "cjk": false
+ },
+ "theme_colours": [
+  "000000",
+  "0000EE",
+  "0369A3",
+  "18A303",
+  "551A8B",
+  "8E03A3",
+  "A33E03",
+  "C9211E",
+  "C99C00",
+  "FFFFFF"
+ ],
+ "render_colours": [
+  "0C0C0C",
+  "242424",
+  "3C3C3C",
+  "545454",
+  "6C6C6C",
+  "6C8484",
+  "848484",
+  "9C9C9C",
+  "B4B4B4",
+  "B4CCE4",
+  "B4E4E4",
+  "CCCCCC",
+  "CCE4E4",
+  "E4CC9C",
+  "E4E4E4",
+  "E4E4FC",
+  "FC2424",
+  "FC3C3C",
+  "FC5454",
+  "FC8484",
+  "FC9C9C",
+  "FCCCCC"
+ ]
+}

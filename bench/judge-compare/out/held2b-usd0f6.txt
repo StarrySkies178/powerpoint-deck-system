@@ -1,0 +1,2 @@
+OK
+Same look with the new content: six-axis radars, ticks, gridlines and legend kept tidy, no overlap, clipping or old-content leftovers.

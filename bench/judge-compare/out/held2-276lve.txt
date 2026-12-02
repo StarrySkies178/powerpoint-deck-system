@@ -1,0 +1,2 @@
+NOT OK
+both radar charts redrawn as two filled areas (contradicting "without fill area"), six of eight series, markers and gridlines lost; legend in flat greys

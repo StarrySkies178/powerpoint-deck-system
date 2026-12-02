@@ -1,0 +1,115 @@
+{
+ "id": "H02-timeline-del",
+ "passed": true,
+ "standards": [
+  {
+   "check": "slide size",
+   "ok": true,
+   "detail": "ref [10.0, 7.5] in, got [10.0, 7.5] in"
+  },
+  {
+   "check": "title position",
+   "ok": true,
+   "detail": "ref left 0.51 top 0.41; got left 0.41 top 0.40 in"
+  },
+  {
+   "check": "title size",
+   "ok": true,
+   "detail": "ref 20.0 pt, got 20.0 pt"
+  },
+  {
+   "check": "title bold",
+   "ok": true,
+   "detail": "ref False, got False"
+  },
+  {
+   "check": "title colour",
+   "ok": true,
+   "detail": "ref #81BC00, got #81BC00 (ΔE 0)"
+  },
+  {
+   "check": "title font",
+   "ok": true,
+   "detail": "ref Arial, got Arial"
+  },
+  {
+   "check": "body text size",
+   "ok": true,
+   "detail": "ref median 10.0 / min 10.0 pt; got 10.0 / 10.0 pt"
+  },
+  {
+   "check": "fonts",
+   "ok": true,
+   "detail": "ref ['Arial'], got ['Arial']"
+  },
+  {
+   "check": "body margins",
+   "ok": true,
+   "detail": "ref L 0.43 R 0.43; got L 0.43 R 0.43 in"
+  },
+  {
+   "check": "colours",
+   "ok": true,
+   "detail": "all colours in the reference palette"
+  }
+ ],
+ "layout": 0.99,
+ "visual": 0.94,
+ "n_std": 10,
+ "n_std_ok": 10,
+ "candidate": {
+  "size_in": [
+   10.0,
+   7.5
+  ],
+  "title": {
+   "text": "CalendarsFirst day of the month is Monday, Tuesday, Wednesday or Thursday",
+   "left_in": 0.405,
+   "top_in": 0.398,
+   "box": [
+    0.405,
+    0.323,
+    9.173,
+    0.75
+   ],
+   "above": 0,
+   "pt": 20.0,
+   "bold": false,
+   "font": "Arial",
+   "colour": "81BC00"
+  },
+  "body": {
+   "median_pt": 10.0,
+   "min_pt": 10.0
+  },
+  "margins": {
+   "left_in": 0.431,
+   "right_in": 0.432
+  },
+  "fonts": {
+   "latin": [
+    "Arial"
+   ],
+   "ea": [],
+   "cjk": false
+  },
+  "theme_colours": [
+   "00A1DE",
+   "313131",
+   "575757",
+   "72C7E7",
+   "81BC00",
+   "8C8C8C",
+   "B4B4B4",
+   "FFFFFF"
+  ],
+  "render_colours": [
+   "E4E4E4",
+   "0C9CE4",
+   "0C246C",
+   "CCCCCC",
+   "B4B4B4",
+   "9C9C9C"
+  ]
+ }
+}

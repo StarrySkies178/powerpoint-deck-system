@@ -1,0 +1,2 @@
+NOT OK
+near-identical copy of the table, but broken text carried over: words split across lines (Chongqi/ng, Mongoli/a) and numbers wrapped (2417.47/4126, 2900968/.951)

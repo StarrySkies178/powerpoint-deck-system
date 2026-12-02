@@ -1,0 +1,2 @@
+OK
+Near-identical mimic of the four-column text-block template; only the thin header rule and footer are missing, and the text is clean

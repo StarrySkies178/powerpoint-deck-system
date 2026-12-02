@@ -1,0 +1,44 @@
+{
+ "id": "H01-combo-chart-case22-beaninnovator",
+ "deck": "Case-2022-BeAnInnovator-GenkiForest-rebuilt",
+ "slide": 14,
+ "kind": "combo-chart",
+ "suite": "held-out",
+ "palette": "deck",
+ "floor": {
+  "layout": 0.651,
+  "visual": 0.66,
+  "others": [
+   3,
+   11,
+   16,
+   12,
+   10,
+   5,
+   6,
+   17
+  ],
+  "deck_colours": [
+   "245454",
+   "6C6C6C",
+   "848484",
+   "9C240C",
+   "9C2424",
+   "9C9C9C",
+   "B42424",
+   "B4B4B4",
+   "CC240C",
+   "CC2424",
+   "CC3C24",
+   "CCCCCC",
+   "E46C54",
+   "E4B4B4",
+   "E4CCCC",
+   "E4E4E4",
+   "FCCCCC",
+   "FCE4E4",
+   "FCFCFC"
+  ]
+ },
+ "skip_checks": []
+}

@@ -15,10 +15,19 @@ THE RULE (written before the run; the seed and the order below are part of it):
      A kind with no slide in the pool is skipped and said so.
   3. Then the rest up to 10 slides, drawn at random from the pool.
   4. At most 2 slides per deck. Random draws use random.Random(20261124) over the pool sorted by id.
+
+SECOND SET (v2.114, rule fixed before any build of it): `--seed 20261202 --exclude bench/mimic-held/selection.json
+--out bench/mimic-held2`: the same rule with seed 20261202, and the ten slides of the first held-out set are left out
+of the pool as well (the ten C-case slides already are: their decks are excluded).
 """
 import csv, json, os, random, re, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SEED, N, PER_DECK = 20261124, 10, 2
+if "--seed" in sys.argv: SEED = int(sys.argv[sys.argv.index("--seed") + 1])
+EXCLUDE = set()
+if "--exclude" in sys.argv:
+    EXCLUDE = {o["id"] for o in json.load(open(sys.argv[sys.argv.index("--exclude") + 1], encoding="utf-8"))["slides"]}
+OUT = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else os.path.join("bench", "mimic-held")
 C_DECKS = {"case19-polaris", "case19-ecluster", "case19-mindcraft", "case-truenorth-pola"}
 TEXT_TAGS = {"text-columns", "exec-summary-tree", "evidence-panels", "quotes", "case-study"}
 
@@ -39,6 +48,7 @@ def pool():
         name = byname[k]["name"]; row = rows.get((name, o["slide"])) or rows.get((name.replace("-rebuilt", ""), o["slide"]))
         if not row or "auto" in row[4] or row[2] == "meta" or o.get("n_shapes", 0) < 4: continue
         if (name, o["slide"]) in used or (name.replace("-rebuilt", ""), o["slide"]) in used: continue
+        if o["id"] in EXCLUDE: continue
         out.append(dict(id=o["id"], deck=k, deck_name=name, template=byname[k]["template"], slide=o["slide"], pattern=row[2], title=row[3],
                         charts=o.get("charts", 0), text=o.get("text", "")))
     # features that need the object's XML
@@ -79,6 +89,6 @@ if __name__ == "__main__":
     for x in notes: print("NOTE", x)
     print("pool", n)
     if "--write" in sys.argv:
-        d = os.path.join(ROOT, "bench", "mimic-held"); os.makedirs(d, exist_ok=True)
+        d = os.path.join(ROOT, OUT); os.makedirs(d, exist_ok=True)
         json.dump(dict(rule=__doc__, seed=SEED, pool=n, notes=notes, slides=[{k: v for k, v in o.items() if k != "text"} for o in chosen]),
                   open(os.path.join(d, "selection.json"), "w"), indent=1, ensure_ascii=False)

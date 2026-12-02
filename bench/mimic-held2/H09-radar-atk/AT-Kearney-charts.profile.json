@@ -1,0 +1,111 @@
+{
+ "source": "AT-Kearney-charts.pptx",
+ "size": [
+  10.0,
+  7.5
+ ],
+ "fonts": {
+  "latin": "Arial",
+  "body": "Arial",
+  "ea": null
+ },
+ "title": {
+  "text_top": 0.88,
+  "text_bottom": 1.28,
+  "align_to": "top",
+  "x": 0.27,
+  "y": 0.88,
+  "w": 9.45,
+  "h": 0.36,
+  "ins_t": 0.0,
+  "ins_b": 0.0,
+  "pt": 24.0,
+  "lines": 1,
+  "bold": false,
+  "colour": "000000",
+  "anchor": "t",
+  "sub": null,
+  "band": null,
+  "rule": null
+ },
+ "crumb": null,
+ "body": {
+  "pt": 12.0,
+  "label_pt": 8.0,
+  "text": "000000"
+ },
+ "margins": {
+  "left": 0.27,
+  "right": 0.29,
+  "body_top": 1.78
+ },
+ "source_line": null,
+ "page": null,
+ "footer": {
+  "x": 0.27,
+  "y": 6.97,
+  "pt": 8.0,
+  "colour": "000000",
+  "text": ""
+ },
+ "roles": {
+  "main": "9B1717",
+  "secondary": "778242",
+  "accent": "364086",
+  "text": "000000",
+  "grey1": "858274",
+  "grey2": "ADABA1",
+  "grey3": "B4B4B4",
+  "grey4": "DCDCDC",
+  "panel": "EFEEEC",
+  "tint": "FEDAB6"
+ },
+ "colours_ranked": [
+  "9B1717",
+  "778242",
+  "364086",
+  "FCA248",
+  "FEDAB6",
+  "CDD773"
+ ],
+ "neutrals_ranked": [
+  "EFEEEC",
+  "858274",
+  "ADABA1"
+ ],
+ "chart": {
+  "value_axis": false,
+  "gridlines": false,
+  "pt": null
+ },
+ "table": {
+  "header_fill": "858274",
+  "header_text": "FFFFFF",
+  "body_fill": "729FCF",
+  "pt": 12.0,
+  "header_rule": [
+   "FFFFFF",
+   0.23
+  ],
+  "row_rule": [
+   "ADABA1",
+   0.11
+  ],
+  "header_bold": true,
+  "style": "bands"
+ },
+ "panel": null,
+ "theme": [
+  "000000",
+  "0000ee",
+  "0369a3",
+  "18a303",
+  "551a8b",
+  "8e03a3",
+  "a33e03",
+  "c9211e",
+  "c99c00",
+  "ffffff"
+ ],
+ "variants": {}
+}

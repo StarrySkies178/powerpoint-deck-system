@@ -1,0 +1,46 @@
+{
+ "id": "H05-text-columns-rb",
+ "deck": "Roland-Berger-modules",
+ "slide": 241,
+ "kind": "text-columns",
+ "suite": "held-out",
+ "palette": "deck",
+ "floor": {
+  "layout": 0.391,
+  "visual": 0.671,
+  "others": [
+   357,
+   278,
+   390,
+   55,
+   183,
+   364,
+   426,
+   368
+  ],
+  "deck_colours": [
+   "0C0C0C",
+   "242424",
+   "3C3C3C",
+   "545454",
+   "6C6C6C",
+   "6C8484",
+   "848484",
+   "9C9C9C",
+   "B4B4B4",
+   "B4CCE4",
+   "B4E4E4",
+   "CCCCCC",
+   "CCE4E4",
+   "E4E4E4",
+   "E4E4FC",
+   "FC2424",
+   "FC3C3C",
+   "FC5454",
+   "FC8484",
+   "FC9C9C",
+   "FCCCCC"
+  ]
+ },
+ "skip_checks": []
+}

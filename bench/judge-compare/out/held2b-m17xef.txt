@@ -1,0 +1,2 @@
+OK
+Same look as the copy with the new content; headers and bullets sit cleanly in their boxes, no overlaps, clipping or old-client leftovers.

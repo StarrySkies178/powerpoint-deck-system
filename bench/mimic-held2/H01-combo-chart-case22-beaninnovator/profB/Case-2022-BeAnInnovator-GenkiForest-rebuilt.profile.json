@@ -1,0 +1,120 @@
+{
+ "source": "Case-2022-BeAnInnovator-GenkiForest-rebuilt.pptx",
+ "size": [
+  13.333,
+  7.5
+ ],
+ "fonts": {
+  "latin": "Arial",
+  "body": "Arial",
+  "ea": null
+ },
+ "title": {
+  "text_top": 0.235,
+  "text_bottom": 1.5,
+  "align_to": "top",
+  "x": 0.394,
+  "y": 0.235,
+  "w": 12.6,
+  "h": 0.81,
+  "ins_t": 0.0,
+  "ins_b": 0.0,
+  "pt": 25.5,
+  "lines": 2,
+  "bold": true,
+  "colour": "000000",
+  "anchor": "t",
+  "sub": null,
+  "band": null,
+  "rule": null
+ },
+ "crumb": null,
+ "body": {
+  "pt": 13.0,
+  "label_pt": 11.0,
+  "text": "000000"
+ },
+ "margins": {
+  "left": 0.4,
+  "right": 0.31,
+  "body_top": 1.26
+ },
+ "source_line": {
+  "x": 0.41,
+  "y": 7.21,
+  "pt": 9.5,
+  "colour": "000000"
+ },
+ "page": null,
+ "footer": null,
+ "roles": {
+  "main": "C82E1D",
+  "secondary": "8C3731",
+  "accent": "8C3731",
+  "text": "000000",
+  "grey1": "6C6567",
+  "grey2": "D5A9A4",
+  "grey3": "CABABA",
+  "grey4": "D6D3D5",
+  "panel": "EEEDED",
+  "tint": "EEEDED"
+ },
+ "colours_ranked": [
+  "C82E1D",
+  "8C3731",
+  "DEA89F",
+  "CD5948",
+  "9B7266",
+  "A2935C"
+ ],
+ "neutrals_ranked": [
+  "EEEDED",
+  "CABABA",
+  "F4D6D3",
+  "6C6567",
+  "D6D3D5",
+  "D5A9A4"
+ ],
+ "chart": {
+  "value_axis": false,
+  "gridlines": false,
+  "pt": 10.8
+ },
+ "table": {
+  "header_fill": null,
+  "header_text": null,
+  "body_fill": null,
+  "pt": null,
+  "header_rule": null,
+  "row_rule": null,
+  "header_bold": true,
+  "style": "bands"
+ },
+ "panel": {
+  "chip": "rect",
+  "fill": "293232",
+  "text": "FFFFFF",
+  "size": 0.21,
+  "chip_pt": 13.0,
+  "pt": 14.2,
+  "bold": true,
+  "colour": "FFFFFF",
+  "rule": null,
+  "n": 12
+ },
+ "theme": [
+  "000000",
+  "0000FF",
+  "1F497D",
+  "4BACC6",
+  "4F81BD",
+  "800080",
+  "8064A2",
+  "9BBB59",
+  "C0504D",
+  "EEECE1",
+  "F79646",
+  "FFFFFF"
+ ],
+ "variants": {}
+}

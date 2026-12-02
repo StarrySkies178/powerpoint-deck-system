@@ -1,0 +1,2 @@
+NOT OK
+same look as the copy, but text is broken: "Net revenue (quarter)" row label prints on top of itself, New beds figures run together and wrap with digits split across lines, header names like Liaoning and Ningxia split

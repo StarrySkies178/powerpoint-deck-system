@@ -1,0 +1,92 @@
+[
+ {
+  "id": "H01-combo-chart-case22-beaninnovator",
+  "deck": "Case-2022-BeAnInnovator-GenkiForest-rebuilt",
+  "key": "case22-beaninnovator",
+  "slide": 14,
+  "object": "case22-beaninnovator-014",
+  "why": "native chart",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H02-timeline-del",
+  "deck": "Deloitte-timesaver",
+  "key": "del",
+  "slide": 203,
+  "object": "del-203",
+  "why": "table",
+  "original_from": "PowerPoint PDF export"
+ },
+ {
+  "id": "H03-stacked-chart-case22-shibaco",
+  "deck": "Case-2022-Shibaco-GenkiForest-rebuilt",
+  "key": "case22-shibaco",
+  "slide": 14,
+  "object": "case22-shibaco-014",
+  "why": "connectors",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H04-gantt-atk",
+  "deck": "AT-Kearney-charts",
+  "key": "atk",
+  "slide": 11,
+  "object": "atk-011",
+  "why": "timeline",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H05-text-columns-rb",
+  "deck": "Roland-Berger-modules",
+  "key": "rb",
+  "slide": 241,
+  "object": "rb-241",
+  "why": "text-led",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H06-map-map",
+  "deck": "Maps-world-US-China",
+  "key": "map",
+  "slide": 9,
+  "object": "map-009",
+  "why": "Chinese",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H07-table-case24-cvcj",
+  "deck": "Case-2024-CVCJ-JORU-rebuilt",
+  "key": "case24-cvcj",
+  "slide": 20,
+  "object": "case24-cvcj-020",
+  "why": "random",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H08-table-case24-cvcj",
+  "deck": "Case-2024-CVCJ-JORU-rebuilt",
+  "key": "case24-cvcj",
+  "slide": 18,
+  "object": "case24-cvcj-018",
+  "why": "random",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H09-radar-atk",
+  "deck": "AT-Kearney-charts",
+  "key": "atk",
+  "slide": 51,
+  "object": "atk-051",
+  "why": "random",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H10-filter-mck",
+  "deck": "McKinsey-frequently-used",
+  "key": "mck",
+  "slide": 40,
+  "object": "mck-040",
+  "why": "random",
+  "original_from": "LibreOffice render, real fonts"
+ }
+]

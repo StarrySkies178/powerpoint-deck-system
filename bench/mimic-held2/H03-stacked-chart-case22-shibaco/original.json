@@ -1,0 +1,74 @@
+{
+ "size_in": [
+  13.333,
+  7.5
+ ],
+ "title": {
+  "text": "Financial Projection",
+  "left_in": 0.352,
+  "top_in": 0.383,
+  "box": [
+   0.352,
+   0.383,
+   3.134,
+   0.429
+  ],
+  "above": 0,
+  "pt": 25.0,
+  "bold": false,
+  "font": "Arial",
+  "colour": "000000"
+ },
+ "body": {
+  "median_pt": 14.0,
+  "min_pt": 10.0
+ },
+ "margins": {
+  "left_in": 0.327,
+  "right_in": 0.283
+ },
+ "fonts": {
+  "latin": [
+   "Arial",
+   "Calibri"
+  ],
+  "ea": [],
+  "cjk": false
+ },
+ "source": {
+  "pt": 11.0,
+  "top_in": 7.273
+ },
+ "theme_colours": [
+  "000000",
+  "0000FF",
+  "1F497D",
+  "4BACC6",
+  "4F81BD",
+  "800080",
+  "8064A2",
+  "9BBB59",
+  "C0504D",
+  "EEECE1",
+  "F79646",
+  "FFFFFF"
+ ],
+ "render_colours": [
+  "3C3C3C",
+  "545454",
+  "6C6C6C",
+  "848484",
+  "9C543C",
+  "9C5454",
+  "9C9C9C",
+  "B45454",
+  "B4B4B4",
+  "CC9C9C",
+  "CCB4B4",
+  "CCCCCC",
+  "E4CCCC",
+  "E4E4E4",
+  "FCCCCC",
+  "FCE4E4"
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "source": "Maps-world-US-China.pptx",
+ "size": [
+  10.0,
+  7.5
+ ],
+ "fonts": {
+  "latin": "微软雅黑",
+  "body": "微软雅黑",
+  "ea": null
+ },
+ "title": {
+  "text_top": 0.35,
+  "text_bottom": 0.79,
+  "align_to": "top",
+  "x": 1.07,
+  "y": 0.35,
+  "w": 3.5,
+  "h": 0.54,
+  "ins_t": 0.05,
+  "ins_b": 0.05,
+  "pt": 28.0,
+  "lines": 1,
+  "bold": false,
+  "colour": "000000",
+  "anchor": "t",
+  "sub": null,
+  "band": null,
+  "rule": null
+ },
+ "crumb": null,
+ "body": {
+  "pt": 16.0,
+  "label_pt": 16.0,
+  "text": "000000"
+ },
+ "margins": {
+  "left": 1.49,
+  "right": 0.86,
+  "body_top": 1.04
+ },
+ "source_line": null,
+ "page": null,
+ "footer": null,
+ "roles": {
+  "main": "99CC00",
+  "secondary": "FFFBCB",
+  "accent": "99CC00",
+  "text": "000000",
+  "grey1": "BFBFBF",
+  "grey2": "8C8C8C",
+  "grey3": "B4B4B4",
+  "grey4": "DCDCDC",
+  "panel": "F2F2F2",
+  "tint": "FFFBCB"
+ },
+ "colours_ranked": [
+  "99CC00",
+  "FFFBCB"
+ ],
+ "neutrals_ranked": [
+  "BFBFBF"
+ ],
+ "chart": {
+  "value_axis": false,
+  "gridlines": false,
+  "pt": null
+ },
+ "table": {
+  "header_fill": null,
+  "header_text": null,
+  "body_fill": null,
+  "pt": null,
+  "header_rule": null,
+  "row_rule": null,
+  "header_bold": true,
+  "style": "bands"
+ },
+ "panel": null,
+ "theme": [
+  "000000",
+  "0000FF",
+  "1F497D",
+  "4BACC6",
+  "4F81BD",
+  "800080",
+  "8064A2",
+  "9BBB59",
+  "C0504D",
+  "EEECE1",
+  "F79646",
+  "FFFFFF"
+ ],
+ "variants": {}
+}

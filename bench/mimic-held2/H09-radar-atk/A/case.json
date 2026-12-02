@@ -1,0 +1,46 @@
+{
+ "id": "H09-radar-atk",
+ "deck": "AT-Kearney-charts",
+ "slide": 51,
+ "kind": "radar",
+ "suite": "held-out",
+ "palette": "deck",
+ "floor": {
+  "layout": 0.481,
+  "visual": 0.691,
+  "others": [
+   67,
+   219,
+   133,
+   146,
+   43,
+   215,
+   64,
+   218
+  ],
+  "deck_colours": [
+   "242424",
+   "3C3C3C",
+   "3C3C84",
+   "545454",
+   "6C6C6C",
+   "6C843C",
+   "84843C",
+   "84846C",
+   "848484",
+   "9C0C0C",
+   "9C2424",
+   "9C9C9C",
+   "B49C9C",
+   "B4B49C",
+   "B4B4B4",
+   "CCCCCC",
+   "E4CCCC",
+   "E4E4E4",
+   "FC9C54",
+   "FCCCCC",
+   "FCE4E4"
+  ]
+ },
+ "skip_checks": []
+}

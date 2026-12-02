@@ -1,0 +1,62 @@
+{
+ "size_in": [
+  10.0,
+  7.5
+ ],
+ "title": {
+  "text": "天津市地图",
+  "left_in": 0.6,
+  "top_in": 0.35,
+  "box": [
+   0.5,
+   0.3,
+   3.083,
+   0.693
+  ],
+  "above": 0,
+  "pt": 28.0,
+  "bold": false,
+  "font": "微软雅黑",
+  "colour": "000000"
+ },
+ "body": {
+  "median_pt": 16.0,
+  "min_pt": 16.0
+ },
+ "margins": {
+  "left_in": 2.411,
+  "right_in": 0.795
+ },
+ "fonts": {
+  "latin": [
+   "微软雅黑"
+  ],
+  "ea": [
+   "微软雅黑"
+  ],
+  "cjk": true
+ },
+ "theme_colours": [
+  "000000",
+  "0000FF",
+  "1F497D",
+  "4BACC6",
+  "4F81BD",
+  "800080",
+  "8064A2",
+  "9BBB59",
+  "C0504D",
+  "EEECE1",
+  "F79646",
+  "FFFFFF"
+ ],
+ "render_colours": [
+  "6C6C6C",
+  "848484",
+  "9C9C9C",
+  "B4B4B4",
+  "B4B4CC",
+  "CCCCCC",
+  "E4E4E4"
+ ]
+}

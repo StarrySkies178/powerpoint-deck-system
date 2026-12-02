@@ -1,0 +1,51 @@
+{
+ "id": "H08-table-case24-cvcj",
+ "deck": "Case-2024-CVCJ-JORU-rebuilt",
+ "slide": 18,
+ "kind": "table",
+ "suite": "held-out",
+ "palette": "deck",
+ "floor": {
+  "layout": 0.562,
+  "visual": 0.605,
+  "others": [
+   7,
+   5,
+   16,
+   22,
+   21,
+   15,
+   9,
+   12
+  ],
+  "deck_colours": [
+   "3C2424",
+   "545454",
+   "6C0C24",
+   "6C6C6C",
+   "848484",
+   "9C240C",
+   "9C243C",
+   "9C9C84",
+   "9C9C9C",
+   "B42424",
+   "B43C3C",
+   "B45454",
+   "B48484",
+   "B49C9C",
+   "B4B49C",
+   "B4B4B4",
+   "CC546C",
+   "CC6C6C",
+   "CC9C9C",
+   "CCB49C",
+   "CCB4B4",
+   "CCCCCC",
+   "E4CCCC",
+   "E4E4E4",
+   "FCCCCC",
+   "FCE4E4"
+  ]
+ },
+ "skip_checks": []
+}

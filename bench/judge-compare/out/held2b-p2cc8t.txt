@@ -1,0 +1,2 @@
+NOT OK
+Same map look, but the centre labels collide: "市区 24" runs into "东丽 8", "西青 12" crosses the 市区 boundary, and "滨海" sits on top of a city dot.

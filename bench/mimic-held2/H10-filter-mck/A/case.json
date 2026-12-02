@@ -1,0 +1,35 @@
+{
+ "id": "H10-filter-mck",
+ "deck": "McKinsey-frequently-used",
+ "slide": 40,
+ "kind": "filter",
+ "suite": "held-out",
+ "palette": "deck",
+ "floor": {
+  "layout": 0.365,
+  "visual": 0.572,
+  "others": [
+   239,
+   301,
+   273,
+   18,
+   130,
+   149,
+   110,
+   70
+  ],
+  "deck_colours": [
+   "0C0C0C",
+   "242424",
+   "3C3C3C",
+   "545454",
+   "6C6C6C",
+   "848484",
+   "9C9C9C",
+   "B4B4B4",
+   "CCCCCC",
+   "E4E4E4"
+  ]
+ },
+ "skip_checks": []
+}

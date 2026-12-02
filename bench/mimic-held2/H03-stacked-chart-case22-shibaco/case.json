@@ -1,0 +1,41 @@
+{
+ "id": "H03-stacked-chart-case22-shibaco",
+ "deck": "Case-2022-Shibaco-GenkiForest-rebuilt",
+ "slide": 14,
+ "kind": "stacked-chart",
+ "suite": "held-out",
+ "palette": "deck",
+ "floor": {
+  "layout": 0.604,
+  "visual": 0.639,
+  "others": [
+   3,
+   11,
+   10,
+   5,
+   4,
+   7,
+   8,
+   6
+  ],
+  "deck_colours": [
+   "3C3C3C",
+   "545454",
+   "6C6C6C",
+   "848484",
+   "9C543C",
+   "9C5454",
+   "9C9C9C",
+   "B45454",
+   "B4B4B4",
+   "CC9C9C",
+   "CCB4B4",
+   "CCCCCC",
+   "E4CCCC",
+   "E4E4E4",
+   "FCCCCC",
+   "FCE4E4"
+  ]
+ },
+ "skip_checks": []
+}

@@ -1,0 +1,2 @@
+NOT OK
+Gantt bars and milestone triangles all missing; timeline grid left empty except a stray red sliver at the right edge

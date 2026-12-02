@@ -1,0 +1,125 @@
+{
+ "H01-combo-chart-case22-beaninnovator": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [
+   "(b) one-line label wrapped onto 2 lines: '2022E'",
+   "(b) one-line label wrapped onto 2 lines: '2023E'",
+   "(b) one-line label wrapped onto 2 lines: '2024E'",
+   "(b) one-line label wrapped onto 2 lines: '2025E'",
+   "(b) one-line label wrapped onto 2 lines: '2026E'"
+  ],
+  "B": "built",
+  "handover_B": [
+   "(b) one-line label wrapped onto 2 lines: '2023E'",
+   "(b) one-line label wrapped onto 2 lines: '2024E'",
+   "(b) one-line label wrapped onto 2 lines: '2025E'",
+   "(b) one-line label wrapped onto 2 lines: '2026E'",
+   "(b) one-line label wrapped onto 2 lines: '2027E'"
+  ],
+  "layout_raw": 0.9587,
+  "floor": 0.651,
+  "std": "11/11"
+ },
+ "H02-timeline-del": {
+  "original_from": "PowerPoint PDF export",
+  "A": "built",
+  "handover_A": [],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 0.993,
+  "floor": 0.494,
+  "std": "10/10"
+ },
+ "H03-stacked-chart-case22-shibaco": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [],
+  "B": "blocked",
+  "layout_raw": 0.9573,
+  "floor": 0.604,
+  "std": "10/11"
+ },
+ "H04-gantt-atk": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [
+   "(a) text runs outside its box 'cell': 1."
+  ],
+  "B": "built",
+  "handover_B": [
+   "(a) text runs outside its box 'cell': 1."
+  ],
+  "layout_raw": 0.949,
+  "floor": 0.453,
+  "std": "9/10"
+ },
+ "H05-text-columns-rb": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 0.7285,
+  "floor": 0.391,
+  "std": "10/10"
+ },
+ "H06-map-map": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 1.0,
+  "floor": 0.384,
+  "std": "9/11"
+ },
+ "H07-table-case24-cvcj": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [
+   "(a) text overlaps: 'Total' and '(month)'",
+   "(a) text overlaps: 'revenue' and '(month)'"
+  ],
+  "B": "built",
+  "handover_B": [
+   "(a) text overlaps: 'Net' and '(quarter)'",
+   "(a) text overlaps: 'revenue' and '(quarter)'"
+  ],
+  "layout_raw": 1.0,
+  "floor": 0.478,
+  "std": "9/10"
+ },
+ "H08-table-case24-cvcj": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 0.9915,
+  "floor": 0.562,
+  "std": "9/10"
+ },
+ "H09-radar-atk": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [
+   "(b) one-line label wrapped onto 3 lines: 'Designed in Excel, without fill area '"
+  ],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 0.8619,
+  "floor": 0.481,
+  "std": "8/10"
+ },
+ "H10-filter-mck": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 0.9913,
+  "floor": 0.365,
+  "std": "9/10"
+ }
+}
