@@ -813,6 +813,12 @@ def _extend(obj, n, indices=None, strict=True):
         size = sum(size_of(bbs[i]) for i in order) / len(order)
         gap = ((end - start) - len(order) * size) / max(1, len(order) - 1)
         new_size = min(size, ((end - start) - (n - 1) * gap) / n)
+        pictured = any(e.tag == P + "pic" or e.find(".//a:blip", NS) is not None for i in order for e in members[i])
+        if n < len(order) and n >= 2:   # v2.105: fewer items spread over the same span instead of keeping the old pitch
+            if pictured: gap = ((end - start) - n * size) / (n - 1)               # pictures keep their size; the gaps widen
+            else: new_size = ((end - start) - (n - 1) * gap) / n                    # shapes grow along the flow; the gaps stay
+        elif n > len(order) and n >= 2 and ((end - start) - n * size) / (n - 1) >= 0.25 * size:
+            new_size = size; gap = ((end - start) - n * size) / (n - 1)            # small items with wide gaps: the gaps give way
         if new_size < size * 0.35:
             new_size = size * 0.35; gap = ((end - start) - n * new_size) / max(1, n - 1)
         k = new_size / size
@@ -827,8 +833,10 @@ def _extend(obj, n, indices=None, strict=True):
                     if horiz: _set_xfrm(e, shape_start, eb[1], eb[2] * k, eb[3])
                     else: _set_xfrm(e, eb[0], shape_start, eb[2], eb[3] * k)
                 else:                                                  # its labels: keep their size unless wider than a slot
-                    ecen = (key(eb) + size_of(eb) / 2 - key(b)) / size          # label centre relative to shape
-                    ncen = shape_start + ecen * new_size
+                    off = key(eb) + size_of(eb) / 2 - key(b)                  # label centre relative to its shape
+                    if 0 <= off <= size: ncen = shape_start + off / size * new_size  # on the shape: keeps its relative place
+                    elif off < 0: ncen = shape_start + off                         # before or after it: keeps its distance (v2.105)
+                    else: ncen = shape_start + new_size + (off - size)
                     ew = min(size_of(eb), new_size + gap * 0.9) if size_of(eb) > new_size + gap else size_of(eb)
                     if horiz: _set_xfrm(e, ncen - ew / 2, eb[1], ew, eb[3])
                     else: _set_xfrm(e, eb[0], ncen - ew / 2, eb[2], ew)
