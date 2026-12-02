@@ -57,6 +57,45 @@ def role_map(hexes_by_use):
         m[h] = ["accent1", "accent2", "accent3"][i] if i < 3 else ("accent1" if _hsl(h)[1] < 0.5 else "accent2")
     return m
 
+def _theme_font_names(z, slide_name):
+    """The slide's theme fonts {"mj-lt", "mn-lt", "mj-ea", "mn-ea"}: names (v2.111)."""
+    rp = lambda part: os.path.dirname(part) + "/_rels/" + os.path.basename(part) + ".rels"
+    def rel_target(part, typ):
+        if not part or rp(part) not in z.namelist(): return None
+        for r in etree.fromstring(z.read(rp(part))):
+            if r.get("Type", "").endswith("/" + typ):
+                return os.path.normpath(os.path.join(os.path.dirname(part), r.get("Target"))).replace("\\", "/")
+    th = rel_target(rel_target(rel_target(slide_name, "slideLayout"), "slideMaster"), "theme")
+    out = {}
+    if th:
+        t = etree.fromstring(z.read(th))
+        for k, tag in (("mj", "majorFont"), ("mn", "minorFont")):
+            f = t.find(".//a:" + tag, NS)
+            if f is None: continue
+            for s_ in ("latin", "ea", "cs"):
+                e = f.find("a:" + s_, NS)
+                if e is not None and e.get("typeface"): out[f"{k}-{s_[:2] if s_ != 'latin' else 'lt'}"] = e.get("typeface")
+    return out
+
+SYMBOL_FONTS = ("wingdings", "webdings", "symbol", "marlett", "zapf", "monotype sorts")
+
+def _keep_font(el, kind, theme_names):
+    """v2.111: fonts at extraction. A symbol font (Wingdings ticks, Symbol arrows) is kept: its characters are pictures,
+    any other font draws them as boxes. Any other font becomes the theme font of the deck the object goes into, as
+    before; a font the deck names itself (Tahoma, Calibri on a run) is recorded in ds:f so place(fonts="original")
+    can give it back for a copy."""
+    tf = (el.get("typeface") or "").strip()
+    if any(k in tf.lower() for k in SYMBOL_FONTS): return
+    if tf and not tf.startswith("+") and tf not in theme_names: el.set(DS + "f", tf)
+    el.set("typeface", "+mn-" + kind)
+
+def original_fonts(obj):
+    """The fonts the source deck named on the object's runs (ds:f), back in place (v2.111)."""
+    obj = copy.deepcopy(obj); f = _frag(obj)
+    for e in f.iter(A + "latin", A + "ea", A + "cs"):
+        if e.get(DS + "f"): e.set("typeface", e.get(DS + "f"))
+    return _store(obj, f)
+
 def _theme_colors(z, slide_name):
     """Resolve the slide's theme (slide -> layout -> master -> theme) to {slot: hex} incl. clrMap aliases."""
     def rel_target(part, typ):
@@ -286,10 +325,11 @@ def extract(deck_path, deck_key, store_dir, slide_meta=None):
         for c in list(frag.iter(A + "srgbClr")):
             role = rm.get(c.get("val").upper())
             if role: c.set(DS + "c", c.get("val").upper()); c.tag = A + "schemeClr"; c.set("val", role)
-        # fonts -> theme fonts
-        for t in frag.iter(A + "latin"): t.set("typeface", "+mn-lt")
-        for t in frag.iter(A + "ea"): t.set("typeface", "+mn-ea")
-        for t in frag.iter(A + "cs"): t.set("typeface", "+mn-cs")
+        # fonts -> theme fonts, except the fonts the deck names itself (v2.111)
+        tfn = set(_theme_font_names(z, sname).values())
+        for t in frag.iter(A + "latin"): _keep_font(t, "lt", tfn)
+        for t in frag.iter(A + "ea"): _keep_font(t, "ea", tfn)
+        for t in frag.iter(A + "cs"): _keep_font(t, "cs", tfn)
         bbs = [_xfrm(el) for el in frag]
         X0 = min(b[0] for b in bbs); Y0 = min(b[1] for b in bbs)
         X1 = max(b[0] + b[2] for b in bbs); Y1 = max(b[1] + b[3] for b in bbs)
@@ -1376,10 +1416,12 @@ def _layer_index(tree, kids, layer, box):
         if min(x + w, bx + bw) - max(x, bx) > 0 and min(y + h, by + bh) - max(y, by) > 0: return list(tree).index(c)
     return None
 
-def place(pptx_path, slide_no, obj, box_in, store_dir, keep_aspect=True, align="center", scale_text=True, out_path=None, texts=None, move_labels=True, colours="theme", layer="auto"):
+def place(pptx_path, slide_no, obj, box_in, store_dir, keep_aspect=True, align="center", scale_text=True, out_path=None, texts=None, move_labels=True, colours="theme", layer="auto", fonts="theme"):
     """Insert obj into slide `slide_no` (1-based) of a .pptx, fitted into box_in=(x,y,w,h) inches.
     Vector scaling via a group; text sizes scaled with it (min 8 pt); media copied and linked.
     At scale 1 (the object's own size) text is not scaled and not fitted: sizes stay as stored.
+    fonts (v2.111): "theme" (default) sets text in the deck's theme fonts; "original" gives back the fonts the source
+    deck named on its runs (Tahoma, Calibri ...), for a copy of a slide. Symbol fonts are always kept.
     layer (v2.98): "auto" puts the object behind the slide's title placeholders and pictures it would cover (the
     first of them in the shape order), else on top; "top" always on top (the old behaviour); "back" behind every
     shape; an int puts it at that position among the slide's shapes (0 = back)."""
@@ -1391,6 +1433,7 @@ def place(pptx_path, slide_no, obj, box_in, store_dir, keep_aspect=True, align="
     ay = by + (bh - th) / 2
     if texts is not None: obj = set_texts(obj, texts)
     if colours == "original": obj = original_colours(obj)
+    if fonts == "original": obj = original_fonts(obj)    # v2.111: the source deck's own fonts, for a copy
     frag = _strip_ds(_frag(obj))
     k = s if keep_aspect else min(bw / W, bh / H)
     warnings = []

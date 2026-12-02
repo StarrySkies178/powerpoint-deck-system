@@ -8,5 +8,5 @@ import objstore as O
 STORE = os.path.join(ROOT, "Objects", "store")
 obj = O.get(STORE, "ey-242")
 X, Y, W, H = [v / O.EMU for v in obj["bbox"]]
-r = O.place("candidate.pptx", 1, obj, (X, Y, W, H), STORE, colours="original")
+r = O.place("candidate.pptx", 1, obj, (X, Y, W, H), STORE, colours="original", fonts="original")   # v2.111 fix A4: the deck's own fonts for a copy
 print("placed ey-242 at", [round(v, 3) for v in r["box"]], "warnings:", r["warnings"])

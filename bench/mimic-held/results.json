@@ -26,7 +26,7 @@
   "A": "built",
   "handover_A": [
    "(a) text runs outside its box 'cell': on",
-   "(h?) 18 run(s) in Tahoma where the original has Calibri, e.g. 'The' (a note: does not fail the check)"
+   "(h?) 12 run(s) in Tahoma where the original has Calibri, e.g. 'to' (a note: does not fail the check)"
   ],
   "B": "built",
   "handover_B": [
@@ -51,13 +51,10 @@
   "original_from": "LibreOffice render, real fonts",
   "A": "built",
   "handover_A": [
-   "(b) one-line label wrapped onto 2 lines: 'A.T. Kearney'",
-   "(h) symbol character U+F0FC in font 'Arial': draws as a box",
-   "(h) symbol character U+F0FB in font 'Arial': draws as a box",
-   "(h) symbol character U+F0FC in font 'Arial': draws as a box"
+   "(b) one-line label wrapped onto 2 lines: 'A.T. Kearney'"
   ],
   "B": "blocked",
-  "layout_raw": 0.993,
+  "layout_raw": 0.9953,
   "floor": 0.423,
   "std": "10/10"
  },
@@ -120,7 +117,8 @@
    "(a) text overlaps: 'PowerPoint' and 'focus'",
    "(a) text overlaps: 'graphics' and 'focus'",
    "(a) text overlaps: 'graphics' and 'on'",
-   "(h?) 22 run(s) in Calibri where the original has Tahoma, e.g. 'Opening' (a note: does not fail the check)"
+   "(h?) 6 run(s) in Tahoma where the original has Calibri, e.g. 'the' (a note: does not fail the check)",
+   "(h?) 1 run(s) in Calibri where the original has Tahoma, e.g. 'to' (a note: does not fail the check)"
   ],
   "B": "built",
   "handover_B": [
@@ -130,7 +128,7 @@
    "(a) text overlaps: 'briefing' and 'Advisory:'",
    "(a) text overlaps: 'pack' and 'research'"
   ],
-  "layout_raw": 0.9188,
+  "layout_raw": 0.9302,
   "floor": 0.425,
   "std": "10/10"
  }
