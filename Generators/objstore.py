@@ -1027,6 +1027,20 @@ def _extend_arc(obj, n, indices):
     if any(not 0 <= i < len(kids) for i in indices): return None
     segs = [kids[i] for i in indices]; pts = [_poly_pts(e) for e in segs]
     if any(p is None for p in pts): return None
+    # v2.164 (G11): a box, a badge or an icon is not an arc segment: most of its outline lies on its own bounding
+    # box (a rectangle traced as a polyline); a segment of a ring bends away from it
+    def boxy(p, el):
+        bb = _xfrm(el); tol = 0.04 * max(bb[2], bb[3], 1)
+        on = sum(1 for x, y in p if min(abs(x - bb[0]), abs(x - bb[0] - bb[2]), abs(y - bb[1]), abs(y - bb[1] - bb[3])) <= tol)
+        return on / len(p) > 0.8
+    if any(boxy(p, e) for p, e in zip(pts, segs)): return None
+    if len(segs) >= 3:                                         # parts in a straight row or column are a list, not an arc
+        cs = [(lambda b: (b[0] + b[2] / 2, b[1] + b[3] / 2))(_xfrm(e)) for e in segs]
+        mx = sum(c[0] for c in cs) / len(cs); my = sum(c[1] for c in cs) / len(cs)
+        sxx = sum((c[0] - mx) ** 2 for c in cs); syy = sum((c[1] - my) ** 2 for c in cs); sxy = sum((c[0] - mx) * (c[1] - my) for c in cs)
+        t_ = 0.5 * math.atan2(2 * sxy, sxx - syy); ux, uy = math.cos(t_), math.sin(t_)
+        off = max(abs(-(c[0] - mx) * uy + (c[1] - my) * ux) for c in cs); span = 2 * max(abs((c[0] - mx) * ux + (c[1] - my) * uy) for c in cs)
+        if span and off / span < 0.03: return None
     def band(fit_, ps):
         if not fit_: return None
         x0_, y0_, a_, b_, t_ = fit_; c_, s2 = math.cos(t_), math.sin(t_)
@@ -1049,7 +1063,9 @@ def _extend_arc(obj, n, indices):
     rn = lambda q: math.hypot(*uv(q))
     allr = sorted(rn(q) for q in own + extra); h_ = len(allr) // 2
     inner, outer = allr[h_ // 2], allr[h_ + h_ // 2]            # the band's two edges: medians of each half
-    if inner < 0.5 or outer > 1.5 or outer - inner > 0.6: return None
+    if inner < 0.5 or outer > 1.5 or outer - inner > 0.45: return None
+    inband = lambda p: sum(1 for q in p if inner * 0.85 <= rn(q) <= outer * 1.15) / len(p)
+    if any(inband(p) < 0.85 for p in pts): return None       # every segment lies along the band (v2.164)
     mids = []
     for p in pts:
         us = [uv(q) for q in p]; mids.append(math.atan2(sum(v for u, v in us), sum(u for u, v in us)))
