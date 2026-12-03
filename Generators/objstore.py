@@ -1882,9 +1882,11 @@ def _keep_one_line(tb, old, f):
             for p_ in tb.findall("a:p", NS): p_.insert(0, etree.Element(A + "pPr", algn="r"))
     _set_xfrm(el, *nb)
 
-def set_chart_data(obj, categories, series, chart=None):
+def set_chart_data(obj, categories, series, chart=None, axis_titles=None):
     """Replace a stored chart's data. series = [(name, [values...]), ...]. Updates the chart's cached values
-    (what PowerPoint shows) AND its embedded workbook (what 'Edit Data' opens), so they never disagree."""
+    (what PowerPoint shows) AND its embedded workbook (what 'Edit Data' opens), so they never disagree.
+    v2.171: axis_titles={"x": "Year", "y": "EUR m"} sets the axes' title text ("" removes a title); a series added
+    beyond the stored ones takes the next accent colour."""
     import base64, io
     obj = copy.deepcopy(obj); C_ = "{http://schemas.openxmlformats.org/drawingml/2006/chart}"
     # v2.145 (G8): a chart kept only as drawn shapes (a vectorised chart, "...cN" from a picture or an embedded
@@ -1899,8 +1901,16 @@ def set_chart_data(obj, categories, series, chart=None):
     sers = list(ct.iter(C_ + "ser"))
     if not sers: raise ValueError("chart has no series")
     parent = sers[0].getparent()
+    n0 = len(sers)
     while len(sers) < len(series):
         nw = copy.deepcopy(sers[-1]); parent.insert(list(parent).index(sers[-1]) + 1, nw); sers.append(nw)
+        # v2.171 (G16): an added series gets the next accent colour of its own, not a copy of the last one's
+        used = {c.get("val") for s_ in sers[:-1] for c in s_.iter(A + "schemeClr")}
+        acc = next((f"accent{k}" for k in range(1, 7) if f"accent{k}" not in used), "accent%d" % ((len(sers) - 1) % 6 + 1))
+        for sp in nw.findall(C_ + "spPr") + nw.findall(C_ + "marker/" + C_ + "spPr"):
+            for c in list(sp.iter(A + "schemeClr")) + list(sp.iter(A + "srgbClr")):
+                if c.getparent().tag == A + "solidFill":
+                    sc = etree.Element(A + "schemeClr", val=acc); c.getparent().replace(c, sc)
     for extra in sers[len(series):]: parent.remove(extra)
     sers = sers[:len(series)]
     col = lambda i: chr(ord("B") + i)
@@ -1926,6 +1936,25 @@ def set_chart_data(obj, categories, series, chart=None):
             fill_cache(el, vals_, numeric, ref)
         for dp in ser.findall(C_ + "dPt"):
             if int(dp.find(C_ + "idx").get("val")) >= n: ser.remove(dp)
+    for key_, tags in (("x", ("catAx", "dateAx")), ("y", ("valAx",))):   # v2.171 (G16): axis titles
+        want = (axis_titles or {}).get(key_)
+        if want is None: continue
+        axes = [ax for t_ in tags for ax in ct.iter(C_ + t_)]
+        if key_ == "x" and not axes: axes = list(ct.iter(C_ + "valAx"))[:1]       # scatter: the first value axis
+        if key_ == "y" and len(list(ct.iter(C_ + "valAx"))) > 1 and not list(ct.iter(C_ + "catAx")): axes = list(ct.iter(C_ + "valAx"))[1:2]
+        for ax in axes:
+            t = ax.find(C_ + "title")
+            if t is None: continue
+            if want == "": ax.remove(t); continue
+            ts = list(t.iter(A + "t"))
+            if ts:
+                ts[0].text = want
+                for x_ in ts[1:]: x_.text = ""
+            else:                                    # a title with no text of its own shows "Axis Title": give it one
+                tx = etree.Element(C_ + "tx"); rich = etree.SubElement(tx, C_ + "rich")
+                etree.SubElement(rich, A + "bodyPr"); etree.SubElement(rich, A + "lstStyle")
+                p_ = etree.SubElement(rich, A + "p"); r_ = etree.SubElement(p_, A + "r"); etree.SubElement(r_, A + "t").text = want
+                t.insert(0, tx)
     part["xml"] = etree.tostring(ct, encoding="unicode")
     try:
         import openpyxl
