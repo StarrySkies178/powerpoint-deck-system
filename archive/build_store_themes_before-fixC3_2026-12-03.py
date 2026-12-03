@@ -1,0 +1,32 @@
+"""Write Objects/store/themes.json: for each reference deck, the theme fonts and text colour each slide inherits
+(v2.144, G6). place(fonts="original", colours="original") reads it, so a copy keeps the source deck's theme font
+(text the deck sets in "+mn-lt", or in no named font at all) and its default text colour (tx1), instead of taking
+the target deck's (house Arial, dark grey 313131).
+Usage (from the Powerpoint folder): python3 scripts/build_store_themes.py [--pptx-dir D]
+  --pptx-dir D: a .ppt reference is read from D/<name>.pptx, the conversion the store was built from."""
+import json, os, re, sys, zipfile
+from lxml import etree
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "Generators"))
+import objstore as o
+PPTX_DIR = sys.argv[sys.argv.index("--pptx-dir") + 1] if "--pptx-dir" in sys.argv else ""
+refs = json.load(open(os.path.join(ROOT, "Style", "refs", "references.json"), encoding="utf-8"))["references"]
+out, missing = {}, []
+for r in refs:
+    tpl = r.get("template") or ""; stem = os.path.splitext(tpl)[0]
+    path = os.path.join(ROOT, "Templates", tpl)
+    if tpl.lower().endswith(".ppt"): path = os.path.join(PPTX_DIR, stem + ".pptx") if PPTX_DIR else ""
+    if not path or not os.path.exists(path): missing.append(r["key"]); continue
+    z = zipfile.ZipFile(path)
+    pres = etree.fromstring(z.read("ppt/presentation.xml"))
+    prels = {x.get("Id"): x.get("Target") for x in etree.fromstring(z.read("ppt/_rels/presentation.xml.rels"))}
+    themes, idx = [], []
+    for s in pres.find("p:sldIdLst", o.NS):
+        sname = "ppt/" + prels[s.get(o.RNS + "id")]
+        t = dict(o._theme_font_names(z, sname)); c = o._theme_colors(z, sname)
+        if c.get("tx1"): t["tx1"] = c["tx1"]
+        if t not in themes: themes.append(t)
+        idx.append(themes.index(t))
+    out[r["key"]] = {"themes": themes, "slides": idx}
+json.dump(out, open(os.path.join(ROOT, "Objects", "store", "themes.json"), "w"), indent=0)
+print(len(out), "decks;", "no file for:", ", ".join(missing) or "none")

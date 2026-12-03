@@ -8,9 +8,9 @@
   ],
   "B": "built",
   "handover_B": [],
-  "layout_raw": 0.8204,
+  "layout_raw": 0.8623,
   "floor": 0.323,
-  "std": "10/11"
+  "std": "11/11"
  },
  "H02-gantt-atk": {
   "original_from": "LibreOffice render, real fonts",
@@ -75,7 +75,7 @@
   "handover_A": [],
   "B": "built",
   "handover_B": [],
-  "layout_raw": 1.0,
+  "layout_raw": 0.9919,
   "floor": 0.518,
   "std": "9/11"
  },
@@ -107,7 +107,7 @@
   "handover_A": [],
   "B": "built",
   "handover_B": [],
-  "layout_raw": 0.8832,
+  "layout_raw": 0.9766,
   "floor": 0.419,
   "std": "5/5"
  },

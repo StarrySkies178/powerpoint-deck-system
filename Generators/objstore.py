@@ -531,6 +531,29 @@ def _store(obj, frag):
     return obj
 
 # ------------------------------------------------------------------ OPERATIONS
+def _original_line_widths(obj, theme):
+    """v2.162 (copy fix 3), for a copy: (1) chart series lines that name no width take it from the deck's theme
+    (line style 2, as a chart of style 2 does), so a Deloitte line chart keeps its 2 pt lines in a deck whose theme
+    says 1 pt; (2) the hairlines a vectorised chart got from its preview (a cosmetic pen, about 0.09 pt) become
+    0.75 pt, as the preview draws them."""
+    obj = copy.deepcopy(obj); C_ = "{http://schemas.openxmlformats.org/drawingml/2006/chart}"
+    lw = (theme or {}).get("lines") or []
+    if len(lw) >= 2 and lw[1]:
+        for part in (obj.get("charts") or {}).values():
+            ct = etree.fromstring(part["xml"].encode("utf-8")); changed = False
+            for kind in ("lineChart", "scatterChart", "radarChart", "stockChart"):
+                for ser in ct.iter(C_ + kind):
+                    for sp in ser.iter(C_ + "ser"):
+                        ln = sp.find(C_ + "spPr/" + A + "ln")
+                        if ln is not None and not ln.get("w") and ln.find(A + "noFill") is None: ln.set("w", str(lw[1])); changed = True
+            if changed: part["xml"] = etree.tostring(ct, encoding="unicode")
+    if obj.get("vector_of") and "OLE" in (obj.get("vector_of") or ""):
+        f = _frag(obj)
+        for ln in f.iter(A + "ln"):
+            if ln.get("w") and 0 < int(ln.get("w")) < 3175 and ln.find(A + "noFill") is None: ln.set("w", "9525")
+        obj = _store(obj, f)
+    return obj
+
 def original_colours(obj, theme=None):
     """Put back the colours the object had in its source slide (needs role_src, saved since 2026-11-23).
     Use when the user names that exact reference slide; otherwise objects follow the deck theme.
@@ -2005,6 +2028,7 @@ def place(pptx_path, slide_no, obj, box_in, store_dir, keep_aspect=True, align="
     ay = by + (bh - th) / 2
     if texts is not None: obj = set_texts(obj, texts)
     if colours == "original": obj = original_colours(obj, _src_theme(obj, store_dir))   # v2.144: + source tx1
+    if colours == "original" or fonts == "original": obj = _original_line_widths(obj, _src_theme(obj, store_dir))   # v2.162
     if fonts == "original": obj = original_fonts(obj, _src_theme(obj, store_dir))    # v2.111; v2.144: + theme font
     frag = _strip_ds(_frag(obj))
     k = s if keep_aspect else min(rx, ry)
