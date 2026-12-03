@@ -240,6 +240,17 @@ async function finalize(path, { colors = THEME_COLORS, name = STYLE ? "Reference
     if (!/^ppt\/(slides|slideLayouts|slideMasters|charts)\/[^/]+\.xml$/.test(n)) continue;
     let x = await zip.file(n).async("string");
     x = linkXml(x).replaceAll('<c:crossesAt val="autoZero"/>', '<c:crosses val="autoZero"/>');
+    // v2.194 (C15): pptxgenjs writes an a:pPr before every run of a paragraph given as runs (a title with bold
+    // words): only a paragraph's first child may be its a:pPr, so the later ones go (LibreOffice and PowerPoint
+    // otherwise drop or garble the runs after them: Fusion 7's bold "RMB 21", "win" and "war" came out plain)
+    x = x.replace(/<a:p>([\s\S]*?)<\/a:p>/g, (m, inner) => {
+      let first = true;
+      const out = inner.replace(/<a:pPr\b[^>]*\/>|<a:pPr\b[^>]*>[\s\S]*?<\/a:pPr>/g, (pp, off) => {
+        if (first && !inner.slice(0, off).trim()) { first = false; return pp; }
+        first = false; return "";
+      });
+      return "<a:p>" + out + "</a:p>";
+    });
     // East Asian font on every run that sets Arial, so Chinese renders in YaHei
     const LF = FONT.latin.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     x = x.replace(new RegExp(`<a:ea typeface="${LF}"([^>]*)\\/>`, "g"), `<a:ea typeface="${FONT.ea}"$1/>`)
