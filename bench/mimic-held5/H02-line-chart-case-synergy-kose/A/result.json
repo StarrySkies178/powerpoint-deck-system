@@ -1,0 +1,123 @@
+{
+ "id": "H02-line-chart-case-synergy-kose",
+ "passed": false,
+ "standards": [
+  {
+   "check": "slide size",
+   "ok": true,
+   "detail": "ref [10.0, 7.5] in, got [10.0, 7.5] in"
+  },
+  {
+   "check": "title position",
+   "ok": true,
+   "detail": "ref left 0.14 top 0.21; got left 0.16 top 0.21 in"
+  },
+  {
+   "check": "title size",
+   "ok": true,
+   "detail": "ref 18.0 pt, got 18.0 pt"
+  },
+  {
+   "check": "title bold",
+   "ok": true,
+   "detail": "ref True, got True"
+  },
+  {
+   "check": "title colour",
+   "ok": true,
+   "detail": "ref #000000, got #000000 (ΔE 0)"
+  },
+  {
+   "check": "title font",
+   "ok": true,
+   "detail": "ref Arial, got Arial"
+  },
+  {
+   "check": "body text size",
+   "ok": true,
+   "detail": "ref median 10.0 / min 10.0 pt; got 10.0 / 10.0 pt"
+  },
+  {
+   "check": "fonts",
+   "ok": false,
+   "detail": "ref ['Arial', 'Arial MT'], got ['Arial', 'Arial MT', 'Calibri']"
+  },
+  {
+   "check": "body margins",
+   "ok": true,
+   "detail": "ref L 0.27 R 0.14; got L 0.27 R 0.14 in"
+  },
+  {
+   "check": "colours",
+   "ok": true,
+   "detail": "all colours in the reference palette"
+  }
+ ],
+ "layout": 1.0,
+ "visual": 1.0,
+ "n_std": 10,
+ "n_std_ok": 9,
+ "candidate": {
+  "size_in": [
+   10.0,
+   7.5
+  ],
+  "title": {
+   "text": "Forecast on Penetration Rate and Revenue Based on Expansion Strategy and Market Analysis",
+   "left_in": 0.158,
+   "top_in": 0.211,
+   "box": [
+    0.158,
+    0.138,
+    9.85,
+    0.66
+   ],
+   "above": 0,
+   "pt": 18.0,
+   "bold": true,
+   "font": "Arial",
+   "colour": "000000"
+  },
+  "body": {
+   "median_pt": 10.0,
+   "min_pt": 10.0
+  },
+  "margins": {
+   "left_in": 0.265,
+   "right_in": 0.138
+  },
+  "fonts": {
+   "latin": [
+    "Arial",
+    "Arial MT",
+    "Calibri"
+   ],
+   "ea": [],
+   "cjk": false
+  },
+  "theme_colours": [
+   "000000",
+   "00A1DE",
+   "72C7E7",
+   "7E7E7E",
+   "A2A2A2",
+   "BD0000",
+   "C0C0C0",
+   "DADADA",
+   "EB6B6B",
+   "FFFFFF"
+  ],
+  "render_colours": [
+   "E4E4E4",
+   "B40C0C",
+   "CC0C0C",
+   "B4B4B4",
+   "CCCCCC",
+   "9C9C9C",
+   "E46C6C",
+   "E40C24",
+   "848484",
+   "FCE4E4"
+  ]
+ }
+}

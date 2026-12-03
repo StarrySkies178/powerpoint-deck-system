@@ -1,0 +1,2 @@
+OK
+near-identical mimic of the nested pie with all labels, leader lines and legend; only the footer text is oversized and unbolded (local)

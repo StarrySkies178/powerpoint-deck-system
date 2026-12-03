@@ -1,0 +1,2 @@
+NOT OK
+Competition Landscape bubble chart is missing, leaving a large white blank gap in the top-left; footnote "Market" also overlaps the chart labels and callout text is broken across boxes

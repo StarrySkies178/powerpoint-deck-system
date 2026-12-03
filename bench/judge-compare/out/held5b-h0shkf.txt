@@ -1,0 +1,2 @@
+OK
+same look with the new content; Gantt table, bars, dotted tentative tail and legend all kept cleanly, no overlap, clipping or leftover old-client text

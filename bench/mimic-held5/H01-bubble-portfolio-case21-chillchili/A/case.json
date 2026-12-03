@@ -1,0 +1,44 @@
+{
+ "id": "H01-bubble-portfolio-case21-chillchili",
+ "deck": "Case-2021-ChillChili-Xianfeng-rebuilt",
+ "slide": 4,
+ "kind": "bubble-portfolio",
+ "suite": "held-out",
+ "palette": "deck",
+ "floor": {
+  "layout": 0.744,
+  "visual": 0.676,
+  "others": [
+   8,
+   9,
+   6,
+   11,
+   12,
+   14,
+   2,
+   10
+  ],
+  "deck_colours": [
+   "0C543C",
+   "0C5454",
+   "0C6C54",
+   "246C54",
+   "3C846C",
+   "545454",
+   "6C6C6C",
+   "848484",
+   "84849C",
+   "9C9C9C",
+   "B40C0C",
+   "B4B4B4",
+   "B4CCCC",
+   "CCCCCC",
+   "E49C9C",
+   "E4CCCC",
+   "E4E4E4",
+   "E4E4FC",
+   "FCE4E4"
+  ]
+ },
+ "skip_checks": []
+}

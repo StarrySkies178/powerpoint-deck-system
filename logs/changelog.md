@@ -4,6 +4,7 @@ Previous versions of changed files are in `archive/`.
 
 | Version | Date | What changed | Why | Files touched |
 |---|---|---|---|---|
+| 2.172 | 2026-12-03 | Fifth held-out set (seed 20261205): 10 cases built A and B with v2.171 tools, scored and rendered, judge v3 first (A 9/10, B 6/10 OK), own look (A 8/10, B 6/10); copy faults C6-C9, B gaps and reference rows as proposals | Planner: fifth held-out set after the copy and B fixes | bench/scripts/pick_heldout.py, bench/mimic-held5/, bench/review-mimic-held5*/, bench/judge-compare/, bench/README.md, logs/proposals.md |
 | 2.171 | 2026-12-03 | G16: set_chart_data(axis_titles=...) and added series in an unused accent colour | held4 H01 B: 'Axis Title' left, no colour for a 4th series | Generators/objstore.py, archive/objstore_before-fixG16_2026-12-03.py, bench/README.md |
 | 2.170 | 2026-12-03 | G20: after scaling and fitting, every original text size ends at one size (the smallest its boxes needed) | held4 H04 B: 14/13.5/13 pt mixed after scaling | Generators/objstore.py, archive/objstore_before-fixG20_2026-12-03.py, bench/README.md, held3 H02, H03 and held4 H02 B, H06, H09 B, H10 B candidates and pictures |
 | 2.169 | 2026-12-03 | G19: set_texts {lvl: n} in a table cell takes the level from a cell of the same table outside the header row | held4 H02: header-cell look copied into a body cell | Generators/objstore.py, archive/objstore_before-fixG19_2026-12-03.py, bench/README.md, held4 H02 A |

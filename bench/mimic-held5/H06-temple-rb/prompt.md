@@ -1,0 +1,27 @@
+Reference: `Templates/Roland-Berger-modules.ppt`. Make this slide in the same style as that deck.
+
+The slide's text and numbers, read from the slide (top to bottom, left to right; ' / ' is a line break):
+
+"？"
+"使命Mission / 企业为什么存在"
+"应成为一个什么样的企业"
+"愿景Vision"
+"目 / 标 / 及 / 规 / 划"
+"公司战略"
+"核心价值确认 / －分析企业优劣势 / －确定核心价值 /"
+"业务范围 / －客户 / －产品 / －地域"
+"核心价值实现步骤 / －价值链定位 / －如何实现核心价值"
+"确定战略实施阶段 / －何时介入 / －何时扩张"
+"总体经营目标 / －营业收入 / －利润 / －资本收益 / －净现金流"
+"业务战略"
+"A"
+"..."
+"A"
+"A"
+"A"
+"A"
+"A"
+"职能战略"
+"技术研发、人力资源、服务……"
+"Module und Variations_E"
+"400"

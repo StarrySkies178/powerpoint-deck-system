@@ -1,0 +1,121 @@
+{
+ "id": "H09-tracker-case24-basil",
+ "passed": true,
+ "standards": [
+  {
+   "check": "slide size",
+   "ok": true,
+   "detail": "ref [13.333, 7.5] in, got [13.333, 7.5] in"
+  },
+  {
+   "check": "title position",
+   "ok": true,
+   "detail": "ref left 8.22 top 1.09; got left 8.22 top 1.09 in"
+  },
+  {
+   "check": "title size",
+   "ok": true,
+   "detail": "ref 29.0 pt, got 29.0 pt"
+  },
+  {
+   "check": "title bold",
+   "ok": true,
+   "detail": "ref True, got True"
+  },
+  {
+   "check": "title colour",
+   "ok": true,
+   "detail": "ref #8A1D24, got #8A1D24 (ΔE 0)"
+  },
+  {
+   "check": "title font",
+   "ok": true,
+   "detail": "ref Arial, got Arial"
+  },
+  {
+   "check": "body text size",
+   "ok": true,
+   "detail": "ref median 23.0 / min 17.0 pt; got 23.0 / 17.0 pt"
+  },
+  {
+   "check": "fonts",
+   "ok": true,
+   "detail": "ref ['Arial'], got ['Arial']"
+  },
+  {
+   "check": "body margins",
+   "ok": true,
+   "detail": "ref L 0.00 R 0.46; got L 0.00 R 0.46 in"
+  },
+  {
+   "check": "colours",
+   "ok": true,
+   "detail": "all colours in the reference palette"
+  }
+ ],
+ "layout": 0.98,
+ "visual": 0.95,
+ "n_std": 10,
+ "n_std_ok": 10,
+ "candidate": {
+  "size_in": [
+   13.333,
+   7.5
+  ],
+  "title": {
+   "text": "AGENDA",
+   "left_in": 8.222,
+   "top_in": 1.094,
+   "box": [
+    8.222,
+    0.979,
+    1.722,
+    0.417
+   ],
+   "above": 0,
+   "pt": 29.0,
+   "bold": true,
+   "font": "Arial",
+   "colour": "8A1D24"
+  },
+  "body": {
+   "median_pt": 23.0,
+   "min_pt": 17.0
+  },
+  "margins": {
+   "left_in": 0.0,
+   "right_in": 0.463
+  },
+  "fonts": {
+   "latin": [
+    "Arial"
+   ],
+   "ea": [],
+   "cjk": false
+  },
+  "theme_colours": [
+   "002776",
+   "00A1DE",
+   "313131",
+   "575757",
+   "72C7E7",
+   "81BC00",
+   "8C8C8C",
+   "B4B4B4",
+   "DCDCDC",
+   "FFFFFF"
+  ],
+  "render_colours": [
+   "E4E4E4",
+   "CCCCCC",
+   "CCB4B4",
+   "CCCCB4",
+   "B4B4B4",
+   "CCE4E4",
+   "CCCCE4",
+   "B4B49C",
+   "B4E4E4",
+   "B4CCCC"
+  ]
+ }
+}

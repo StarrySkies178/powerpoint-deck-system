@@ -1,0 +1,117 @@
+{
+ "H01-bubble-portfolio-case21-chillchili": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [
+   "(h?) 92 run(s) in Calibri where the original has Arial, e.g. 'Strength and weakness analysis' (a note: does not fail the check)"
+  ],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 0.961,
+  "floor": 0.744,
+  "std": "10/11"
+ },
+ "H02-line-chart-case-synergy-kose": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [],
+  "B": "built",
+  "handover_B": [
+   "(a) text runs outside its box 'cell': ROUGE",
+   "(a) text runs outside its box 'cell': HANAMI",
+   "(a) text runs outside its box 'cell': MEN",
+   "(a) text runs outside its box 'cell': AQUALIS",
+   "(a) text runs outside its box 'cell': VELOUR",
+   "(a) text runs outside its box 'cell': PETIT"
+  ],
+  "layout_raw": 1.0,
+  "floor": 0.72,
+  "std": "9/10"
+ },
+ "H03-pie-chart-qpt": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [
+   "(g) 3 of the original's 3 connector lines are missing"
+  ],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 0.9298,
+  "floor": 0.501,
+  "std": "9/10"
+ },
+ "H04-gantt-atk": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [
+   "(a) text runs outside its box 'cell': 1."
+  ],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 0.9883,
+  "floor": 0.438,
+  "std": "9/10"
+ },
+ "H05-text-columns-bp": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 1.0,
+  "floor": 0.37,
+  "std": "10/10"
+ },
+ "H06-temple-rb": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [
+   "(a) text overlaps: 'A' and '...'"
+  ],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 0.9695,
+  "floor": 0.544,
+  "std": "11/11"
+ },
+ "H07-text-columns-rb": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 1.0,
+  "floor": 0.421,
+  "std": "10/10"
+ },
+ "H08-driver-tree-case21-truenorth": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 0.9564,
+  "floor": 0.466,
+  "std": "11/11"
+ },
+ "H09-tracker-case24-basil": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 0.9898,
+  "floor": 0.557,
+  "std": "10/10"
+ },
+ "H10-labelled-rows-ey": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 0.9953,
+  "floor": 0.349,
+  "std": "7/10"
+ }
+}

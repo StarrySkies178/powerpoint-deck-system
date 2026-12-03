@@ -1,0 +1,41 @@
+{
+ "id": "H09-tracker-case24-basil",
+ "deck": "Case-2024-BASIL-Taikang-rebuilt",
+ "slide": 3,
+ "kind": "tracker",
+ "suite": "held-out",
+ "palette": "deck",
+ "floor": {
+  "layout": 0.557,
+  "visual": 0.44,
+  "others": [
+   8,
+   13,
+   7,
+   12,
+   9,
+   14,
+   5,
+   11
+  ],
+  "deck_colours": [
+   "6C0C0C",
+   "6C6C6C",
+   "848484",
+   "9C6C6C",
+   "9C9C9C",
+   "B40C0C",
+   "B4240C",
+   "B42424",
+   "B4B4B4",
+   "CC240C",
+   "CC2424",
+   "CCCCB4",
+   "CCCCCC",
+   "E4CCCC",
+   "E4E4E4",
+   "FCE4E4"
+  ]
+ },
+ "skip_checks": []
+}

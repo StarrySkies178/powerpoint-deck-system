@@ -1,0 +1,2 @@
+NOT OK
+same look with the new content and no old-client leftovers, but the line chart x-axis is broken: "2017E" is wrapped under "2016" so the second point has no label

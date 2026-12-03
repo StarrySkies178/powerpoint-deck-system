@@ -1,0 +1,83 @@
+{
+ "size_in": [
+  13.333,
+  7.5
+ ],
+ "title": {
+  "text": "Growth rate of whole fruit retail market breakdown",
+  "left_in": 0.575,
+  "top_in": 0.556,
+  "box": [
+   0.575,
+   0.556,
+   8.325,
+   0.367
+  ],
+  "above": 0,
+  "pt": 26.5,
+  "bold": true,
+  "font": "Arial",
+  "colour": "000002"
+ },
+ "body": {
+  "median_pt": 14.5,
+  "min_pt": 12.5
+ },
+ "margins": {
+  "left_in": 0.517,
+  "right_in": 0.008
+ },
+ "fonts": {
+  "latin": [
+   "Arial"
+  ],
+  "ea": [],
+  "cjk": false
+ },
+ "source": {
+  "pt": 11.5,
+  "top_in": 6.983
+ },
+ "theme_colours": [
+  "000000",
+  "0000FF",
+  "1F497D",
+  "4BACC6",
+  "4F81BD",
+  "800080",
+  "8064A2",
+  "9BBB59",
+  "C0504D",
+  "EEECE1",
+  "F79646",
+  "FFFFFF"
+ ],
+ "render_colours": [
+  "0C0C54",
+  "0C246C",
+  "0C9CFC",
+  "3C240C",
+  "3C3C54",
+  "543C24",
+  "54546C",
+  "6C546C",
+  "6C6C6C",
+  "6C6C9C",
+  "6C849C",
+  "846C3C",
+  "848484",
+  "84849C",
+  "84CCE4",
+  "9C9C9C",
+  "9C9CB4",
+  "B49C6C",
+  "B4B4B4",
+  "B4B4CC",
+  "CC9C6C",
+  "CCCCCC",
+  "CCCCE4",
+  "E4E4E4",
+  "E4E4FC",
+  "FCFCFC"
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "id": "H05-text-columns-bp",
+ "deck": "BearingPoint-diagrams",
+ "slide": 114,
+ "kind": "text-columns",
+ "suite": "held-out",
+ "palette": "deck",
+ "floor": {
+  "layout": 0.37,
+  "visual": 0.629,
+  "others": [
+   63,
+   149,
+   27,
+   88,
+   64,
+   165,
+   164,
+   14
+  ],
+  "deck_colours": [
+   "0C0C0C",
+   "0C6C0C",
+   "0C840C",
+   "6C6C6C",
+   "848484",
+   "9C9C9C",
+   "9C9CE4",
+   "9CCCFC",
+   "B4B4B4",
+   "B4B4FC",
+   "CC9C54",
+   "CC9C6C",
+   "CC9C9C",
+   "CCCCCC",
+   "CCCCFC",
+   "E4B46C",
+   "E4CCCC",
+   "E4E4B4",
+   "E4E4E4",
+   "E4E4FC",
+   "FC9C0C",
+   "FCE4E4",
+   "FCFC9C",
+   "FCFCCC"
+  ]
+ },
+ "skip_checks": []
+}

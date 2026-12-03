@@ -1,0 +1,2 @@
+OK
+same look with the new content, no overlaps or old-client leftovers; one empty grid slot bottom right and text tight to two box bottoms are local only

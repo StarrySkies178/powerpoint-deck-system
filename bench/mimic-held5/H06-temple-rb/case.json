@@ -1,0 +1,45 @@
+{
+ "id": "H06-temple-rb",
+ "deck": "Roland-Berger-modules",
+ "slide": 400,
+ "kind": "temple",
+ "suite": "held-out",
+ "palette": "deck",
+ "floor": {
+  "layout": 0.544,
+  "visual": 0.585,
+  "others": [
+   159,
+   289,
+   131,
+   408,
+   421,
+   49,
+   291,
+   252
+  ],
+  "deck_colours": [
+   "246C6C",
+   "3C6C84",
+   "6C6C6C",
+   "6C849C",
+   "848484",
+   "849C9C",
+   "849CB4",
+   "84B4B4",
+   "9C9C9C",
+   "9CB4B4",
+   "9CB4CC",
+   "B4B4B4",
+   "B4CCCC",
+   "B4CCE4",
+   "B4E4E4",
+   "CCCCCC",
+   "CCCCE4",
+   "CCE4E4",
+   "E4E4E4",
+   "E4E4FC"
+  ]
+ },
+ "skip_checks": []
+}

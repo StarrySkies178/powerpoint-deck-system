@@ -1,0 +1,42 @@
+{
+ "id": "H02-line-chart-case-synergy-kose",
+ "deck": "Case-2016-Synergy-KOSE-expansion",
+ "slide": 16,
+ "kind": "line-chart",
+ "suite": "held-out",
+ "palette": "deck",
+ "floor": {
+  "layout": 0.72,
+  "visual": 0.601,
+  "others": [
+   7,
+   9,
+   14,
+   6,
+   8,
+   5,
+   13,
+   2
+  ],
+  "deck_colours": [
+   "6C6C6C",
+   "848484",
+   "9C9C9C",
+   "B40C0C",
+   "B4B4B4",
+   "CC0C0C",
+   "CC3C3C",
+   "CCB4B4",
+   "CCCCCC",
+   "E40C24",
+   "E42424",
+   "E46C6C",
+   "E48484",
+   "E49C9C",
+   "E4B4B4",
+   "E4E4E4",
+   "FCE4E4"
+  ]
+ },
+ "skip_checks": []
+}

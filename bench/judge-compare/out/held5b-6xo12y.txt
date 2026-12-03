@@ -1,0 +1,2 @@
+NOT OK
+same look with the new content, but "Healthier / eating" floats split outside a broken dashed box (bottom box lost), and the dropped third year column leaves white gaps in both tables

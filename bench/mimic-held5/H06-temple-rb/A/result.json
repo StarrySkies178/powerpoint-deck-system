@@ -1,0 +1,132 @@
+{
+ "id": "H06-temple-rb",
+ "passed": true,
+ "standards": [
+  {
+   "check": "slide size",
+   "ok": true,
+   "detail": "ref [10.835, 7.5] in, got [10.835, 7.5] in"
+  },
+  {
+   "check": "title position",
+   "ok": true,
+   "detail": "ref left 5.28 top 1.61; got left 5.28 top 1.54 in"
+  },
+  {
+   "check": "title size",
+   "ok": true,
+   "detail": "ref 18.0 pt, got 18.0 pt"
+  },
+  {
+   "check": "title bold",
+   "ok": true,
+   "detail": "ref True, got True"
+  },
+  {
+   "check": "title colour",
+   "ok": true,
+   "detail": "ref #000000, got #000000 (ΔE 0)"
+  },
+  {
+   "check": "title font",
+   "ok": true,
+   "detail": "ref 黑体, got 黑体"
+  },
+  {
+   "check": "body text size",
+   "ok": true,
+   "detail": "ref median 14.0 / min 13.0 pt; got 14.0 / 13.0 pt"
+  },
+  {
+   "check": "fonts",
+   "ok": true,
+   "detail": "ref ['Arial', 'Times New Roman', '宋体', '幼圆', '楷体', '黑体'], got ['Arial', 'Times New Roman', '宋体', '幼圆', '楷体', '黑体']"
+  },
+  {
+   "check": "Chinese font",
+   "ok": true,
+   "detail": "want ['DejaVu Sans', '楷体', '黑体'], got ['楷体', '黑体']"
+  },
+  {
+   "check": "body margins",
+   "ok": true,
+   "detail": "ref L 0.71 R 0.86; got L 0.71 R 0.86 in"
+  },
+  {
+   "check": "colours",
+   "ok": true,
+   "detail": "all colours in the reference palette"
+  }
+ ],
+ "layout": 0.93,
+ "visual": 0.93,
+ "n_std": 11,
+ "n_std_ok": 11,
+ "candidate": {
+  "size_in": [
+   10.835,
+   7.5
+  ],
+  "title": {
+   "text": "使命Mission企业为什么存在",
+   "left_in": 5.281,
+   "top_in": 1.541,
+   "box": [
+    5.281,
+    1.467,
+    1.571,
+    0.834
+   ],
+   "above": 0,
+   "pt": 18.0,
+   "bold": true,
+   "font": "黑体",
+   "colour": "000000"
+  },
+  "body": {
+   "median_pt": 14.0,
+   "min_pt": 13.0
+  },
+  "margins": {
+   "left_in": 0.713,
+   "right_in": 0.856
+  },
+  "fonts": {
+   "latin": [
+    "Arial",
+    "Times New Roman",
+    "宋体",
+    "幼圆",
+    "楷体",
+    "黑体"
+   ],
+   "ea": [
+    "楷体",
+    "黑体"
+   ],
+   "cjk": true
+  },
+  "theme_colours": [
+   "000000",
+   "00A1DE",
+   "246C6C",
+   "3C6C84",
+   "656565",
+   "6C849C",
+   "72C7E7",
+   "808080",
+   "B4B4B4",
+   "DDDDDD",
+   "FFFFFF"
+  ],
+  "render_colours": [
+   "E4E4E4",
+   "CCCCCC",
+   "B4B4B4",
+   "9C9C9C",
+   "848484",
+   "6C6C6C",
+   "545454"
+  ]
+ }
+}

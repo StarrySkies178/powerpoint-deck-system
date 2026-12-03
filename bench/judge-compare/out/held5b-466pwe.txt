@@ -1,0 +1,2 @@
+NOT OK
+Panels A to C keep the copy's look with the new content, but panel D's added fourth column is drawn clumsily: its frame and bullets sit off the header bars, start left of Q1 and press against the dividers

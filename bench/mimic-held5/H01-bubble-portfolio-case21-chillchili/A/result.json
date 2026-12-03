@@ -1,0 +1,132 @@
+{
+ "id": "H01-bubble-portfolio-case21-chillchili",
+ "passed": false,
+ "standards": [
+  {
+   "check": "slide size",
+   "ok": true,
+   "detail": "ref [13.333, 7.5] in, got [13.333, 7.5] in"
+  },
+  {
+   "check": "title position",
+   "ok": true,
+   "detail": "ref left 0.39 top 0.21; got left 0.39 top 0.21 in"
+  },
+  {
+   "check": "title size",
+   "ok": true,
+   "detail": "ref 26.5 pt, got 26.5 pt"
+  },
+  {
+   "check": "title bold",
+   "ok": true,
+   "detail": "ref False, got False"
+  },
+  {
+   "check": "title colour",
+   "ok": true,
+   "detail": "ref #070708, got #070708 (ΔE 0)"
+  },
+  {
+   "check": "title font",
+   "ok": true,
+   "detail": "ref Arial, got Arial"
+  },
+  {
+   "check": "body text size",
+   "ok": true,
+   "detail": "ref median 11.0 / min 6.5 pt; got 11.0 / 6.5 pt"
+  },
+  {
+   "check": "fonts",
+   "ok": false,
+   "detail": "ref ['Arial'], got ['Arial', 'Calibri']"
+  },
+  {
+   "check": "body margins",
+   "ok": true,
+   "detail": "ref L 0.00 R 0.00; got L 0.00 R 0.00 in"
+  },
+  {
+   "check": "colours",
+   "ok": true,
+   "detail": "all colours in the reference palette"
+  },
+  {
+   "check": "source line",
+   "ok": true,
+   "detail": "ref 10.5 pt at 7.32 in; got 10.5 pt at 7.32 in"
+  }
+ ],
+ "layout": 0.85,
+ "visual": 0.9,
+ "n_std": 11,
+ "n_std_ok": 10,
+ "candidate": {
+  "size_in": [
+   13.333,
+   7.5
+  ],
+  "title": {
+   "text": "Fruit specialty chain market is fragmented with Pagoda being the top player,XF lags behinds in terms of 4 aspects",
+   "left_in": 0.392,
+   "top_in": 0.208,
+   "box": [
+    0.392,
+    0.111,
+    12.8,
+    0.943
+   ],
+   "above": 0,
+   "pt": 26.5,
+   "bold": false,
+   "font": "Arial",
+   "colour": "070708"
+  },
+  "body": {
+   "median_pt": 11.0,
+   "min_pt": 6.5
+  },
+  "margins": {
+   "left_in": 0.0,
+   "right_in": 0.0
+  },
+  "fonts": {
+   "latin": [
+    "Arial",
+    "Calibri"
+   ],
+   "ea": [],
+   "cjk": false
+  },
+  "source": {
+   "pt": 10.5,
+   "top_in": 7.321
+  },
+  "theme_colours": [
+   "000000",
+   "00A1DE",
+   "262626",
+   "2C6456",
+   "605E62",
+   "679B8A",
+   "72C7E7",
+   "B20F12",
+   "C8C8C8",
+   "E8E7EC",
+   "FFFFFF"
+  ],
+  "render_colours": [
+   "E4E4E4",
+   "CCCCCC",
+   "B4B4B4",
+   "B40C0C",
+   "FCE4E4",
+   "9C9C9C",
+   "CC8484",
+   "E4B4B4",
+   "E4CCCC",
+   "545454"
+  ]
+ }
+}

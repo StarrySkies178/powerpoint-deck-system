@@ -1,0 +1,2 @@
+OK
+faithful, complete mimic of every region (bubble chart, share bars, rating table, takeaway boxes); the label crowding in the bubble chart and footer is already in the original

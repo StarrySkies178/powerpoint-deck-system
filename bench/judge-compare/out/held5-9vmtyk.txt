@@ -1,0 +1,2 @@
+OK
+near-identical mimic: same header bands, line chart with all labels and legend, stacked bars with totals, CAGR callout and footer; label quirks (2016E under 2015, 15%/17% on the line) are the same as in the original

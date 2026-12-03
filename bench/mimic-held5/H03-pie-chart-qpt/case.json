@@ -1,0 +1,43 @@
+{
+ "id": "H03-pie-chart-qpt",
+ "deck": "Quick-Presentation-Toolkit",
+ "slide": 125,
+ "kind": "pie-chart",
+ "suite": "held-out",
+ "palette": "deck",
+ "floor": {
+  "layout": 0.501,
+  "visual": 0.597,
+  "others": [
+   129,
+   115,
+   418,
+   311,
+   159,
+   295,
+   382,
+   94
+  ],
+  "deck_colours": [
+   "0C6C9C",
+   "2484CC",
+   "6CB4CC",
+   "6CB4E4",
+   "848484",
+   "84B4CC",
+   "84B4E4",
+   "84CCE4",
+   "9C9C9C",
+   "9CCCE4",
+   "B4B4B4",
+   "B4CCE4",
+   "B4E4E4",
+   "CCCCCC",
+   "CCE4E4",
+   "CCE4FC",
+   "E4E4E4",
+   "E4E4FC"
+  ]
+ },
+ "skip_checks": []
+}

@@ -1,0 +1,75 @@
+{
+ "size_in": [
+  13.333,
+  7.5
+ ],
+ "title": {
+  "text": "AGENDA",
+  "left_in": 8.222,
+  "top_in": 0.979,
+  "box": [
+   8.222,
+   0.979,
+   1.722,
+   0.417
+  ],
+  "above": 0,
+  "pt": 29.0,
+  "bold": true,
+  "font": "Arial",
+  "colour": "8A1D24"
+ },
+ "body": {
+  "median_pt": 23.0,
+  "min_pt": 17.0
+ },
+ "margins": {
+  "left_in": 0.0,
+  "right_in": 0.463
+ },
+ "fonts": {
+  "latin": [
+   "Arial"
+  ],
+  "ea": [],
+  "cjk": false
+ },
+ "theme_colours": [
+  "000000",
+  "0000FF",
+  "1F497D",
+  "4BACC6",
+  "4F81BD",
+  "800080",
+  "8064A2",
+  "9BBB59",
+  "C0504D",
+  "EEECE1",
+  "F79646",
+  "FFFFFF"
+ ],
+ "render_colours": [
+  "6C0C0C",
+  "6C6C6C",
+  "848484",
+  "9C6C6C",
+  "9C9C9C",
+  "B40C0C",
+  "B4240C",
+  "B42424",
+  "B4B49C",
+  "B4B4B4",
+  "B4CCCC",
+  "B4E4E4",
+  "CC240C",
+  "CC2424",
+  "CCB4B4",
+  "CCCCB4",
+  "CCCCCC",
+  "CCCCE4",
+  "CCE4E4",
+  "E4CCCC",
+  "E4E4E4",
+  "FCE4E4"
+ ]
+}

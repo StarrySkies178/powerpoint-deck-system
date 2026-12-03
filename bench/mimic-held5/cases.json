@@ -1,0 +1,92 @@
+[
+ {
+  "id": "H01-bubble-portfolio-case21-chillchili",
+  "deck": "Case-2021-ChillChili-Xianfeng-rebuilt",
+  "key": "case21-chillchili",
+  "slide": 4,
+  "object": "case21-chillchili-004",
+  "why": "native chart",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H02-line-chart-case-synergy-kose",
+  "deck": "Case-2016-Synergy-KOSE-expansion",
+  "key": "case-synergy-kose",
+  "slide": 16,
+  "object": "case-synergy-kose-016",
+  "why": "table",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H03-pie-chart-qpt",
+  "deck": "Quick-Presentation-Toolkit",
+  "key": "qpt",
+  "slide": 125,
+  "object": "qpt-125",
+  "why": "connectors",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H04-gantt-atk",
+  "deck": "AT-Kearney-charts",
+  "key": "atk",
+  "slide": 14,
+  "object": "atk-014",
+  "why": "timeline",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H05-text-columns-bp",
+  "deck": "BearingPoint-diagrams",
+  "key": "bp",
+  "slide": 114,
+  "object": "bp-114",
+  "why": "text-led",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H06-temple-rb",
+  "deck": "Roland-Berger-modules",
+  "key": "rb",
+  "slide": 400,
+  "object": "rb-400",
+  "why": "Chinese",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H07-text-columns-rb",
+  "deck": "Roland-Berger-modules",
+  "key": "rb",
+  "slide": 8,
+  "object": "rb-008",
+  "why": "random",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H08-driver-tree-case21-truenorth",
+  "deck": "Case-2021-TrueNorth-Xianfeng-rebuilt",
+  "key": "case21-truenorth",
+  "slide": 21,
+  "object": "case21-truenorth-021",
+  "why": "random",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H09-tracker-case24-basil",
+  "deck": "Case-2024-BASIL-Taikang-rebuilt",
+  "key": "case24-basil",
+  "slide": 3,
+  "object": "case24-basil-003",
+  "why": "random",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H10-labelled-rows-ey",
+  "deck": "EY-graphics",
+  "key": "ey",
+  "slide": 94,
+  "object": "ey-094",
+  "why": "random",
+  "original_from": "LibreOffice render, real fonts"
+ }
+]

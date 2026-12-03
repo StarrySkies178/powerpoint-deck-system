@@ -1,0 +1,50 @@
+{
+ "id": "H08-driver-tree-case21-truenorth",
+ "deck": "Case-2021-TrueNorth-Xianfeng-rebuilt",
+ "slide": 21,
+ "kind": "driver-tree",
+ "suite": "held-out",
+ "palette": "deck",
+ "floor": {
+  "layout": 0.466,
+  "visual": 0.558,
+  "others": [
+   7,
+   15,
+   27,
+   32,
+   25,
+   11,
+   17,
+   8
+  ],
+  "deck_colours": [
+   "0C0C54",
+   "0C246C",
+   "3C240C",
+   "3C3C54",
+   "543C24",
+   "54546C",
+   "6C546C",
+   "6C6C6C",
+   "6C6C9C",
+   "6C849C",
+   "846C3C",
+   "848484",
+   "84849C",
+   "84CCE4",
+   "9C9C9C",
+   "9C9CB4",
+   "B49C6C",
+   "B4B4B4",
+   "B4B4CC",
+   "CC9C6C",
+   "CCCCCC",
+   "CCCCE4",
+   "E4E4E4",
+   "E4E4FC",
+   "FCFCFC"
+  ]
+ },
+ "skip_checks": []
+}

@@ -1,0 +1,2 @@
+NOT OK
+Text in the five top-row boxes is not wrapped, so it runs past the box edges and overlaps the next boxes (e.g. "优劣势" over "客户", "实施阶段" over "总体经营目标")

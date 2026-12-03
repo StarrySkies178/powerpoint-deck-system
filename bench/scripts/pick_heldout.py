@@ -24,6 +24,8 @@ THIRD SET (v2.136, fixed before any build of it): `--seed 20261203 --exclude ben
 --out bench/mimic-held3`: the same rule, seed 20261203, the twenty slides of the first two held-out sets left out as well.
 FOURTH SET (v2.149, fixed before any build of it): `--seed 20261204 --exclude bench/mimic-held/selection.json,bench/mimic-held2/selection.json,
 bench/mimic-held3/selection.json --out bench/mimic-held4`: the same rule, seed 20261204, the thirty held-out slides left out as well.
+FIFTH SET (v2.172, fixed before any build of it): `--seed 20261205 --exclude bench/mimic-held/selection.json,bench/mimic-held2/selection.json,
+bench/mimic-held3/selection.json,bench/mimic-held4/selection.json --out bench/mimic-held5`: the same rule, the forty held-out slides left out.
 """
 import csv, json, os, random, re, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))

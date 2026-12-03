@@ -1,0 +1,41 @@
+{
+ "id": "H10-labelled-rows-ey",
+ "deck": "EY-graphics",
+ "slide": 94,
+ "kind": "labelled-rows",
+ "suite": "held-out",
+ "palette": "deck",
+ "floor": {
+  "layout": 0.349,
+  "visual": 0.588,
+  "others": [
+   144,
+   48,
+   33,
+   215,
+   73,
+   79,
+   115,
+   222
+  ],
+  "deck_colours": [
+   "0C0C24",
+   "0C243C",
+   "0C2454",
+   "0C246C",
+   "0C3C6C",
+   "24243C",
+   "243C54",
+   "545454",
+   "6C6C6C",
+   "848484",
+   "9C9C9C",
+   "B4B4B4",
+   "CCCCCC",
+   "E4E4E4",
+   "FCCC0C",
+   "FCE484"
+  ]
+ },
+ "skip_checks": []
+}

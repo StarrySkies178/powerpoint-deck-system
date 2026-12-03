@@ -1,0 +1,78 @@
+{
+ "size_in": [
+  13.333,
+  7.5
+ ],
+ "title": {
+  "text": "Fruit specialty chain market is fragmented with Pagoda being the top player,XF lags behinds in terms of 4 aspects",
+  "left_in": 0.392,
+  "top_in": 0.111,
+  "box": [
+   0.392,
+   0.111,
+   12.119,
+   0.894
+  ],
+  "above": 0,
+  "pt": 26.5,
+  "bold": false,
+  "font": "Arial",
+  "colour": "070708"
+ },
+ "body": {
+  "median_pt": 11.0,
+  "min_pt": 6.5
+ },
+ "margins": {
+  "left_in": 0.0,
+  "right_in": 0.0
+ },
+ "fonts": {
+  "latin": [
+   "Arial"
+  ],
+  "ea": [],
+  "cjk": false
+ },
+ "source": {
+  "pt": 10.5,
+  "top_in": 7.321
+ },
+ "theme_colours": [
+  "000000",
+  "0000FF",
+  "1F497D",
+  "4BACC6",
+  "4F81BD",
+  "800080",
+  "8064A2",
+  "9BBB59",
+  "C0504D",
+  "EEECE1",
+  "F79646",
+  "FFFFFF"
+ ],
+ "render_colours": [
+  "0C543C",
+  "0C5454",
+  "0C6C54",
+  "246C54",
+  "3C846C",
+  "545454",
+  "6C6C6C",
+  "848484",
+  "84849C",
+  "9C9C9C",
+  "B40C0C",
+  "B4B4B4",
+  "B4CCCC",
+  "CC8484",
+  "CCCCCC",
+  "E49C9C",
+  "E4B4B4",
+  "E4CCCC",
+  "E4E4E4",
+  "E4E4FC",
+  "FCE4E4"
+ ]
+}
