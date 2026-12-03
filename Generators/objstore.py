@@ -1955,11 +1955,20 @@ def _keep_one_line(tb, old, f):
             for p_ in tb.findall("a:p", NS): p_.insert(0, etree.Element(A + "pPr", algn="r"))
     _set_xfrm(el, *nb)
 
+def _xl_col(i):
+    """0 -> A, 25 -> Z, 26 -> AA"""
+    s_ = ""
+    i += 1
+    while i: i, r = divmod(i - 1, 26); s_ = chr(65 + r) + s_
+    return s_
+
 def set_chart_data(obj, categories, series, chart=None, axis_titles=None):
     """Replace a stored chart's data. series = [(name, [values...]), ...]. Updates the chart's cached values
     (what PowerPoint shows) AND its embedded workbook (what 'Edit Data' opens), so they never disagree.
     v2.171: axis_titles={"x": "Year", "y": "EUR m"} sets the axes' title text ("" removes a title); a series added
-    beyond the stored ones takes the next accent colour."""
+    beyond the stored ones takes the next accent colour.
+    v2.176: a scatter or bubble chart takes points: series = [(name, [(x, y), ...])] or [(name, [(x, y, size), ...])];
+    categories are ignored for it (pass [])."""
     import base64, io
     obj = copy.deepcopy(obj); C_ = "{http://schemas.openxmlformats.org/drawingml/2006/chart}"
     # v2.145 (G8): a chart kept only as drawn shapes (a vectorised chart, "...cN" from a picture or an embedded
@@ -1997,7 +2006,34 @@ def set_chart_data(obj, categories, series, chart=None, axis_titles=None):
         etree.SubElement(c, C_ + "ptCount", val=str(len(vals)))
         for i, v in enumerate(vals):
             p_ = etree.SubElement(c, C_ + "pt", idx=str(i)); etree.SubElement(p_, C_ + "v").text = str(v)
+    # v2.176 (B1): scatter and bubble series hold points, not values against categories: each value is an (x, y) or
+    # (x, y, size) tuple, written to the series' xVal, yVal and bubbleSize; categories are not used for them
+    xy = sers[0].find(C_ + "yVal") is not None
+    bub = xy and any(s_.find(C_ + "bubbleSize") is not None for s_ in sers)
+    per = 3 if bub else 2
+    xcol = lambda i, k: _xl_col(per * i + k)            # k: 0 x, 1 y, 2 size; column A is 0
+    if xy:
+        for i, (ser, (name, pts)) in enumerate(zip(sers, series)):
+            pts = [tuple(p_) for p_ in pts]
+            if any(len(p_) < (3 if bub else 2) for p_ in pts):
+                raise ValueError(f"{obj.get('id')}: a {'bubble' if bub else 'scatter'} series takes "
+                                 f"{'(x, y, size)' if bub else '(x, y)'} points; got {pts[:2]}")
+            for t_, v in ((C_ + "idx", i), (C_ + "order", i)):
+                if ser.find(t_) is not None: ser.find(t_).set("val", str(v))
+            tx = ser.find(C_ + "tx")
+            if tx is not None: fill_cache(tx, [name], False, f"Sheet1!${xcol(i, 1)}$1")
+            m = len(pts)
+            for k, tag in enumerate(("xVal", "yVal", "bubbleSize")[:per]):
+                el = ser.find(C_ + tag)
+                if el is None:
+                    el = etree.Element(C_ + tag); y_ = ser.find(C_ + "yVal")
+                    (y_.addprevious(el) if tag == "xVal" else y_.addnext(el))
+                fill_cache(el, [p_[k] for p_ in pts], True, f"Sheet1!${xcol(i, k)}$2:${xcol(i, k)}${m + 1}")
+            for tag in ("dPt", "dLbls/" + C_ + "dLbl"):
+                for dp in ser.findall(C_ + tag):
+                    if int(dp.find(C_ + "idx").get("val")) >= m: dp.getparent().remove(dp)
     for i, (ser, (name, vals)) in enumerate(zip(sers, series)):
+        if xy: break
         idx = ser.find(C_ + "idx"); order = ser.find(C_ + "order")
         if idx is not None: idx.set("val", str(i))
         if order is not None: order.set("val", str(i))
@@ -2007,8 +2043,9 @@ def set_chart_data(obj, categories, series, chart=None, axis_titles=None):
             el = ser.find(C_ + tag)
             if el is None: el = etree.SubElement(ser, C_ + tag)
             fill_cache(el, vals_, numeric, ref)
-        for dp in ser.findall(C_ + "dPt"):
-            if int(dp.find(C_ + "idx").get("val")) >= n: ser.remove(dp)
+        for tag in ("dPt", "dLbls/" + C_ + "dLbl"):            # v2.176: data labels of dropped points go too
+            for dp in ser.findall(C_ + tag):
+                if int(dp.find(C_ + "idx").get("val")) >= n: dp.getparent().remove(dp)
     for key_, tags in (("x", ("catAx", "dateAx")), ("y", ("valAx",))):   # v2.171 (G16): axis titles
         want = (axis_titles or {}).get(key_)
         if want is None: continue
@@ -2032,7 +2069,14 @@ def set_chart_data(obj, categories, series, chart=None, axis_titles=None):
     try:
         import openpyxl
         wb = openpyxl.Workbook(); ws = wb.active; ws.title = "Sheet1"; ws["A1"] = ""
-        for i, (name, vals) in enumerate(series): ws.cell(row=1, column=i + 2, value=name)
+        if xy:                                          # v2.176: x, y (, size) columns per series
+            for i, (name, pts) in enumerate(series):
+                ws.cell(row=1, column=per * i + 2, value=name)
+                for r, p_ in enumerate(pts):
+                    for k in range(per): ws.cell(row=r + 2, column=per * i + k + 1, value=p_[k])
+            categories = []
+        else:
+            for i, (name, vals) in enumerate(series): ws.cell(row=1, column=i + 2, value=name)
         for r, cat in enumerate(categories):
             ws.cell(row=r + 2, column=1, value=cat)
             for i, (_, vals) in enumerate(series): ws.cell(row=r + 2, column=i + 2, value=vals[r] if r < len(vals) else None)
