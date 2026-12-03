@@ -21,7 +21,11 @@ function measuredProfile(ref, slide) {
   const deck = cands.find((p) => fs.existsSync(p));
   if (!deck || !slide) return null;
   const out = path.join(require("os").tmpdir(), `measured-${ref}-${slide}.profile.json`);
-  if (!fs.existsSync(out)) {
+  // v2.204 (C20): a cached measurement older than the deck or than make_style_profile.py is measured again (a fix to
+  // the profile never reached builds while an old /tmp file stood)
+  const msp = path.join(ROOT, "scripts", "make_style_profile.py");
+  const stale = fs.existsSync(out) && [deck, msp].some((p) => fs.statSync(p).mtimeMs > fs.statSync(out).mtimeMs);
+  if (!fs.existsSync(out) || stale) {
     require("child_process").execFileSync("python3", [path.join(ROOT, "scripts", "make_style_profile.py"), deck, out,
       "--slides", `${slide}-${slide}`], { stdio: "ignore" });
   }

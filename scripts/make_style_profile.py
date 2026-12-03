@@ -10,7 +10,7 @@ edit the JSON by hand where the eye disagrees, and record that in the style card
 """
 import sys, os, json, re, math, statistics as st, collections
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bench", "scripts"))   # shared .pptx measuring (bench_score.py)
-from bench_score import Ctx, walk, run_props, EMU, SRC, de, rgb2lab, hex2rgb, inherited_anchor, insets, count_lines
+from bench_score import Ctx, walk, run_props, EMU, SRC, de, rgb2lab, hex2rgb, inherited_anchor, insets, count_lines, _ph_chain, _lvl_props, _style_key
 from pptx import Presentation
 from pptx.oxml.ns import qn
 from pptx.util import Emu
@@ -50,6 +50,39 @@ def med(xs, default=None, nd=2):
     xs = [x for x in xs if x is not None]
     return round(st.median(xs), nd) if xs else default
 
+def _ph_insets(ctx, sh):
+    """v2.204 (C20): a placeholder's insets as it inherits them (its own bodyPr, then its layout's and master's
+    placeholder): QPT's title placeholder sets lIns=0 on the master, so a measured title must not take the 0.1 in default."""
+    chain = [sh] + _ph_chain(ctx, sh)
+    def g(k, d):
+        for e in chain:
+            bp = e._element.find(".//" + qn("a:bodyPr"))
+            if bp is not None and bp.get(k) is not None: return int(bp.get(k)) / EMU
+        return d
+    return g("lIns", 0.1), g("tIns", 0.05), g("rIns", 0.1), g("bIns", 0.05)
+
+def _ph_size(ctx, sh, para, run, pt):
+    """v2.204 (C20): a placeholder's text size comes from its own chain (run, paragraph, list styles of the shape and of
+    its layout and master placeholders, the master's txStyles); the presentation's defaultTextStyle does not reach it.
+    When nothing in that chain sets a size it is 18 pt (QPT 118's title: 18 pt, not defaultTextStyle's 20)."""
+    if not getattr(sh, "is_placeholder", False): return pt
+    lvl = (para.level or 0) + 1
+    els = [run._r.find(qn("a:rPr"))]
+    ppr = para._p.find(qn("a:pPr"))
+    if ppr is not None: els.append(ppr.find(qn("a:defRPr")))
+    for e in [sh] + _ph_chain(ctx, sh):
+        tb = e._element.find(qn("p:txBody"))
+        lp = _lvl_props(tb.find(qn("a:lstStyle")), lvl) if tb is not None else None
+        if lp is not None: els.append(lp.find(qn("a:defRPr")))
+    lp = _lvl_props(ctx.txstyles.get(_style_key(sh)), lvl)
+    if lp is not None: els.append(lp.find(qn("a:defRPr")))
+    if any(e is not None and e.get("sz") for e in els): return pt
+    sz = 18.0
+    tb = sh._element.find(qn("p:txBody"))
+    na = tb.find(qn("a:bodyPr") + "/" + qn("a:normAutofit")) if tb is not None else None
+    if na is not None and na.get("fontScale"): sz = sz * int(na.get("fontScale")) / 100000
+    return sz
+
 def profile(path, slides=None):
     prs = Presentation(path); W, H = prs.slide_width / EMU, prs.slide_height / EMU
     n = len(prs.slides); idx = slides or list(range(2, min(n, 40) + 1))
@@ -76,11 +109,11 @@ def profile(path, slides=None):
         if len(t["text"]) < 8 and i != idx[0] and t["size"] >= 28 and False: continue
         r0 = [r for r in t["runs"] if r[1] == t["size"]][0]
         T["title_x"].append(t["x"]); T["title_y"].append(t["y"]); T["title_w"].append(t["w"]); T["title_h"].append(t["h"]); T["title_r"].append(min(W, t["x"] + t["w"]))
-        T["title_pt"].append(r0[1]); T["title_bold"].append(r0[2]); T["title_font"].append(r0[3]); T["title_col"].append(r0[5].upper())
+        T["title_pt"].append(_ph_size(ctx, t["sh"], t["paras"][0], next(r for p_ in t["paras"] for r in p_.runs if r.text.strip()), r0[1]) if t["sh"].is_placeholder else r0[1]); T["title_bold"].append(r0[2]); T["title_font"].append(r0[3]); T["title_col"].append(r0[5].upper())
         bp = t["sh"].text_frame._txBody.find(qn("a:bodyPr"))
         T["title_anchor"].append(inherited_anchor(ctx, t["sh"]))
         T.setdefault("title_wrap", []).append("none" if bp is not None and bp.get("wrap") == "none" else "square")   # v2.195 (C16)
-        il, it_, ir, ib = insets(t["sh"]); T["ins_l"].append(il); T["ins_t"].append(it_); T["ins_b"].append(ib)
+        il, it_, ir, ib = _ph_insets(ctx, t["sh"]) if t["sh"].is_placeholder else insets(t["sh"]); T["ins_l"].append(il); T["ins_t"].append(it_); T["ins_b"].append(ib)
         paras = []
         for p_ in t["paras"]:
             rr = [r for r in p_.runs if r.text.strip()]
