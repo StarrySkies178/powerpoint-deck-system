@@ -1795,6 +1795,17 @@ def set_texts(obj, texts, fixed=None):
                 elif same: tmpl = same[-1]
                 else:   # no paragraph at that level in this box: take one from another box of the object
                     other = [t for t in all_paras if lvl(t) == want]
+                    if cell and other:   # v2.169 (G19): a table cell takes the level from a cell of its own kind:
+                        def _rc(p_):     # same table, not the header row (unless it is in it), same column first
+                            tc = next((a_ for a_ in p_.iterancestors() if a_.tag == A + "tc"), None)
+                            if tc is None: return None
+                            tr = tc.getparent(); tbl = tr.getparent()
+                            return tbl, list(tbl.findall(A + "tr")).index(tr), list(tr.findall(A + "tc")).index(tc)
+                        me = _rc(tb)
+                        if me:
+                            mine = [(t, _rc(t)) for t in other]
+                            mine = [(t, r) for t, r in mine if r and r[0] is me[0] and (r[1] > 0) == (me[1] > 0)]
+                            if mine: other = [t for t, r in sorted(mine, key=lambda x: (x[1][2] != me[2], abs(x[1][1] - me[1])))]
                     tmpl = other[0] if other else tmpls[min(i, len(tmpls) - 1)]
             else:
                 tmpl = tmpls[min(i, len(tmpls) - 1)]
