@@ -1580,6 +1580,13 @@ def set_chart_data(obj, categories, series, chart=None):
     (what PowerPoint shows) AND its embedded workbook (what 'Edit Data' opens), so they never disagree."""
     import base64, io
     obj = copy.deepcopy(obj); C_ = "{http://schemas.openxmlformats.org/drawingml/2006/chart}"
+    # v2.145 (G8): a chart kept only as drawn shapes (a vectorised chart, "...cN" from a picture or an embedded
+    # chart) has no chart part: say so, instead of StopIteration / KeyError
+    if not obj.get("charts"):
+        raise NeedsGenerator(f"{obj.get('id')}: no native chart in this object (drawn shapes only); its numbers cannot "
+                             "be changed: build the chart with chartIn, or keep the drawing as it is")
+    if chart and chart not in obj["charts"]:
+        raise ValueError(f"{obj.get('id')}: no chart {chart!r}; charts here: {', '.join(obj['charts'])}")
     key = chart or next(iter(obj["charts"]))
     part = obj["charts"][key]; ct = etree.fromstring(part["xml"].encode("utf-8"))
     sers = list(ct.iter(C_ + "ser"))
