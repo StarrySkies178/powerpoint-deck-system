@@ -2111,8 +2111,16 @@ def place(pptx_path, slide_no, obj, box_in, store_dir, keep_aspect=True, align="
                 if rp is None: rp = etree.Element(A + "rPr"); r.insert(0, rp)
                 if not rp.get("sz"): rp.set("sz", base)
         for rpr in list(frag.iter(A + "rPr")) + list(frag.iter(A + "defRPr")) + list(frag.iter(A + "endParaRPr")):
-            if rpr.get("sz"): rpr.set("sz", str(max(800, int(int(rpr.get("sz")) * k / 100) * 100)))
+            if rpr.get("sz"): rpr.set(DS + "sz0", rpr.get("sz")); rpr.set("sz", str(max(800, int(int(rpr.get("sz")) * k / 100) * 100)))
         warnings = _autofit(frag, rx if not keep_aspect else k, ry if not keep_aspect else k)
+        # v2.170 (G20): one size per original size: where autofit had to shrink one box, its siblings follow, so
+        # the panels of a timeline do not end up at 14, 13.5 and 13 pt
+        low = {}
+        for rpr in frag.iter(A + "rPr", A + "defRPr", A + "endParaRPr"):
+            if rpr.get(DS + "sz0") and rpr.get("sz"): low[rpr.get(DS + "sz0")] = min(low.get(rpr.get(DS + "sz0"), 10 ** 6), int(rpr.get("sz")))
+        for rpr in frag.iter(A + "rPr", A + "defRPr", A + "endParaRPr"):
+            z0 = rpr.attrib.pop(DS + "sz0", None)
+            if z0 and rpr.get("sz"): rpr.set("sz", str(low[z0]))
         if warnings and move_labels: warnings = _move_labels_out(frag, obj["bbox"], k, warnings)
     for el in frag.iter(P + "sp"):            # short labels: never wrap mid-word when resized (also at scale 1: a
                                               # stored box sized to its font can wrap under another font, see v2.80)

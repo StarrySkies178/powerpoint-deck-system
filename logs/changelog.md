@@ -4,6 +4,7 @@ Previous versions of changed files are in `archive/`.
 
 | Version | Date | What changed | Why | Files touched |
 |---|---|---|---|---|
+| 2.170 | 2026-12-03 | G20: after scaling and fitting, every original text size ends at one size (the smallest its boxes needed) | held4 H04 B: 14/13.5/13 pt mixed after scaling | Generators/objstore.py, archive/objstore_before-fixG20_2026-12-03.py, bench/README.md, held3 H02, H03 and held4 H02 B, H06, H09 B, H10 B candidates and pictures |
 | 2.169 | 2026-12-03 | G19: set_texts {lvl: n} in a table cell takes the level from a cell of the same table outside the header row | held4 H02: header-cell look copied into a body cell | Generators/objstore.py, archive/objstore_before-fixG19_2026-12-03.py, bench/README.md, held4 H02 A |
 | 2.168 | 2026-12-03 | G18: L.start({deckFrame: true}) leaves the profile's footer and page number out; brief names it | held4 H01, H10: footer and page number drawn twice | bench/lib/bench_lib.js, bench/scripts/setup_heldout.py, archive/bench_lib_before-fixG18_2026-12-03.js, bench/README.md, held4 H10 A and B |
 | 2.166 | 2026-12-03 | G15: an unevenly stretched object with connectors gets the stretch written into its parts (unscaled group) | held4 H10 B: connectors through boxes | Generators/objstore.py, archive/objstore_before-fixG15_2026-12-03.py, bench/README.md, held4 H10 B |
