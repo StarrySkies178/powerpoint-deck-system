@@ -10,7 +10,7 @@
   {
    "check": "title position",
    "ok": false,
-   "detail": "ref left 0.60 top 2.06; got left 3.09 top 2.00 in"
+   "detail": "ref left 0.60 top 2.06; got left 3.09 top 1.99 in"
   },
   {
    "check": "title size",
@@ -53,8 +53,8 @@
    "detail": "all colours in the reference palette"
   }
  ],
- "layout": 1.0,
- "visual": 1.0,
+ "layout": 0.98,
+ "visual": 0.98,
  "n_std": 10,
  "n_std_ok": 5,
  "candidate": {
@@ -65,7 +65,7 @@
   "title": {
    "text": "Text",
    "left_in": 3.09,
-   "top_in": 2.0,
+   "top_in": 1.992,
    "box": [
     2.991,
     1.821,

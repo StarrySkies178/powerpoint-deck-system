@@ -277,6 +277,82 @@ def _clean_text(el):
         nslots += n_here
     return nslots
 
+NOT_CONTENT_PH = ("title", "ctrTitle", "subTitle", "dt", "ftr", "sldNum", "hdr")
+
+def _ph_as_shape(z, sname, el):
+    """v2.184 (C9): a body (or content) placeholder holding the slide's own text, as a plain shape with everything it
+    inherits written on it: box, geometry, fill and outline, body properties, and the list style (the master's body
+    style, then the master's and the layout's placeholder, then its own). None when it cannot be resolved."""
+    rp = lambda part: os.path.dirname(part) + "/_rels/" + os.path.basename(part) + ".rels"
+    def rel(part, typ):
+        if not part or rp(part) not in z.namelist(): return None
+        for x in etree.fromstring(z.read(rp(part))):
+            if x.get("Type", "").endswith("/" + typ): return os.path.normpath(os.path.join(os.path.dirname(part), x.get("Target"))).replace("\\", "/")
+    lay = rel(sname, "slideLayout"); mas = rel(lay, "slideMaster")
+    lroot = etree.fromstring(z.read(lay)) if lay else None; mroot = etree.fromstring(z.read(mas)) if mas else None
+    ph = el.find(".//p:nvPr/p:ph", NS); typ = ph.get("type") or "obj"; idx = ph.get("idx")
+    def find(root, by_idx):
+        if root is None: return None
+        for c in root.find(".//p:cSld/p:spTree", NS):
+            q = c.find(".//p:nvPr/p:ph", NS)
+            if q is None: continue
+            if by_idx and idx is not None and q.get("idx") == idx: return c
+            if not by_idx and (q.get("type") or "obj") in ((typ,) if typ not in ("obj", "body") else ("obj", "body")): return c
+        return None
+    lsrc = find(lroot, True)
+    if lsrc is None: lsrc = find(lroot, False)
+    srcs = [x for x in (lsrc, find(mroot, False)) if x is not None]
+    e = copy.deepcopy(el); sp = e.find("p:spPr", NS)
+    if sp is None: sp = etree.SubElement(e, P + "spPr")
+    def first(path):
+        return next((x.find(path, NS) for x in srcs if x.find(path, NS) is not None), None)
+    if sp.find("a:xfrm", NS) is None:
+        xf = first("p:spPr/a:xfrm")
+        if xf is None: return None
+        sp.insert(0, copy.deepcopy(xf))
+    if sp.find("a:prstGeom", NS) is None and sp.find("a:custGeom", NS) is None:
+        g = first("p:spPr/a:prstGeom")
+        if g is None: g = first("p:spPr/a:custGeom")
+        if g is None: g = etree.Element(A + "prstGeom", prst="rect"); etree.SubElement(g, A + "avLst")
+        sp.find("a:xfrm", NS).addnext(copy.deepcopy(g))
+    fills = ("noFill", "solidFill", "gradFill", "blipFill", "pattFill", "grpFill")
+    if not any(sp.find("a:" + t, NS) is not None for t in fills):
+        for x in srcs:
+            fl = next((c for c in x.find("p:spPr", NS) if etree.QName(c).localname in fills), None) if x.find("p:spPr", NS) is not None else None
+            if fl is not None:
+                ln_ = sp.find("a:ln", NS)
+                (ln_.addprevious(copy.deepcopy(fl)) if ln_ is not None else sp.append(copy.deepcopy(fl))); break
+    if sp.find("a:ln", NS) is None:
+        ln_ = first("p:spPr/a:ln")
+        if ln_ is not None: sp.append(copy.deepcopy(ln_))
+    if e.find("p:style", NS) is None:
+        st = first("p:style")
+        if st is not None: sp.addnext(copy.deepcopy(st))
+    tb = e.find("p:txBody", NS)
+    if tb is not None:
+        ls = None
+        if mroot is not None and typ in ("obj", "body"):
+            bs = mroot.find("p:txStyles/p:bodyStyle", NS)
+            if bs is not None: ls = _merge_lststyle(None, bs); ls.tag = A + "lstStyle"
+        for x in reversed(srcs):
+            l_ = x.find("p:txBody/a:lstStyle", NS)
+            if l_ is not None: ls = _merge_lststyle(ls, l_)
+        own = tb.find("a:lstStyle", NS)
+        if own is not None: ls = _merge_lststyle(ls, own); tb.remove(own)
+        if ls is not None:
+            for k in [c for c in ls if not etree.QName(c).localname.startswith("lvl")]: ls.remove(k)
+            tb.find("a:bodyPr", NS).addnext(ls) if tb.find("a:bodyPr", NS) is not None else tb.insert(0, ls)
+        bp = tb.find("a:bodyPr", NS)
+        for x in reversed(srcs):
+            b2 = x.find("p:txBody/a:bodyPr", NS)
+            if b2 is None or bp is None: continue
+            for k_, v in b2.attrib.items():
+                if k_ not in bp.attrib: bp.set(k_, v)
+            for c in b2:
+                if bp.find(c.tag.replace(A, "a:"), NS) is None and not any(etree.QName(y).localname.endswith("Fit") for y in bp): bp.append(copy.deepcopy(c))
+    e.find(".//p:nvPr", NS).remove(e.find(".//p:nvPr/p:ph", NS))
+    return e
+
 def extract(deck_path, deck_key, store_dir, slide_meta=None):
     z = zipfile.ZipFile(deck_path)
     pres = etree.fromstring(z.read("ppt/presentation.xml"))
@@ -296,7 +372,15 @@ def extract(deck_path, deck_key, store_dir, slide_meta=None):
                 srels[r.get("Id")] = (r.get("Type").split("/")[-1], os.path.normpath(os.path.join(os.path.dirname(sname), r.get("Target"))).replace("\\", "/"), r.get("TargetMode"))
         theme = _theme_colors(z, sname)
         keep, charts = [], {}
+        # v2.184 (C9): body placeholders holding the slide's own text are kept, as plain shapes, after the other parts
+        # (so the parts keep their numbers)
+        late = []
         for el in tree:
+            q = el.find("p:nvSpPr/p:nvPr/p:ph", NS) if el.tag == P + "sp" else None
+            if q is not None and q.get("type") not in NOT_CONTENT_PH and _text(el).strip():
+                c = _ph_as_shape(z, sname, el)
+                if c is not None: late.append(c)
+        for el in list(tree) + late:
             if el.tag not in SHAPE_TAGS: continue
             if el.find(".//p:nvPr/p:ph", NS) is not None and etree.QName(el).localname != "grpSp": continue  # title/footer placeholders
             bb0 = _xfrm(el)
