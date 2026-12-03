@@ -116,7 +116,16 @@ function frame(pres, slide, { title, subtitle, source, page, tracker, crumb, onL
 // breadcrumb / section tracker line (case decks): crumb = { items:[...], current: i }, in the reference's crumb style
 function crumbLine(slide, crumb) {
   const S = HOUSE.STYLE, cs = (S && S.crumb) || { x: HOUSE.GRID.left, y: 0.1, pt: 10, bold: false, colours: [C.navy, C.g5], boldCurrent: true, sep: "  \u203A  " };
-  const on = cs.colours.find((c) => c !== "BEBEBE" && c !== "CCCCCC" && c !== "A6A6A6") || C.navy, off = cs.colours.find((c) => c !== on) || C.g3;
+  // v2.188 (C13): the current step is the colour that stands out: the most coloured one, or among greys the
+  // darkest (Harvester LG: C0C0C0 for the other steps, 000000 for the current one), not the first colour that is
+  // not on a short list of greys (that took C0C0C0 as current and turned the breadcrumb round)
+  const rgb = (h) => [0, 2, 4].map((i) => parseInt(String(h).slice(i, i + 2), 16));
+  const chroma = (h) => { const v = rgb(h); return Math.max(...v) - Math.min(...v); };
+  const lum = (h) => { const v = rgb(h); return 0.299 * v[0] + 0.587 * v[1] + 0.114 * v[2]; };
+  const cols = (cs.colours || []).filter((c) => /^[0-9A-Fa-f]{6}$/.test(c));
+  const vivid = cols.filter((c) => chroma(c) > 40).sort((a, b) => chroma(b) - chroma(a));
+  const on = vivid[0] || cols.slice().sort((a, b) => lum(a) - lum(b))[0] || C.navy;
+  const off = cols.filter((c) => c !== on).sort((a, b) => chroma(a) - chroma(b) || lum(b) - lum(a))[0] || C.g3;
   const sep = crumb.sep || cs.sep || " \u25B6 ";
   const runs = [];
   crumb.items.forEach((it, i) => { if (i) runs.push({ text: sep, options: { color: on === C.navy ? C.g3 : on } }); runs.push({ text: it, options: { color: i === crumb.current ? on : off, bold: !!cs.bold || (!!cs.boldCurrent && i === crumb.current) } }); });
