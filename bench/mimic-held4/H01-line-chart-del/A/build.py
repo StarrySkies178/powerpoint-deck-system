@@ -16,6 +16,4 @@ o.place(OUT, 1, obj, inch(obj["bbox"]), STORE, colours="original", fonts="origin
 
 # The store kept only the right chart's "Chart title goes here" (part 2); the left one was cleaned out as an
 # instruction box. Place part 2 a second time at the left chart's title position (source slide: x=396875 EMU).
-t = o.drop(obj, [0, 1, 3])   # part 2 alone (drop also leaves the charts out)
-x, y, w, h = t["bbox"]
-o.place(OUT, 1, t, inch((396875, y, w, h)), STORE, colours="original", fonts="original")
+# v2.163: del-078 now holds both chart title boxes (no longer dropped as instruction text): no second placement

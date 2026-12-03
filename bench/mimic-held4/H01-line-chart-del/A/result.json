@@ -1,6 +1,6 @@
 {
  "id": "H01-line-chart-del",
- "passed": false,
+ "passed": true,
  "standards": [
   {
    "check": "slide size",
@@ -49,8 +49,8 @@
   },
   {
    "check": "colours",
-   "ok": false,
-   "detail": "off-palette #B4E4FC"
+   "ok": true,
+   "detail": "all colours in the reference palette"
   },
   {
    "check": "source line",
@@ -58,10 +58,10 @@
    "detail": "ref 8.0 pt at 6.72 in; got 8.0 pt at 6.72 in"
   }
  ],
- "layout": 0.73,
- "visual": 0.78,
+ "layout": 0.8,
+ "visual": 0.8,
  "n_std": 11,
- "n_std_ok": 10,
+ "n_std_ok": 11,
  "candidate": {
   "size_in": [
    10.0,
@@ -117,9 +117,8 @@
    "CCCCCC",
    "B4B4B4",
    "9C9C9C",
-   "9CE4FC",
-   "B4E4FC",
    "848484",
+   "6C6C6C",
    "CCE4FC"
   ]
  }

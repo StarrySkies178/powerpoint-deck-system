@@ -191,11 +191,13 @@ FILLER = re.compile(r"^(text( \d+)?|header|heading|headline|title( text)?|sub-?t
     r"type text here.*|or here|level \d text|text level \d|insert .*|lorem ipsum.*|this is (dummy|a level).*|placeholder.*|name( surname)?|"
     r"arrow \d+|step \d+|phase \d+|option \d+|factor( \d+)?|item( \d+)?|category( \d+)?|series( \d+)?|measure( \d+)?|"
     r"box title|heading \d|point \d|chart title|axis title|legend|value|text text text|\[insert your text\]|txt|文本|标题)$", re.I)
-INSTRUCTION = re.compile(r"(graphic title goes here|chart title goes here|subtitle runs here|^tip[:!]|right-click|use this slide|click (here|on)|"
+INSTRUCTION = re.compile(r"(subtitle runs here|^tip[:!]|right-click|use this slide|click (here|on)|"
     r"insert appropriate|member firms|place notes|subtitle is \d+ ?point|this is an example of a tombstone|check language settings|"
     r"assign .*template|use .*template|copy and paste|keep source formatting|all phrases can be replaced|n\.b\.|"
     r"last modified|<company name>|<message>|<footnote>|unit of measure|^\* ?\t?footnote|^source:? *source$|^source$)", re.I)
 
+# v2.163 (copy fix 4): "chart title goes here" and "graphic title goes here" left the list too: they title a chart or
+# a graphic on the slide (Deloitte 78, 161) and stay as text a copy shows and set_texts(fixed=) can change
 # v2.141 (G3): "<title>" left the list: inside a slide it is a column or box header to fill in (mono 27, 93, 97 ...);
 # the deck's own repeated "<TITLE>" box is frame (_frame_keys) and still leaves the content that way
 

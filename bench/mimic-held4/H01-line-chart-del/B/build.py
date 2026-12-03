@@ -20,9 +20,7 @@ obj = o.set_chart_data(obj, years, [("Online", [20, 26, 35, 49, 62, 70, 78, 90])
                                     ("Retail", [65, 63, 60, 52, 50, 47, 44, 40]),
                                     ("Wholesale", [15, 17, 16, 18, 21, 19, 22, 24])], chart="chart2")
 # set_texts in reading order: the right chart's title, then the source line
-obj = o.set_texts(obj, ["Customers, thousand", "Source: Company reports 2019-2026; team analysis"])
+obj = o.set_texts(obj, ["Revenue by channel, EUR m", "Customers, thousand", "Source: Company reports 2019-2026; team analysis"])   # v2.163: both titles in the object
 o.place(OUT, 1, obj, inch(obj["bbox"]), STORE, colours="original", fonts="original")
 
-t = o.set_texts(o.drop(o.get(STORE, "del-078"), [0, 1, 3]), ["Revenue by channel, EUR m"])
-x, y, w, h = t["bbox"]
-o.place(OUT, 1, t, inch((396875, y, w, h)), STORE, colours="original", fonts="original")
+# v2.163: the left chart title is in del-078 now: no second placement
