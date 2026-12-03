@@ -1,0 +1,44 @@
+{
+ "id": "H07-before-after-case21-truenorth",
+ "deck": "Case-2021-TrueNorth-Xianfeng-rebuilt",
+ "slide": 12,
+ "kind": "before-after",
+ "suite": "held-out",
+ "palette": "deck",
+ "floor": {
+  "layout": 0.65,
+  "visual": 0.625,
+  "others": [
+   20,
+   10,
+   26,
+   21,
+   31,
+   16,
+   6,
+   17
+  ],
+  "deck_colours": [
+   "0C0C54",
+   "0C2454",
+   "0C246C",
+   "0C9CFC",
+   "6C6C6C",
+   "6C849C",
+   "6CCCE4",
+   "848484",
+   "84849C",
+   "84CCE4",
+   "9C9C9C",
+   "9C9CB4",
+   "B4B4B4",
+   "B4B4CC",
+   "CCCCCC",
+   "CCCCE4",
+   "E4CCE4",
+   "E4E4E4",
+   "FCFCFC"
+  ]
+ },
+ "skip_checks": []
+}

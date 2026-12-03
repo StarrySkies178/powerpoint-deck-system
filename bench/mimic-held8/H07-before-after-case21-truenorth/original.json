@@ -1,0 +1,79 @@
+{
+ "size_in": [
+  13.333,
+  7.5
+ ],
+ "title": {
+  "text": "Channel expansion: Xianfeng should improve O2O business in communitystores for different purchasing scenarios with focus",
+  "left_in": 0.6,
+  "top_in": 0.402,
+  "box": [
+   0.6,
+   0.402,
+   11.846,
+   1.867
+  ],
+  "above": 0,
+  "pt": 26.0,
+  "bold": true,
+  "font": "Arial",
+  "colour": "000000"
+ },
+ "body": {
+  "median_pt": 14.5,
+  "min_pt": 7.5
+ },
+ "margins": {
+  "left_in": 0.583,
+  "right_in": 0.35
+ },
+ "fonts": {
+  "latin": [
+   "Arial"
+  ],
+  "ea": [
+   "Microsoft YaHei"
+  ],
+  "cjk": true
+ },
+ "source": {
+  "pt": 10.5,
+  "top_in": 7.187
+ },
+ "theme_colours": [
+  "000000",
+  "0000FF",
+  "1F497D",
+  "4BACC6",
+  "4F81BD",
+  "800080",
+  "8064A2",
+  "9BBB59",
+  "C0504D",
+  "EEECE1",
+  "F79646",
+  "FFFFFF"
+ ],
+ "render_colours": [
+  "0C0C54",
+  "0C2454",
+  "0C246C",
+  "0C9CFC",
+  "6C6C6C",
+  "6C849C",
+  "6CCCE4",
+  "848484",
+  "84849C",
+  "84CCE4",
+  "9C9C9C",
+  "9C9CB4",
+  "B4B4B4",
+  "B4B4CC",
+  "CCCCCC",
+  "CCCCE4",
+  "E4CCE4",
+  "E4E4E4",
+  "E4E4FC",
+  "FCFCFC"
+ ]
+}

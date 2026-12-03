@@ -1,0 +1,53 @@
+{
+ "id": "H02-column-chart-case-neptune-appliance",
+ "deck": "Case-2017-OnTheNeptune-appliance-digital",
+ "slide": 7,
+ "kind": "column-chart",
+ "suite": "held-out",
+ "palette": "deck",
+ "floor": {
+  "layout": 0.725,
+  "visual": 0.745,
+  "others": [
+   10,
+   4,
+   11,
+   15,
+   2,
+   3,
+   13,
+   17
+  ],
+  "deck_colours": [
+   "0C2454",
+   "0C246C",
+   "0C3C6C",
+   "3C3C3C",
+   "3C6C9C",
+   "545454",
+   "54849C",
+   "6C6C6C",
+   "6C6C84",
+   "6C84B4",
+   "6C9CB4",
+   "6C9CCC",
+   "848484",
+   "84849C",
+   "849C9C",
+   "849CB4",
+   "9C9C9C",
+   "9C9CB4",
+   "9CB4B4",
+   "9CCCE4",
+   "B4B4B4",
+   "B4B4CC",
+   "CCCCCC",
+   "CCCCE4",
+   "CCE4E4",
+   "CCE4FC",
+   "E4E4E4",
+   "E4E4FC"
+  ]
+ },
+ "skip_checks": []
+}

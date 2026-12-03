@@ -1,0 +1,87 @@
+{
+ "size_in": [
+  10.0,
+  7.5
+ ],
+ "title": {
+  "text": "Tier 3 & 4 cities show huge potential of growth in refrigerator consumptionwith lowercompetition",
+  "left_in": 0.249,
+  "top_in": 0.548,
+  "box": [
+   0.249,
+   0.533,
+   9.502,
+   0.896
+  ],
+  "above": 0.393,
+  "pt": 26.0,
+  "bold": false,
+  "font": "Calibri",
+  "colour": "FFFFFF"
+ },
+ "body": {
+  "median_pt": 14.0,
+  "min_pt": 9.0
+ },
+ "margins": {
+  "left_in": 0.088,
+  "right_in": -0.036
+ },
+ "fonts": {
+  "latin": [
+   "Arial MT",
+   "Calibri",
+   "SimSun"
+  ],
+  "ea": [],
+  "cjk": false
+ },
+ "source": {
+  "pt": 10.0,
+  "top_in": 7.26
+ },
+ "theme_colours": [
+  "000000",
+  "0000FF",
+  "1F497D",
+  "4BACC6",
+  "4F81BD",
+  "800080",
+  "8064A2",
+  "9BBB59",
+  "C0504D",
+  "EEECE1",
+  "F79646",
+  "FFFFFF"
+ ],
+ "render_colours": [
+  "0C2454",
+  "0C246C",
+  "0C3C6C",
+  "3C3C3C",
+  "3C6C9C",
+  "545454",
+  "54849C",
+  "6C6C6C",
+  "6C6C84",
+  "6C84B4",
+  "6C9CB4",
+  "6C9CCC",
+  "848484",
+  "84849C",
+  "849C9C",
+  "849CB4",
+  "9C9C9C",
+  "9C9CB4",
+  "9CB4B4",
+  "9CCCE4",
+  "B4B4B4",
+  "B4B4CC",
+  "CCCCCC",
+  "CCCCE4",
+  "CCE4E4",
+  "CCE4FC",
+  "E4E4E4",
+  "E4E4FC"
+ ]
+}

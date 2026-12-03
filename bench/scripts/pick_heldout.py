@@ -32,6 +32,8 @@ rule, the fifty held-out slides left out.
 SEVENTH SET (v2.193, fixed before any build of it): `--seed 20261207 --exclude bench/mimic-held/selection.json,...,bench/mimic-held6/selection.json
 --min-noprofile 3 --out bench/mimic-held7`: the same rule, the sixty held-out slides left out (seventy with the bench's
 own), and at least three slides from decks with no style profile (drawn before the random fill, why "no profile").
+EIGHTH SET (v2.201, fixed before any build of it): `--seed 20261208 --exclude bench/mimic-held/selection.json,...,bench/mimic-held7/selection.json
+--min-noprofile 3 --out bench/mimic-held8`: the same rule, the seventy held-out slides left out (eighty with the bench's own).
 """
 import csv, json, os, random, re, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))

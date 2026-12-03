@@ -1,0 +1,47 @@
+{
+ "id": "H01-matrix-2x2-qpt",
+ "deck": "Quick-Presentation-Toolkit",
+ "slide": 118,
+ "kind": "matrix-2x2",
+ "suite": "held-out",
+ "palette": "deck",
+ "floor": {
+  "layout": 0.372,
+  "visual": 0.647,
+  "others": [
+   369,
+   328,
+   95,
+   164,
+   52,
+   364,
+   190,
+   155
+  ],
+  "deck_colours": [
+   "0C0C0C",
+   "0C6C9C",
+   "242424",
+   "2484CC",
+   "249CCC",
+   "3C3C3C",
+   "545454",
+   "6C6C6C",
+   "6CB4CC",
+   "6CB4E4",
+   "848484",
+   "84B4E4",
+   "84CCE4",
+   "9C9C9C",
+   "9CCCE4",
+   "B4B4B4",
+   "B4E4E4",
+   "CCCCCC",
+   "CCE4E4",
+   "CCE4FC",
+   "E4E4E4",
+   "E4E4FC"
+  ]
+ },
+ "skip_checks": []
+}

@@ -1,0 +1,114 @@
+{
+ "id": "H05-text-columns-rb",
+ "passed": true,
+ "standards": [
+  {
+   "check": "slide size",
+   "ok": true,
+   "detail": "ref [10.835, 7.5] in, got [10.835, 7.5] in"
+  },
+  {
+   "check": "title position",
+   "ok": true,
+   "detail": "ref left 0.80 top 1.15; got left 0.80 top 1.19 in"
+  },
+  {
+   "check": "title size",
+   "ok": true,
+   "detail": "ref 21.0 pt, got 21.0 pt"
+  },
+  {
+   "check": "title bold",
+   "ok": true,
+   "detail": "ref True, got True"
+  },
+  {
+   "check": "title colour",
+   "ok": true,
+   "detail": "ref #000000, got #000000 (ΔE 0)"
+  },
+  {
+   "check": "title font",
+   "ok": true,
+   "detail": "ref Arial, got Arial"
+  },
+  {
+   "check": "body text size",
+   "ok": true,
+   "detail": "ref median 12.5 / min 12.0 pt; got 12.5 / 12.0 pt"
+  },
+  {
+   "check": "fonts",
+   "ok": true,
+   "detail": "ref ['Arial'], got ['Arial']"
+  },
+  {
+   "check": "body margins",
+   "ok": true,
+   "detail": "ref L 0.75 R 0.76; got L 0.75 R 0.76 in"
+  },
+  {
+   "check": "colours",
+   "ok": true,
+   "detail": "all colours in the reference palette"
+  }
+ ],
+ "layout": 1.0,
+ "visual": 0.96,
+ "n_std": 10,
+ "n_std_ok": 10,
+ "candidate": {
+  "size_in": [
+   10.835,
+   7.5
+  ],
+  "title": {
+   "text": "Text blocks (5)",
+   "left_in": 0.8,
+   "top_in": 1.185,
+   "box": [
+    0.8,
+    1.1,
+    9.36,
+    0.76
+   ],
+   "above": 0,
+   "pt": 21.0,
+   "bold": true,
+   "font": "Arial",
+   "colour": "000000"
+  },
+  "body": {
+   "median_pt": 12.5,
+   "min_pt": 12.0
+  },
+  "margins": {
+   "left_in": 0.75,
+   "right_in": 0.764
+  },
+  "fonts": {
+   "latin": [
+    "Arial"
+   ],
+   "ea": [],
+   "cjk": false
+  },
+  "theme_colours": [
+   "000000",
+   "00A1DE",
+   "333333",
+   "72C7E7",
+   "8C8C8C",
+   "B2D2DE",
+   "B4B4B4",
+   "DCDCDC",
+   "FFFFFF"
+  ],
+  "render_colours": [
+   "B4CCE4",
+   "E4E4E4",
+   "CCCCCC",
+   "E4CC9C"
+  ]
+ }
+}

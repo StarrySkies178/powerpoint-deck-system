@@ -1,0 +1,92 @@
+[
+ {
+  "id": "H01-matrix-2x2-qpt",
+  "deck": "Quick-Presentation-Toolkit",
+  "key": "qpt",
+  "slide": 118,
+  "object": "qpt-118",
+  "why": "native chart",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H02-column-chart-case-neptune-appliance",
+  "deck": "Case-2017-OnTheNeptune-appliance-digital",
+  "key": "case-neptune-appliance",
+  "slide": 7,
+  "object": "case-neptune-appliance-007",
+  "why": "table",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H03-hub-spoke-bp",
+  "deck": "BearingPoint-diagrams",
+  "key": "bp",
+  "slide": 48,
+  "object": "bp-048",
+  "why": "connectors",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H04-gantt-rb",
+  "deck": "Roland-Berger-modules",
+  "key": "rb",
+  "slide": 252,
+  "object": "rb-252",
+  "why": "timeline",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H05-text-columns-rb",
+  "deck": "Roland-Berger-modules",
+  "key": "rb",
+  "slide": 242,
+  "object": "rb-242",
+  "why": "text-led",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H06-exchange-bp",
+  "deck": "BearingPoint-diagrams",
+  "key": "bp",
+  "slide": 170,
+  "object": "bp-170",
+  "why": "Chinese",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H07-before-after-case21-truenorth",
+  "deck": "Case-2021-TrueNorth-Xianfeng-rebuilt",
+  "key": "case21-truenorth",
+  "slide": 12,
+  "object": "case21-truenorth-012",
+  "why": "random",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H08-funnel-bain",
+  "deck": "Bain-concept-diagrams",
+  "key": "bain",
+  "slide": 77,
+  "object": "bain-077",
+  "why": "random",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H09-chart-commentary-mck",
+  "deck": "McKinsey-frequently-used",
+  "key": "mck",
+  "slide": 274,
+  "object": "mck-274",
+  "why": "random",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H10-framework-del",
+  "deck": "Deloitte-timesaver",
+  "key": "del",
+  "slide": 153,
+  "object": "del-153",
+  "why": "random",
+  "original_from": "PowerPoint PDF export"
+ }
+]

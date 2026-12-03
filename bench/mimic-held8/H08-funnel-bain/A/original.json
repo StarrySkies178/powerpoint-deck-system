@@ -1,0 +1,81 @@
+{
+ "size_in": [
+  10.641,
+  8.141
+ ],
+ "title": {
+  "text": "Filters with shrinking arrow",
+  "left_in": 0.297,
+  "top_in": 0.342,
+  "box": [
+   0.197,
+   0.064,
+   10.011,
+   0.99
+  ],
+  "above": 0,
+  "pt": 26.0,
+  "bold": false,
+  "font": "Verdana",
+  "colour": "000000"
+ },
+ "body": {
+  "median_pt": 18.0,
+  "min_pt": 18.0
+ },
+ "margins": {
+  "left_in": 0.295,
+  "right_in": 0.92
+ },
+ "fonts": {
+  "latin": [
+   "Verdana"
+  ],
+  "ea": [],
+  "cjk": false
+ },
+ "theme_colours": [
+  "000000",
+  "333333",
+  "777777",
+  "B2B2B2",
+  "CC0000",
+  "DDDDDD",
+  "FFFFFF"
+ ],
+ "render_colours": [
+  "0C3C54",
+  "0C3C6C",
+  "0C3C84",
+  "0C5484",
+  "0C549C",
+  "0C54B4",
+  "0C6C9C",
+  "0C9CB4",
+  "246CB4",
+  "24B4E4",
+  "3C3C3C",
+  "3C84CC",
+  "3C9CE4",
+  "6C6C6C",
+  "848484",
+  "849CFC",
+  "9C9C9C",
+  "B4B4B4",
+  "B4E4FC",
+  "CC0C0C",
+  "CC2424",
+  "CCCCCC",
+  "E45454",
+  "E46C6C",
+  "E48484",
+  "E49C9C",
+  "E4B4B4",
+  "E4E4E4",
+  "E4E4FC",
+  "FCB4B4",
+  "FCCCCC",
+  "FCE4E4",
+  "FCFCFC"
+ ]
+}

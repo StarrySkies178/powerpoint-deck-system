@@ -1,0 +1,43 @@
+{
+ "id": "H04-gantt-rb",
+ "deck": "Roland-Berger-modules",
+ "slide": 252,
+ "kind": "gantt",
+ "suite": "held-out",
+ "palette": "deck",
+ "floor": {
+  "layout": 0.458,
+  "visual": 0.644,
+  "others": [
+   402,
+   323,
+   10,
+   356,
+   151,
+   281,
+   76,
+   419
+  ],
+  "deck_colours": [
+   "0C0C0C",
+   "242424",
+   "3C6C84",
+   "545454",
+   "6C6C6C",
+   "848484",
+   "9C9C9C",
+   "9C9CB4",
+   "9CB4B4",
+   "9CB4CC",
+   "B4B4B4",
+   "B4CCCC",
+   "B4CCE4",
+   "CCCCCC",
+   "CCCCE4",
+   "CCE4E4",
+   "E4E4E4",
+   "E4E4FC"
+  ]
+ },
+ "skip_checks": []
+}

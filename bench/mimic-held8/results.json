@@ -1,0 +1,109 @@
+{
+ "H01-matrix-2x2-qpt": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 0.9879,
+  "floor": 0.372,
+  "std": "10/10"
+ },
+ "H02-column-chart-case-neptune-appliance": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [
+   "(a) text overlaps: 'tier-3' and 'tier-4'",
+   "(b) one-line label wrapped onto 2 lines: 'Tier 3'",
+   "(b) one-line label wrapped onto 2 lines: 'Tier 4'"
+  ],
+  "B": "built",
+  "handover_B": [
+   "(a) text overlaps: '3rd' and '4th'",
+   "(b) one-line label wrapped onto 2 lines: 'Tier 3'",
+   "(b) one-line label wrapped onto 2 lines: 'Tier 4'"
+  ],
+  "layout_raw": 1.0,
+  "floor": 0.725,
+  "std": "11/11"
+ },
+ "H03-hub-spoke-bp": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 1.0,
+  "floor": 0.502,
+  "std": "9/9"
+ },
+ "H04-gantt-rb": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 1.0,
+  "floor": 0.458,
+  "std": "10/10"
+ },
+ "H05-text-columns-rb": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 1.0,
+  "floor": 0.371,
+  "std": "10/10"
+ },
+ "H06-exchange-bp": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "blocked",
+  "B": "blocked"
+ },
+ "H07-before-after-case21-truenorth": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 0.9703,
+  "floor": 0.65,
+  "std": "12/12"
+ },
+ "H08-funnel-bain": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [
+   "(f) no text where the original has '24_85 25_85 26_85 27_85' (at 0.01, 0.01 in)"
+  ],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 0.9842,
+  "floor": 0.537,
+  "std": "10/10"
+ },
+ "H09-chart-commentary-mck": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 0.993,
+  "floor": 0.329,
+  "std": "10/10"
+ },
+ "H10-framework-del": {
+  "original_from": "PowerPoint PDF export",
+  "A": "built",
+  "handover_A": [],
+  "B": "built",
+  "handover_B": [
+   "(b) one-line label wrapped onto 2 lines: 'Low'"
+  ],
+  "layout_raw": 1.0,
+  "floor": 0.367,
+  "std": "10/10"
+ }
+}

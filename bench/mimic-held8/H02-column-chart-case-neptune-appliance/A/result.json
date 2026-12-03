@@ -1,0 +1,132 @@
+{
+ "id": "H02-column-chart-case-neptune-appliance",
+ "passed": true,
+ "standards": [
+  {
+   "check": "slide size",
+   "ok": true,
+   "detail": "ref [10.0, 7.5] in, got [10.0, 7.5] in"
+  },
+  {
+   "check": "title position",
+   "ok": true,
+   "detail": "ref left 0.25 top 0.66; got left 0.25 top 0.66 in"
+  },
+  {
+   "check": "title size",
+   "ok": true,
+   "detail": "ref 26.0 pt, got 26.0 pt"
+  },
+  {
+   "check": "title bold",
+   "ok": true,
+   "detail": "ref False, got False"
+  },
+  {
+   "check": "title colour",
+   "ok": true,
+   "detail": "ref #FFFFFF, got #FFFFFF (ΔE 0)"
+  },
+  {
+   "check": "title font",
+   "ok": true,
+   "detail": "ref Calibri, got Calibri"
+  },
+  {
+   "check": "body text size",
+   "ok": true,
+   "detail": "ref median 14.0 / min 9.0 pt; got 14.0 / 9.0 pt"
+  },
+  {
+   "check": "fonts",
+   "ok": true,
+   "detail": "ref ['Arial MT', 'Calibri', 'SimSun'], got ['Arial MT', 'Calibri', 'SimSun']"
+  },
+  {
+   "check": "body margins",
+   "ok": true,
+   "detail": "ref L 0.09 R -0.04; got L 0.09 R -0.04 in"
+  },
+  {
+   "check": "colours",
+   "ok": true,
+   "detail": "all colours in the reference palette"
+  },
+  {
+   "check": "source line",
+   "ok": true,
+   "detail": "ref 10.0 pt at 7.26 in; got 10.0 pt at 7.26 in"
+  }
+ ],
+ "layout": 1.0,
+ "visual": 0.97,
+ "n_std": 11,
+ "n_std_ok": 11,
+ "candidate": {
+  "size_in": [
+   10.0,
+   7.5
+  ],
+  "title": {
+   "text": "Tier 3 & 4 cities show huge potential of growth in refrigerator consumption with lower competition",
+   "left_in": 0.25,
+   "top_in": 0.664,
+   "box": [
+    0.25,
+    0.55,
+    9.5,
+    0.927
+   ],
+   "above": 0.37,
+   "pt": 26.0,
+   "bold": false,
+   "font": "Calibri",
+   "colour": "FFFFFF"
+  },
+  "body": {
+   "median_pt": 14.0,
+   "min_pt": 9.0
+  },
+  "margins": {
+   "left_in": 0.088,
+   "right_in": -0.036
+  },
+  "fonts": {
+   "latin": [
+    "Arial MT",
+    "Calibri",
+    "SimSun"
+   ],
+   "ea": [],
+   "cjk": false
+  },
+  "source": {
+   "pt": 10.0,
+   "top_in": 7.26
+  },
+  "theme_colours": [
+   "002C62",
+   "00A1DE",
+   "3A3838",
+   "4966AC",
+   "72C7E7",
+   "7E8FA9",
+   "B4B4B4",
+   "D9D9D9",
+   "DCDCDC",
+   "FFFFFF"
+  ],
+  "render_colours": [
+   "E4E4E4",
+   "0C246C",
+   "0C2454",
+   "B4B4B4",
+   "CCCCE4",
+   "CCCCCC",
+   "E4E4FC",
+   "9C9C9C",
+   "CCE4E4",
+   "CCE4FC"
+  ]
+ }
+}

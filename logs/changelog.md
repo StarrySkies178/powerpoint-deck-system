@@ -4,6 +4,7 @@ Previous versions of changed files are in `archive/`.
 
 | Version | Date | What changed | Why | Files touched |
 |---|---|---|---|---|
+| 2.201 | 2026-12-03 | Eighth held-out set (seed 20261208): built, judged (v3 first) and looked at; A judge 7/10 me 9/10, B judge 6/10 me 7/10 | planner request: eighth held-out set with at least three no-profile decks | bench/scripts/pick_heldout.py bench/mimic-held8/ bench/review-mimic-held8/ bench/review-mimic-held8-b/ bench/judge-compare/ bench/README.md logs/proposals.md |
 | 2.200 | 2026-12-03 | held7 B gap: table_size keeps the table height when rows are removed (parts follow their rows; not for objects with several tables) | H02 B left a blank band where the dropped row was | Generators/objstore.py bench/README.md bench/mimic-held7/H02-persona-cards-case-jaguar-amorepacific/B/ bench/review-mimic-held7/ |
 | 2.199 | 2026-12-03 | held7 B gap: drop(respace) re-lays a row that had one item more than its grid on the other rows' columns | H09 B: respace took the dropped graphic for a grid cell, leaving an empty block | Generators/objstore.py bench/README.md bench/mimic-held7/H09-chart-commentary-atk/B/ bench/review-mimic-held7/ |
 | 2.198 | 2026-12-03 | held7 B gap: table_size(cols=) matches indents row by row, so rows keep their own indents | H02 B: all cells went flush left and bullets lost their hanging indent | Generators/objstore.py bench/README.md |

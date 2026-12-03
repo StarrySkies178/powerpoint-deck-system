@@ -1,0 +1,50 @@
+{
+ "id": "H03-hub-spoke-bp",
+ "deck": "BearingPoint-diagrams",
+ "slide": 48,
+ "kind": "hub-spoke",
+ "suite": "held-out",
+ "palette": "deck",
+ "floor": {
+  "layout": 0.502,
+  "visual": 0.637,
+  "others": [
+   145,
+   85,
+   35,
+   147,
+   141,
+   82,
+   134,
+   54
+  ],
+  "deck_colours": [
+   "0C0C0C",
+   "6C0CCC",
+   "6C6C6C",
+   "848484",
+   "9C9C9C",
+   "B4B4B4",
+   "B4B4CC",
+   "B4B4E4",
+   "B4B4FC",
+   "CC540C",
+   "CC9C54",
+   "CCB4B4",
+   "CCCCCC",
+   "CCCCFC",
+   "CCE4E4",
+   "E4540C",
+   "E4CCCC",
+   "E4CCFC",
+   "E4E4B4",
+   "E4E4E4",
+   "E4E4FC",
+   "E4FCE4",
+   "FC6C0C",
+   "FCE4E4",
+   "FCFCCC"
+  ]
+ },
+ "skip_checks": []
+}

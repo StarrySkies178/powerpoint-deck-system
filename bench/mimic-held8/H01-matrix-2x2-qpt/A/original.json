@@ -1,0 +1,72 @@
+{
+ "size_in": [
+  10.0,
+  7.5
+ ],
+ "title": {
+  "text": "Portfolio in two dimensions",
+  "left_in": 0.562,
+  "top_in": 0.914,
+  "box": [
+   0.462,
+   0.667,
+   9.077,
+   0.63
+  ],
+  "above": 0,
+  "pt": 20.0,
+  "bold": true,
+  "font": "Arial",
+  "colour": "000000"
+ },
+ "body": {
+  "median_pt": 12.0,
+  "min_pt": 10.0
+ },
+ "margins": {
+  "left_in": 2.051,
+  "right_in": 2.599
+ },
+ "fonts": {
+  "latin": [
+   "Arial"
+  ],
+  "ea": [],
+  "cjk": false
+ },
+ "theme_colours": [
+  "000000",
+  "006699",
+  "288FC8",
+  "83C2E5",
+  "C1DDF0",
+  "C2D5DF",
+  "D6EBF6",
+  "FFFFFF"
+ ],
+ "render_colours": [
+  "0C0C0C",
+  "0C6C9C",
+  "242424",
+  "2484CC",
+  "249CCC",
+  "3C3C3C",
+  "545454",
+  "6C6C6C",
+  "6CB4CC",
+  "6CB4E4",
+  "848484",
+  "84B4CC",
+  "84B4E4",
+  "84CCE4",
+  "9C9C9C",
+  "9CCCE4",
+  "B4B4B4",
+  "B4E4E4",
+  "CCCCCC",
+  "CCE4E4",
+  "CCE4FC",
+  "E4E4E4",
+  "E4E4FC"
+ ]
+}
