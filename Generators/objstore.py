@@ -584,19 +584,58 @@ def recolour(obj, mapping):
         else: c.set("val", v)
     return _store(obj, f)
 
-def drop(obj, indices):
+def drop(obj, indices, respace=False):
     """v2.146 (G2): the object without its top-level parts `indices` (numbered as elements(obj) lists them): a
     picture fragment over a native chart, a chart's dashed connectors, picture charts whose numbers cannot change.
-    The rest keeps its place; the box is re-measured, so place the result at its own bbox to keep scale 1."""
+    The rest keeps its place; the box is re-measured, so place the result at its own bbox to keep scale 1.
+    respace (v2.165, G12): the dropped parts were one item of a list (a row, an arrow, a period): the list's other
+    items close up at their old gap and the list is centred in the span it had, so no blank band is left. Items are
+    the parts beside the dropped ones across the flow, about the dropped item's size along it; headers, panels and
+    frames around them stay."""
     obj = ungroup(obj); f = _frag(obj); kids = list(f)
     bad = [i for i in indices if not 0 <= i < len(kids)]
     if bad: raise ValueError(f"{obj.get('id')}: no part {bad}; it has {len(kids)} (see elements())")
     if len(set(indices)) >= len(kids): raise ValueError(f"{obj.get('id')}: dropping every part leaves nothing")
+    dbb = [_xfrm(kids[i]) for i in set(indices) if _xfrm(kids[i])]
     for i in sorted(set(indices)): f.remove(kids[i])
+    if respace and dbb: _respace(f, dbb)
     obj["id"] += ".drop" + "-".join(str(i) for i in sorted(set(indices)))
     x = etree.tostring(f, encoding="unicode")
     obj["charts"] = {k: v for k, v in (obj.get("charts") or {}).items() if "CHART:" + k in x}
     return _used_media(_store(obj, f))
+
+def _respace(f, dbb):
+    X0 = min(b[0] for b in dbb); Y0 = min(b[1] for b in dbb); X1 = max(b[0] + b[2] for b in dbb); Y1 = max(b[1] + b[3] for b in dbb)
+    vert = (X1 - X0) >= (Y1 - Y0)                     # a wide item (a row) leaves a gap down the page; a tall one across
+    k0, k1 = (1, 3) if vert else (0, 2)               # along the flow: y,h (rows) or x,w (columns)
+    c0, c1 = (0, 2) if vert else (1, 3)               # across it
+    lo, hi = (X0, X1) if vert else (Y0, Y1); d0, d1 = (Y0, Y1) if vert else (X0, X1); dsz = d1 - d0
+    parts = []
+    for e in f:
+        b = _xfrm(e)
+        if not b: continue
+        ov = min(b[c0] + b[c1], hi) - max(b[c0], lo)
+        if ov <= 0.5 * max(1, min(b[c1], hi - lo)): continue                       # not beside the dropped item
+        if b[k0] <= d0 + 0.02 * dsz and b[k0] + b[k1] >= d1 - 0.02 * dsz: continue    # a panel around it: stays
+        parts.append((e, b))
+    rows = []                                                                         # parts overlapping along the flow
+    for e, b in sorted(parts, key=lambda t: t[1][k0]):
+        s0, s1 = b[k0], b[k0] + b[k1]
+        if rows and s0 < rows[-1][1] - 0.1 * min(b[k1], rows[-1][1] - rows[-1][0]): rows[-1][1] = max(rows[-1][1], s1); rows[-1][2].append(e)
+        else: rows.append([s0, s1, [e]])
+    items = [r for r in rows if 0.4 * dsz <= r[1] - r[0] <= 2.5 * dsz]             # the list: items about the dropped one's size
+    if not items: return
+    allr = sorted([(r[0], r[1]) for r in items] + [(d0, d1)])
+    gaps = [allr[i + 1][0] - allr[i][1] for i in range(len(allr) - 1)]
+    gap = max(0, sorted(gaps)[len(gaps) // 2]) if gaps else 0
+    span0, span1 = allr[0][0], allr[-1][1]
+    block = sum(r[1] - r[0] for r in items) + gap * (len(items) - 1)
+    pos = span0 + (span1 - span0 - block) / 2
+    for r in items:
+        dlt = pos - r[0]
+        for e in r[2]:
+            b = _xfrm(e); nb = list(b); nb[k0] = b[k0] + dlt; _set_xfrm(e, *nb)
+        pos += (r[1] - r[0]) + gap
 
 def swap(obj, i, other):
     """v2.146 (G2): the object with its top-level part i (usually a picture: a chart or diagram kept as an image)

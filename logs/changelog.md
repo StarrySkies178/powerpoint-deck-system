@@ -4,6 +4,7 @@ Previous versions of changed files are in `archive/`.
 
 | Version | Date | What changed | Why | Files touched |
 |---|---|---|---|---|
+| 2.165 | 2026-12-03 | G12: drop(obj, indices, respace=True) closes up and centres the rest of the list; brief names it | held4 H05 B, H07 B: blank band after drop | Generators/objstore.py, archive/objstore_before-fixG12_2026-12-03.py, bench/scripts/setup_heldout.py, bench/README.md, held4 H05 B and H07 B |
 | 2.164 | 2026-12-03 | G11: extend's arc route refuses parts in a straight row or column and traced rectangles; tighter band test | held4 H03, H05: lists taken for arcs (v2.148 regression) | Generators/objstore.py, archive/objstore_before-fixG11_2026-12-03.py, bench/README.md |
 | 2.163 | 2026-12-03 | Copy fix 4: 'chart title goes here' and 'graphic title goes here' left the instruction list (kept as text); Deloitte re-extracted (91 changed, 102 shapes added) | held4 H01: left chart title missing | Generators/objstore.py, Objects/store/del.jsonl.gz, Objects/store/index.json, archive/ (3), bench/README.md, held4 H01 A and B |
 | 2.162 | 2026-12-03 | Copy fix 3: chart series without a width take the source theme's line style 2 width; vectorised-chart hairlines become 0.75 pt (place with original colours/fonts); themes.json gains line widths | held4 H01 thin chart lines, H09 faint pie outlines | Generators/objstore.py, scripts/build_store_themes.py, Objects/store/themes.json, archive/ (3), bench/README.md, held3 H02 and held4 H01, H06, H09 candidates and pictures |

@@ -108,7 +108,7 @@ def brief(cid, ref, sid, case):
           f"place the deck's own frame (logo, rules, footer and page texts) with `objstore.frame_object(\"{tp.split(' ')[0]}\", {case['slide']}, \"{case['deck']}\")` "
           "at (0, 0, slide width, slide height) with `layer=\"back\"` instead of drawing a footer or logo from a profile; `set_texts(..., fixed=...)` "
           "reaches text that is not a slot (see `objstore.fixed_texts`); `place(layer=...)` sets the stacking; `objstore.drop(obj, indices)` takes parts out "
-          "of an object and `objstore.swap(obj, i, other)` puts an object (e.g. a picture's vectorised version) in place of part i (v2.146). "
+          "of an object (with `respace=True` the rest of that list closes up, v2.165) and `objstore.swap(obj, i, other)` puts an object (e.g. a picture's vectorised version) in place of part i (v2.146). "
           "Read each function's docstring in Generators/objstore.py.\n")
     return s
 

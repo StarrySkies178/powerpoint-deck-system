@@ -13,7 +13,7 @@ fr = o.set_texts(fr, [], fixed={"Source: customer interview, Supermonkey coach i
 o.place(OUT, 1, fr, (0, 0, SW, SH), STORE, keep_aspect=False, colours="original", fonts="original", layer="back")
 
 ob = o.get(STORE, "case20-vaccine-008")
-ob = o.drop(ob, [2, 11, 16, 20, 23, 31, 46, 47, 48, 49])      # middle trend row: box, icon, ticks, texts
+ob = o.drop(ob, [2, 11, 16, 20, 23, 31, 46, 47, 48, 49], respace=True)      # middle trend row (v2.165: the other rows close up)
 ob = o.set_texts(ob, [], fixed={
     "Trend": "Shift",
     "Supermonkey’s capability": "Pulse Studio’s strength",

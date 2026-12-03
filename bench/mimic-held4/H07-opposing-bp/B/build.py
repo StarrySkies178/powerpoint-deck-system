@@ -13,6 +13,6 @@ fr = o.set_texts(fr, [[["RETAIL BANKING       ", "9"]]])         # footer: new i
 print("frame", o.place(OUT, 1, fr, (0, 0, SW, SH), STORE, layer="back"))
 obj = o.get(STORE, "bp-009")
 obj = o.set_texts(obj, ["Fighting the market", "Following the market"])
-obj = o.drop(obj, DROP)
+obj = o.drop(obj, DROP, respace=True)   # v2.165: the remaining arrow is re-centred
 x, y, w, h = [v / EMU for v in obj["bbox"]]          # re-measured box: placed at its own size (scale 1)
 print(obj["id"], o.place(OUT, 1, obj, (x, y, w, h), STORE, colours="original", fonts="original"))
