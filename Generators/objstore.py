@@ -2043,11 +2043,21 @@ def _fill_para(tmpl, line, keep_marR=True):
 def _norm_text(tb):
     return re.sub(r"[ \t]+", " ", "\n".join(_para_text(p_) for p_ in tb.findall("a:p", NS)).strip())
 
-def _fixed_bodies(f, skip, pos):
+def _fixed_bodies(f, skip, pos, empty=False):
     """Text bodies the slots do not cover: boxes with text in reading order, then table cells."""
     boxes = [tb for tb in f.iter(P + "txBody") if id(tb) not in skip and "".join(t.text or "" for t in tb.iter(A + "t")).strip()]
     boxes.sort(key=pos)
-    return boxes + [tb for tb in _cell_bodies(f) if id(tb) not in skip and "".join(t.text or "" for t in tb.iter(A + "t")).strip()]
+    cells = [tb for tb in _cell_bodies(f) if id(tb) not in skip and "".join(t.text or "" for t in tb.iter(A + "t")).strip()]
+    if not empty: return boxes + cells
+    # v2.206 (held8 B gap, H03): then, when asked (fixed_texts(obj, empty=True)), the shapes whose text body is empty
+    # (BearingPoint 48's circles), in reading order, so a copy can put labels in them; listed last, so the indices of
+    # the boxes and cells above do not move
+    empty = [tb for tb in f.iter(P + "txBody") if id(tb) not in skip and tb.getparent().tag == P + "sp"
+             and not "".join(t.text or "" for t in tb.iter(A + "t")).strip()
+             and tb.getparent().find("p:spPr/a:prstGeom", NS) is not None and tb.getparent().find("p:spPr/a:prstGeom", NS).get("prst") not in ("line", "straightConnector1")
+             and (_xfrm(tb.getparent()) or [0, 0, 0, 0])[2] > 0 and (_xfrm(tb.getparent()) or [0, 0, 0, 0])[3] > 0]
+    empty.sort(key=pos)
+    return boxes + cells + empty
 
 def _reading_pos(tb):
     """(row, x) of a text body on the slide, through any groups: the reading order set_texts uses."""
@@ -2083,10 +2093,11 @@ def slot_boxes(obj):
         out.append((int(m.group(1)), tuple(round(v / EMU, 3) for v in bb)))
     return sorted(out)
 
-def fixed_texts(obj):
-    """[(index, text)] of the text set_texts(fixed=...) can reach beyond the slots (v2.102)."""
+def fixed_texts(obj, empty=False):
+    """[(index, text)] of the text set_texts(fixed=...) can reach beyond the slots (v2.102). empty=True (v2.206) also
+    lists, after them, the shapes whose text body is empty (text ""), which set_texts(fixed={index: ...}) can fill."""
     f = _frag(obj); slot = [tb for tb in f.iter(P + "txBody") if (tb.getparent().find("p:nvSpPr/p:cNvPr", NS) is not None and tb.getparent().find("p:nvSpPr/p:cNvPr", NS).get("descr") == "slot")]
-    return [(k, _norm_text(tb)) for k, tb in enumerate(_fixed_bodies(f, set(map(id, slot)), _reading_pos))]
+    return [(k, _norm_text(tb)) for k, tb in enumerate(_fixed_bodies(f, set(map(id, slot)), _reading_pos, empty))]
 
 def set_texts(obj, texts, fixed=None):
     """Fill text in reading order (top-to-bottom, left-to-right), keeping each paragraph's and each run's own format.
@@ -2134,7 +2145,7 @@ def set_texts(obj, texts, fixed=None):
     all_paras = [p_ for p_ in f.iter(A + "p") if has_t(p_)]
     pairs = list(zip(bodies, texts))
     if fixed:
-        others = _fixed_bodies(f, set(map(id, bodies)) if slotted else set(), _reading_pos)
+        others = _fixed_bodies(f, set(map(id, bodies)) if slotted else set(), _reading_pos, empty=True)
         for key, item in fixed.items():
             if isinstance(key, int):
                 if not 0 <= key < len(others): raise KeyError(f"fixed text index {key}: object has {len(others)} (see fixed_texts)")
@@ -2196,6 +2207,21 @@ def set_texts(obj, texts, fixed=None):
             if gaps and i < len(lines) - 1:
                 for p_ in gaps[i]: tb.append(copy.deepcopy(p_))
         for p_ in trail: tb.append(p_)
+        _c = tb.getparent().find("p:nvSpPr/p:cNvPr", NS)
+        if not cell and not old_txt.strip() and _norm_text(tb).strip() and not (_c is not None and _c.get("descr") == "slot"):
+            # v2.206 (held8 B gap, H03): a body that was empty (not a slot: a slot's filler set its format) shows nothing of its own format in the source, only an
+            # import's leftovers (BearingPoint 48's circles: a hanging indent, a bullet, Times New Roman named on the
+            # end mark), so new text in it gets no bullet or indent, the theme font, and sits in the shape's middle
+            for p_ in tb.findall("a:p", NS):
+                pp = p_.find("a:pPr", NS)
+                if pp is not None:
+                    for k in ("marL", "indent"): pp.attrib.pop(k, None)
+                    for e in [e for e in pp if etree.QName(e).localname.startswith("bu")]: pp.remove(e)
+                    tl = pp.find("a:tabLst", NS)
+                    bn = etree.Element(A + "buNone"); (tl.addprevious(bn) if tl is not None else pp.append(bn))
+                for e in p_.iter(A + "latin", A + "ea", A + "cs"): e.attrib.pop(DS + "f", None)
+            bp = tb.find("a:bodyPr", NS)
+            if bp is not None: bp.set("anchor", "ctr")
         if not cell: _keep_one_line(tb, old_txt, f)
     return _store(obj, f)
 

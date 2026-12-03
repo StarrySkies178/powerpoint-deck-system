@@ -4,6 +4,7 @@ Previous versions of changed files are in `archive/`.
 
 | Version | Date | What changed | Why | Files touched |
 |---|---|---|---|---|
+| 2.206 | 2026-12-03 | held8 B gap: fixed_texts(obj, empty=True) lists empty text bodies and set_texts fills them (no import leftovers, centred); C21 needs no change | H03 B shipped unlabelled circles; H02's tab layout matches the original in the Mac pictures | Generators/objstore.py bench/README.md |
 | 2.205 | 2026-12-03 | C22: vector_line_widths.py gives vectorised charts their PDF stroke widths; run for mck (2038 strokes) | held8 H09 axes came out 0.75 pt where the deck has 2.25 pt | scripts/vector_line_widths.py Objects/store/mck.jsonl.gz bench/README.md |
 | 2.204 | 2026-12-03 | C20: measured title size and insets follow the placeholder chain (not defaultTextStyle); bench_lib re-measures stale cached profiles | held8 H01 title 20 pt at 0.56 in where QPT 118 has ~18 pt at 0.46 in | scripts/make_style_profile.py bench/lib/bench_lib.js bench/README.md |
 | 2.203 | 2026-12-03 | C19: make_style_profile.py takes the title placeholder's box and the master titleStyle when no title can be measured | held8 H06 was blocked: the profile crashed on an empty title placeholder | scripts/make_style_profile.py bench/README.md |
