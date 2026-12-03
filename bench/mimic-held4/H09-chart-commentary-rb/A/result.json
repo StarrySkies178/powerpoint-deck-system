@@ -1,0 +1,76 @@
+{
+ "id": "H09-chart-commentary-rb",
+ "passed": true,
+ "standards": [
+  {
+   "check": "slide size",
+   "ok": true,
+   "detail": "ref [10.835, 7.5] in, got [10.835, 7.5] in"
+  },
+  {
+   "check": "body text size",
+   "ok": true,
+   "detail": "ref median 14.0 / min 14.0 pt; got 14.0 / 13.5 pt"
+  },
+  {
+   "check": "fonts",
+   "ok": true,
+   "detail": "ref ['Arial'], got ['Arial']"
+  },
+  {
+   "check": "body margins",
+   "ok": true,
+   "detail": "ref L 0.48 R 0.17; got L 0.48 R 0.17 in"
+  },
+  {
+   "check": "colours",
+   "ok": true,
+   "detail": "all colours in the reference palette"
+  }
+ ],
+ "layout": 0.8,
+ "visual": 0.82,
+ "n_std": 5,
+ "n_std_ok": 5,
+ "candidate": {
+  "size_in": [
+   10.835,
+   7.5
+  ],
+  "body": {
+   "median_pt": 14.0,
+   "min_pt": 13.5
+  },
+  "margins": {
+   "left_in": 0.478,
+   "right_in": 0.172
+  },
+  "fonts": {
+   "latin": [
+    "Arial"
+   ],
+   "ea": [],
+   "cjk": false
+  },
+  "theme_colours": [
+   "002776",
+   "00A1DE",
+   "313131",
+   "575757",
+   "72C7E7",
+   "81BC00",
+   "8C8C8C",
+   "B4B4B4",
+   "DCDCDC",
+   "FFFFFF"
+  ],
+  "render_colours": [
+   "E4E4E4",
+   "CCCCCC",
+   "9C9C9C",
+   "B4B4B4",
+   "848484",
+   "6C6C6C"
+  ]
+ }
+}

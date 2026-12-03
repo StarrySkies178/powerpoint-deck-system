@@ -1,0 +1,2 @@
+NOT OK
+same look and text clean, but left panel drops an arrow without re-centring, leaving its bottom half a white blank gap

@@ -1,0 +1,48 @@
+{
+ "id": "H10-phase-matrix-del",
+ "deck": "Deloitte-timesaver",
+ "slide": 161,
+ "kind": "phase-matrix",
+ "suite": "held-out",
+ "palette": "deck",
+ "floor": {
+  "layout": 0.423,
+  "visual": 0.525,
+  "others": [
+   106,
+   88,
+   119,
+   250,
+   19,
+   251,
+   254,
+   27
+  ],
+  "deck_colours": [
+   "0C246C",
+   "0C2484",
+   "0C9CE4",
+   "248424",
+   "3C8424",
+   "3C843C",
+   "6C6C6C",
+   "6CCCE4",
+   "848484",
+   "84B40C",
+   "84CC0C",
+   "9C9C9C",
+   "9CCC0C",
+   "B4B4B4",
+   "B4CC0C",
+   "CCCC0C",
+   "CCCCCC",
+   "CCE40C",
+   "CCE49C",
+   "E40C24",
+   "E42424",
+   "E4243C",
+   "E4E4E4"
+  ]
+ },
+ "skip_checks": []
+}

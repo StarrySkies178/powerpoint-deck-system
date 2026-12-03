@@ -1,0 +1,92 @@
+[
+ {
+  "id": "H01-line-chart-del",
+  "deck": "Deloitte-timesaver",
+  "key": "del",
+  "slide": 78,
+  "object": "del-078",
+  "why": "native chart",
+  "original_from": "PowerPoint PDF export"
+ },
+ {
+  "id": "H02-gantt-atk",
+  "deck": "AT-Kearney-charts",
+  "key": "atk",
+  "slide": 12,
+  "object": "atk-012",
+  "why": "table",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H03-cycle-case24-bstorm",
+  "deck": "Case-2024-BSTORM-DAJIA-rebuilt",
+  "key": "case24-bstorm",
+  "slide": 11,
+  "object": "case24-bstorm-011",
+  "why": "connectors",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H04-timeline-bain",
+  "deck": "Bain-concept-diagrams",
+  "key": "bain",
+  "slide": 40,
+  "object": "bain-040",
+  "why": "timeline",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H05-text-columns-case20-vaccine",
+  "deck": "Case-2020-Vaccine-rebuilt",
+  "key": "case20-vaccine",
+  "slide": 8,
+  "object": "case20-vaccine-008",
+  "why": "text-led",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H06-map-rb",
+  "deck": "Roland-Berger-modules",
+  "key": "rb",
+  "slide": 433,
+  "object": "rb-433",
+  "why": "Chinese",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H07-opposing-bp",
+  "deck": "BearingPoint-diagrams",
+  "key": "bp",
+  "slide": 9,
+  "object": "bp-009",
+  "why": "random",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H08-options-branch-bain",
+  "deck": "Bain-concept-diagrams",
+  "key": "bain",
+  "slide": 32,
+  "object": "bain-032",
+  "why": "random",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H09-chart-commentary-rb",
+  "deck": "Roland-Berger-modules",
+  "key": "rb",
+  "slide": 414,
+  "object": "rb-414",
+  "why": "random",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H10-phase-matrix-del",
+  "deck": "Deloitte-timesaver",
+  "key": "del",
+  "slide": 161,
+  "object": "del-161",
+  "why": "random",
+  "original_from": "PowerPoint PDF export"
+ }
+]

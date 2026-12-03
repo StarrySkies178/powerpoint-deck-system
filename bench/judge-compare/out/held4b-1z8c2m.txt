@@ -1,0 +1,2 @@
+NOT OK
+same look with the new content, but the 5-quarter bar stops short of the red rule so the Q1 2028 card hangs past its end, leaving the bottom-right corner empty

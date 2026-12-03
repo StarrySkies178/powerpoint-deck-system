@@ -1,0 +1,27 @@
+Reference: `Templates/Roland-Berger-modules.ppt`. Make this slide in the same style as that deck.
+
+The slide's text and numbers, read from the slide (top to bottom, left to right; ' / ' is a line break):
+
+"Title / Measure"
+"Title / Measure"
+"Title / Measure"
+"100% = xxxx"
+"100% = xxxx"
+"100% = xxxx"
+"Label 4"
+"Label 4"
+"Label 4"
+"Label 3"
+"Label 3"
+"Label 3"
+"Label 5"
+"Label 5"
+"Label 5"
+"Label 2"
+"Label 2"
+"Label 2"
+"Label 1"
+"Label 1"
+"Label 1"
+"Module und Variations_E"
+"414"

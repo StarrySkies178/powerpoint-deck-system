@@ -1,0 +1,2 @@
+NOT OK
+same look, but the dropped middle row leaves a large white blank band between the two remaining rows; layout not reflowed

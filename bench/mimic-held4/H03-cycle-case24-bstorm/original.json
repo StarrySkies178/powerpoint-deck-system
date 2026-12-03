@@ -1,0 +1,85 @@
+{
+ "size_in": [
+  13.333,
+  7.5
+ ],
+ "title": {
+  "text": "B Operation: Creating a virtuous operating cycle by upgrading the community",
+  "left_in": 0.074,
+  "top_in": 0.085,
+  "box": [
+   0.074,
+   0.085,
+   12.555,
+   0.453
+  ],
+  "above": 0,
+  "pt": 26.5,
+  "bold": false,
+  "font": "Arial",
+  "colour": "8C1612"
+ },
+ "body": {
+  "median_pt": 13.5,
+  "min_pt": 10.0
+ },
+ "margins": {
+  "left_in": 0.028,
+  "right_in": 0.407
+ },
+ "fonts": {
+  "latin": [
+   "Arial"
+  ],
+  "ea": [],
+  "cjk": false
+ },
+ "source": {
+  "pt": 8.5,
+  "top_in": 7.319
+ },
+ "theme_colours": [
+  "000000",
+  "0000FF",
+  "1F497D",
+  "4BACC6",
+  "4F81BD",
+  "800080",
+  "8064A2",
+  "9BBB59",
+  "C0504D",
+  "EEECE1",
+  "F79646",
+  "FFFFFF"
+ ],
+ "render_colours": [
+  "0C0C0C",
+  "242424",
+  "3C3C3C",
+  "54543C",
+  "545454",
+  "6C6C6C",
+  "848484",
+  "9C3C54",
+  "9C8484",
+  "9C9C84",
+  "9C9C9C",
+  "B42424",
+  "B4243C",
+  "B49C84",
+  "B49C9C",
+  "B4B49C",
+  "B4B4B4",
+  "CC6C84",
+  "CCB4B4",
+  "CCCCB4",
+  "CCCCCC",
+  "E49C9C",
+  "E4CCCC",
+  "E4E4CC",
+  "E4E4E4",
+  "E4E4FC",
+  "FCCCCC",
+  "FCE4E4"
+ ]
+}

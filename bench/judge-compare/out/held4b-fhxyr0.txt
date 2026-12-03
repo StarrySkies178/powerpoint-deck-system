@@ -1,0 +1,2 @@
+NOT OK
+same look with the new content, but text overlaps: "feedback" printed over "notes from", "own" over "design their", and "draw in new members" runs into "fitness standard to"

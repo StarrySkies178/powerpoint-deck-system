@@ -1,0 +1,2 @@
+NOT OK
+same swimlane look with the new content, but connector lines run through the boxes and strike through the "Request approval" and "Confirm payout" text, and cut across the Apply online and Upload ID boxes

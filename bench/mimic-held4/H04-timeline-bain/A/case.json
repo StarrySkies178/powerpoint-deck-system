@@ -1,0 +1,37 @@
+{
+ "id": "H04-timeline-bain",
+ "deck": "Bain-concept-diagrams",
+ "slide": 40,
+ "kind": "timeline",
+ "suite": "held-out",
+ "palette": "deck",
+ "floor": {
+  "layout": 0.463,
+  "visual": 0.645,
+  "others": [
+   122,
+   153,
+   139,
+   10,
+   67,
+   77,
+   57,
+   34
+  ],
+  "deck_colours": [
+   "0C6C9C",
+   "6C6C6C",
+   "848484",
+   "9C9C9C",
+   "B40C0C",
+   "B4B4B4",
+   "CC0C0C",
+   "CCCCCC",
+   "E42424",
+   "E4B4B4",
+   "E4E4E4",
+   "FCE4E4"
+  ]
+ },
+ "skip_checks": []
+}

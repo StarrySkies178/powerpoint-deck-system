@@ -1,0 +1,78 @@
+{
+ "size_in": [
+  13.333,
+  7.5
+ ],
+ "title": {
+  "text": "Customer trends pose 2 key questions to Supermonkey’s future strategy",
+  "left_in": 0.45,
+  "top_in": 0.213,
+  "box": [
+   0.45,
+   0.213,
+   12.462,
+   0.475
+  ],
+  "above": 0,
+  "pt": 28.0,
+  "bold": false,
+  "font": "Times New Roman",
+  "colour": "101011"
+ },
+ "body": {
+  "median_pt": 14.5,
+  "min_pt": 11.5
+ },
+ "margins": {
+  "left_in": 0.851,
+  "right_in": 0.345
+ },
+ "fonts": {
+  "latin": [
+   "Times New Roman"
+  ],
+  "ea": [],
+  "cjk": false
+ },
+ "source": {
+  "pt": 10.5,
+  "top_in": 7.114
+ },
+ "theme_colours": [
+  "000000",
+  "0000FF",
+  "1F497D",
+  "4BACC6",
+  "4F81BD",
+  "800080",
+  "8064A2",
+  "9BBB59",
+  "C0504D",
+  "EEECE1",
+  "F79646",
+  "FFFFFF"
+ ],
+ "render_colours": [
+  "0C0C0C",
+  "543C3C",
+  "54543C",
+  "545454",
+  "6C6C6C",
+  "848484",
+  "9C9C9C",
+  "B49C9C",
+  "B4B4B4",
+  "CC0C0C",
+  "CC240C",
+  "CC2424",
+  "CC9C9C",
+  "CCB4B4",
+  "CCCCCC",
+  "E40C0C",
+  "E4CCCC",
+  "E4E4E4",
+  "FCCCCC",
+  "FCE454",
+  "FCE4E4"
+ ]
+}

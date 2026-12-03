@@ -1,0 +1,2 @@
+OK
+same look with the new content; abbreviated province labels with counts sit cleanly inside each region, Sichuan and Guangdong highlighted neatly, no overlaps or leftover old labels (only Ningxia lost its label)

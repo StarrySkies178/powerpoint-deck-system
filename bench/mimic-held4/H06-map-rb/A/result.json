@@ -1,0 +1,126 @@
+{
+ "id": "H06-map-rb",
+ "passed": false,
+ "standards": [
+  {
+   "check": "slide size",
+   "ok": true,
+   "detail": "ref [10.835, 7.5] in, got [10.835, 7.5] in"
+  },
+  {
+   "check": "title position",
+   "ok": true,
+   "detail": "ref left 8.35 top 1.88; got left 8.35 top 1.88 in"
+  },
+  {
+   "check": "title size",
+   "ok": true,
+   "detail": "ref 9.0 pt, got 9.0 pt"
+  },
+  {
+   "check": "title bold",
+   "ok": true,
+   "detail": "ref False, got False"
+  },
+  {
+   "check": "title colour",
+   "ok": true,
+   "detail": "ref #FFFFFF, got #FFFFFF (ΔE 0)"
+  },
+  {
+   "check": "title font",
+   "ok": true,
+   "detail": "ref 宋体, got 宋体"
+  },
+  {
+   "check": "body text size",
+   "ok": true,
+   "detail": "ref median 9.0 / min 9.0 pt; got 9.0 / 9.0 pt"
+  },
+  {
+   "check": "fonts",
+   "ok": true,
+   "detail": "ref ['Arial', '宋体'], got ['Arial', '宋体']"
+  },
+  {
+   "check": "Chinese font",
+   "ok": false,
+   "detail": "want ['DejaVu Sans'], got ['Microsoft YaHei']"
+  },
+  {
+   "check": "body margins",
+   "ok": false,
+   "detail": "ref L 2.02 R 1.79; got L 1.08 R 1.79 in"
+  },
+  {
+   "check": "colours",
+   "ok": true,
+   "detail": "all colours in the reference palette"
+  }
+ ],
+ "layout": 1.0,
+ "visual": 0.97,
+ "n_std": 11,
+ "n_std_ok": 9,
+ "candidate": {
+  "size_in": [
+   10.835,
+   7.5
+  ],
+  "title": {
+   "text": "黑龙江",
+   "left_in": 8.349,
+   "top_in": 1.879,
+   "box": [
+    8.349,
+    1.842,
+    0.851,
+    0.184
+   ],
+   "above": 0,
+   "pt": 9.0,
+   "bold": false,
+   "font": "宋体",
+   "colour": "FFFFFF"
+  },
+  "body": {
+   "median_pt": 9.0,
+   "min_pt": 9.0
+  },
+  "margins": {
+   "left_in": 1.083,
+   "right_in": 1.795
+  },
+  "fonts": {
+   "latin": [
+    "Arial",
+    "宋体"
+   ],
+   "ea": [
+    "Microsoft YaHei"
+   ],
+   "cjk": true
+  },
+  "theme_colours": [
+   "002776",
+   "00A1DE",
+   "313131",
+   "575757",
+   "72C7E7",
+   "81BC00",
+   "8C8C8C",
+   "B4B4B4",
+   "DCDCDC",
+   "FFFFFF"
+  ],
+  "render_colours": [
+   "3C3CFC",
+   "2424FC",
+   "E4E4E4",
+   "5454FC",
+   "8484FC",
+   "6C6CFC",
+   "9C9CFC"
+  ]
+ }
+}

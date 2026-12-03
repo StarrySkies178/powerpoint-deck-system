@@ -1,0 +1,52 @@
+{
+ "id": "H03-cycle-case24-bstorm",
+ "deck": "Case-2024-BSTORM-DAJIA-rebuilt",
+ "slide": 11,
+ "kind": "cycle",
+ "suite": "held-out",
+ "palette": "deck",
+ "floor": {
+  "layout": 0.673,
+  "visual": 0.651,
+  "others": [
+   9,
+   13,
+   15,
+   14,
+   6,
+   8,
+   3,
+   7
+  ],
+  "deck_colours": [
+   "0C0C0C",
+   "242424",
+   "3C3C3C",
+   "54543C",
+   "545454",
+   "6C6C6C",
+   "848484",
+   "9C8484",
+   "9C9C84",
+   "9C9C9C",
+   "B42424",
+   "B4243C",
+   "B49C84",
+   "B49C9C",
+   "B4B49C",
+   "B4B4B4",
+   "CC6C84",
+   "CCB4B4",
+   "CCCCB4",
+   "CCCCCC",
+   "E49C9C",
+   "E4CCCC",
+   "E4E4CC",
+   "E4E4E4",
+   "E4E4FC",
+   "FCCCCC",
+   "FCE4E4"
+  ]
+ },
+ "skip_checks": []
+}

@@ -1,0 +1,72 @@
+{
+ "size_in": [
+  10.0,
+  7.5
+ ],
+ "title": {
+  "text": "PPT table tool – Gantt chart variation",
+  "left_in": 0.267,
+  "top_in": 0.88,
+  "box": [
+   0.267,
+   0.88,
+   9.45,
+   0.363
+  ],
+  "above": 0.333,
+  "pt": 24.0,
+  "bold": false,
+  "font": "Arial",
+  "colour": "000000"
+ },
+ "body": {
+  "median_pt": 18.0,
+  "min_pt": 18.0
+ },
+ "margins": {
+  "left_in": 0.267,
+  "right_in": 0.278
+ },
+ "fonts": {
+  "latin": [
+   "Arial"
+  ],
+  "ea": [],
+  "cjk": false
+ },
+ "theme_colours": [
+  "000000",
+  "0000EE",
+  "0369A3",
+  "18A303",
+  "551A8B",
+  "8E03A3",
+  "A33E03",
+  "C9211E",
+  "C99C00",
+  "FFFFFF"
+ ],
+ "render_colours": [
+  "3C3C84",
+  "545454",
+  "6C6C6C",
+  "6C843C",
+  "84843C",
+  "84846C",
+  "848484",
+  "9C0C0C",
+  "9C2424",
+  "9C9C9C",
+  "B49C9C",
+  "B4B49C",
+  "B4B4B4",
+  "CC9C9C",
+  "CCCCB4",
+  "CCCCCC",
+  "E4CCCC",
+  "E4E4E4",
+  "E4E4FC",
+  "FC9C54",
+  "FCE4E4"
+ ]
+}

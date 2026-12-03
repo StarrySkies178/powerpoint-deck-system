@@ -1,0 +1,121 @@
+{
+ "id": "H07-opposing-bp",
+ "passed": true,
+ "standards": [
+  {
+   "check": "slide size",
+   "ok": true,
+   "detail": "ref [10.83, 7.5] in, got [10.83, 7.5] in"
+  },
+  {
+   "check": "title position",
+   "ok": true,
+   "detail": "ref left 0.37 top 0.70; got left 0.37 top 0.70 in"
+  },
+  {
+   "check": "title size",
+   "ok": true,
+   "detail": "ref 28.0 pt, got 28.0 pt"
+  },
+  {
+   "check": "title bold",
+   "ok": true,
+   "detail": "ref True, got True"
+  },
+  {
+   "check": "title colour",
+   "ok": true,
+   "detail": "ref #000000, got #000000 (ΔE 0)"
+  },
+  {
+   "check": "title font",
+   "ok": true,
+   "detail": "ref Arial, got Arial"
+  },
+  {
+   "check": "body text size",
+   "ok": true,
+   "detail": "ref median 12.0 / min 12.0 pt; got 12.0 / 12.0 pt"
+  },
+  {
+   "check": "fonts",
+   "ok": true,
+   "detail": "ref ['Arial'], got ['Arial']"
+  },
+  {
+   "check": "body margins",
+   "ok": true,
+   "detail": "ref L 0.35 R 0.36; got L 0.35 R 0.36 in"
+  },
+  {
+   "check": "colours",
+   "ok": true,
+   "detail": "all colours in the reference palette"
+  }
+ ],
+ "layout": 1.0,
+ "visual": 0.99,
+ "n_std": 10,
+ "n_std_ok": 10,
+ "candidate": {
+  "size_in": [
+   10.83,
+   7.5
+  ],
+  "title": {
+   "text": "Against the tide/with the tide",
+   "left_in": 0.369,
+   "top_in": 0.702,
+   "box": [
+    0.369,
+    0.073,
+    7.635,
+    0.993
+   ],
+   "above": 0,
+   "pt": 28.0,
+   "bold": true,
+   "font": "Arial",
+   "colour": "000000"
+  },
+  "body": {
+   "median_pt": 12.0,
+   "min_pt": 12.0
+  },
+  "margins": {
+   "left_in": 0.352,
+   "right_in": 0.363
+  },
+  "fonts": {
+   "latin": [
+    "Arial"
+   ],
+   "ea": [],
+   "cjk": false
+  },
+  "theme_colours": [
+   "000000",
+   "00A1DE",
+   "635E5B",
+   "6600CC",
+   "6A6A98",
+   "72C7E7",
+   "A79E99",
+   "B3B3FF",
+   "C9A063",
+   "CCCCCC",
+   "FFFFFF"
+  ],
+  "render_colours": [
+   "9C9C9C",
+   "B4B4FC",
+   "E4E4FC",
+   "E4E4E4",
+   "CCCCCC",
+   "B49C9C",
+   "FCE4E4",
+   "CC9C54",
+   "E4E4CC"
+  ]
+ }
+}

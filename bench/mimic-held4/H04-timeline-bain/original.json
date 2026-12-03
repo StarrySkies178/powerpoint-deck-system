@@ -1,0 +1,63 @@
+{
+ "size_in": [
+  10.641,
+  8.141
+ ],
+ "title": {
+  "text": "Timeline with images(replace images below with relevant images that visualize the timeline event)",
+  "left_in": 0.297,
+  "top_in": 0.126,
+  "box": [
+   0.197,
+   0.064,
+   10.011,
+   0.99
+  ],
+  "above": 0,
+  "pt": 26.0,
+  "bold": false,
+  "font": "Verdana",
+  "colour": "000000"
+ },
+ "body": {
+  "median_pt": 13.0,
+  "min_pt": 12.0
+ },
+ "margins": {
+  "left_in": 0.382,
+  "right_in": 0.358
+ },
+ "fonts": {
+  "latin": [
+   "Verdana"
+  ],
+  "ea": [],
+  "cjk": false
+ },
+ "theme_colours": [
+  "000000",
+  "333333",
+  "777777",
+  "B2B2B2",
+  "CC0000",
+  "DDDDDD",
+  "FFFFFF"
+ ],
+ "render_colours": [
+  "0C0C0C",
+  "0C6C9C",
+  "242424",
+  "545454",
+  "6C6C6C",
+  "848484",
+  "9C9C9C",
+  "B40C0C",
+  "B4B4B4",
+  "CC0C0C",
+  "CCCCCC",
+  "E42424",
+  "E4B4B4",
+  "E4E4E4",
+  "FCE4E4"
+ ]
+}

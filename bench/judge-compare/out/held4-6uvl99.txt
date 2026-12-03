@@ -1,0 +1,2 @@
+OK
+near-identical, complete mimic of the map with all province labels, header and footer; only the rocket icon is recoloured

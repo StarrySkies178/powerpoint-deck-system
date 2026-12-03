@@ -1,0 +1,37 @@
+{
+ "id": "H08-options-branch-bain",
+ "deck": "Bain-concept-diagrams",
+ "slide": 32,
+ "kind": "options-branch",
+ "suite": "held-out",
+ "palette": "deck",
+ "floor": {
+  "layout": 0.478,
+  "visual": 0.682,
+  "others": [
+   21,
+   59,
+   42,
+   82,
+   65,
+   132,
+   8,
+   11
+  ],
+  "deck_colours": [
+   "0C6C9C",
+   "545454",
+   "6C6C6C",
+   "848484",
+   "9C0C0C",
+   "9C9C9C",
+   "B4B4B4",
+   "CC0C0C",
+   "CCCCCC",
+   "E4B4B4",
+   "E4E4E4",
+   "FCE4E4"
+  ]
+ },
+ "skip_checks": []
+}

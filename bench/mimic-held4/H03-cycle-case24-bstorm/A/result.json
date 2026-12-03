@@ -1,0 +1,131 @@
+{
+ "id": "H03-cycle-case24-bstorm",
+ "passed": false,
+ "standards": [
+  {
+   "check": "slide size",
+   "ok": true,
+   "detail": "ref [13.333, 7.5] in, got [13.333, 7.5] in"
+  },
+  {
+   "check": "title position",
+   "ok": false,
+   "detail": "ref left 0.07 top 0.09; got left 0.07 top -0.82 in"
+  },
+  {
+   "check": "title size",
+   "ok": true,
+   "detail": "ref 26.5 pt, got 26.5 pt"
+  },
+  {
+   "check": "title bold",
+   "ok": true,
+   "detail": "ref False, got False"
+  },
+  {
+   "check": "title colour",
+   "ok": false,
+   "detail": "ref #8C1612, got #B2202B (ΔE 13)"
+  },
+  {
+   "check": "title font",
+   "ok": true,
+   "detail": "ref Arial, got Arial"
+  },
+  {
+   "check": "body text size",
+   "ok": true,
+   "detail": "ref median 13.5 / min 10.0 pt; got 13.5 / 9.0 pt"
+  },
+  {
+   "check": "fonts",
+   "ok": false,
+   "detail": "ref ['Arial'], got ['Arial', 'Calibri']"
+  },
+  {
+   "check": "body margins",
+   "ok": true,
+   "detail": "ref L 0.03 R 0.41; got L 0.03 R 0.41 in"
+  },
+  {
+   "check": "colours",
+   "ok": true,
+   "detail": "all colours in the reference palette"
+  },
+  {
+   "check": "source line",
+   "ok": true,
+   "detail": "ref 8.5 pt at 7.32 in; got 8.5 pt at 7.32 in"
+  }
+ ],
+ "layout": 0.92,
+ "visual": 0.92,
+ "n_std": 11,
+ "n_std_ok": 8,
+ "candidate": {
+  "size_in": [
+   13.333,
+   7.5
+  ],
+  "title": {
+   "text": "B Operation: Creating a virtuous operating cycle by upgrading the community    service and HRM mechanism to increase pro",
+   "left_in": 0.074,
+   "top_in": -0.822,
+   "box": [
+    0.074,
+    0.085,
+    13.2,
+    0.86
+   ],
+   "above": 0,
+   "pt": 26.5,
+   "bold": false,
+   "font": "Arial",
+   "colour": "B2202B"
+  },
+  "body": {
+   "median_pt": 13.5,
+   "min_pt": 9.0
+  },
+  "margins": {
+   "left_in": 0.028,
+   "right_in": 0.408
+  },
+  "fonts": {
+   "latin": [
+    "Arial",
+    "Calibri"
+   ],
+   "ea": [],
+   "cjk": false
+  },
+  "source": {
+   "pt": 8.5,
+   "top_in": 7.319
+  },
+  "theme_colours": [
+   "002776",
+   "00A1DE",
+   "313131",
+   "575757",
+   "72C7E7",
+   "81BC00",
+   "8C8C8C",
+   "B4B4B4",
+   "DCDCDC",
+   "FFFFFF"
+  ],
+  "render_colours": [
+   "E4E4E4",
+   "CCCCCC",
+   "6C6C6C",
+   "9C9C9C",
+   "B4B4B4",
+   "CCB4B4",
+   "B42424",
+   "848484",
+   "E4CCCC",
+   "9C3C54"
+  ]
+ }
+}

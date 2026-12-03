@@ -1,0 +1,53 @@
+{
+ "id": "H07-opposing-bp",
+ "deck": "BearingPoint-diagrams",
+ "slide": 9,
+ "kind": "opposing",
+ "suite": "held-out",
+ "palette": "deck",
+ "floor": {
+  "layout": 0.326,
+  "visual": 0.618,
+  "others": [
+   123,
+   161,
+   100,
+   73,
+   40,
+   52,
+   3,
+   91
+  ],
+  "deck_colours": [
+   "0C0C0C",
+   "0C246C",
+   "24246C",
+   "3C0C24",
+   "3C3C0C",
+   "545454",
+   "6C6C6C",
+   "840C0C",
+   "848484",
+   "84849C",
+   "8484B4",
+   "9C8484",
+   "9C9C84",
+   "9C9C9C",
+   "9C9CB4",
+   "B49C9C",
+   "B4B4B4",
+   "B4B4CC",
+   "B4B4FC",
+   "CC9C54",
+   "CC9C6C",
+   "CCCCCC",
+   "CCCCE4",
+   "E4E4B4",
+   "E4E4E4",
+   "E4E4FC",
+   "FCE4E4",
+   "FCFCCC"
+  ]
+ },
+ "skip_checks": []
+}

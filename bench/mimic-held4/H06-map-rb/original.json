@@ -1,0 +1,83 @@
+{
+ "size_in": [
+  10.835,
+  7.5
+ ],
+ "title": {
+  "text": "黑龙江",
+  "left_in": 8.349,
+  "top_in": 1.842,
+  "box": [
+   8.349,
+   1.842,
+   0.851,
+   0.184
+  ],
+  "above": 0,
+  "pt": 9.0,
+  "bold": false,
+  "font": "宋体",
+  "colour": "FFFFFF"
+ },
+ "body": {
+  "median_pt": 9.0,
+  "min_pt": 9.0
+ },
+ "margins": {
+  "left_in": 2.024,
+  "right_in": 1.795
+ },
+ "fonts": {
+  "latin": [
+   "Arial",
+   "宋体"
+  ],
+  "ea": [
+   "DejaVu Sans"
+  ],
+  "cjk": true
+ },
+ "theme_colours": [
+  "000000",
+  "0000EE",
+  "0369A3",
+  "18A303",
+  "551A8B",
+  "8E03A3",
+  "A33E03",
+  "C9211E",
+  "C99C00",
+  "FFFFFF"
+ ],
+ "render_colours": [
+  "0C2424",
+  "0C3C3C",
+  "2424FC",
+  "243C3C",
+  "24546C",
+  "3C3CFC",
+  "3C6C84",
+  "545454",
+  "5454FC",
+  "546C6C",
+  "6C6C6C",
+  "6C6CFC",
+  "848484",
+  "8484FC",
+  "9C8484",
+  "9C9C84",
+  "9C9C9C",
+  "9C9CFC",
+  "9CB4CC",
+  "9CCCCC",
+  "B49C84",
+  "B49C9C",
+  "B4B4B4",
+  "B4CCE4",
+  "B4E4E4",
+  "CCCCCC",
+  "CCE4E4",
+  "E4E4E4",
+  "E4E4FC"
+ ]
+}

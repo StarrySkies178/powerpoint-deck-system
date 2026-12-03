@@ -1,0 +1,2 @@
+OK
+near-identical, polished mimic of the Gantt table; header band, item rows, red bars and steering-committee triangles all kept, no broken or clipped text

@@ -1,0 +1,126 @@
+{
+ "H01-line-chart-del": {
+  "original_from": "PowerPoint PDF export",
+  "A": "built",
+  "handover_A": [
+   "(b) one-line label wrapped onto 3 lines: 'Chart title goes here'",
+   "(b) one-line label wrapped onto 3 lines: 'Chart title goes here'"
+  ],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 0.8204,
+  "floor": 0.323,
+  "std": "10/11"
+ },
+ "H02-gantt-atk": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [
+   "(a) text runs outside its box 'cell': 1."
+  ],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 0.9972,
+  "floor": 0.469,
+  "std": "9/10"
+ },
+ "H03-cycle-case24-bstorm": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [
+   "(a) text overlaps: 'comments' and 'from'",
+   "(a) text overlaps: 'comments' and 'the'",
+   "(a) text overlaps: 'authority' and 'empower'",
+   "(a) text overlaps: 'benchmarking' and 'attract'",
+   "(a) text overlaps: 'benchmarking' and 'more'"
+  ],
+  "B": "built",
+  "handover_B": [
+   "(a) text overlaps: 'feedback' and 'notes'",
+   "(a) text overlaps: 'design' and 'own'",
+   "(a) text overlaps: 'fitness' and 'draw'",
+   "(a) text overlaps: 'fitness' and 'in'",
+   "(a) text overlaps: 'standard' and 'new'",
+   "(a) text overlaps: 'standard' and 'members'"
+  ],
+  "layout_raw": 0.9753,
+  "floor": 0.673,
+  "std": "8/11"
+ },
+ "H04-timeline-bain": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [
+   "(f) no text where the original has '3_85 44_85 45_85 49_85 50_85 51_85' (at 0.01, 0.01 in)"
+  ],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 1.0,
+  "floor": 0.463,
+  "std": "9/10"
+ },
+ "H05-text-columns-case20-vaccine": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 0.9757,
+  "floor": 0.539,
+  "std": "11/11"
+ },
+ "H06-map-rb": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 1.0,
+  "floor": 0.518,
+  "std": "9/11"
+ },
+ "H07-opposing-bp": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 1.0,
+  "floor": 0.326,
+  "std": "10/10"
+ },
+ "H08-options-branch-bain": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [
+   "(f) no text where the original has '10_85 11_85' (at 0.01, 0.01 in)"
+  ],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 1.0,
+  "floor": 0.478,
+  "std": "10/10"
+ },
+ "H09-chart-commentary-rb": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 0.8832,
+  "floor": 0.419,
+  "std": "5/5"
+ },
+ "H10-phase-matrix-del": {
+  "original_from": "PowerPoint PDF export",
+  "A": "built",
+  "handover_A": [],
+  "B": "built",
+  "handover_B": [
+   "(b) one-line label wrapped onto 2 lines: 'Retail loan: application to payout in five working'"
+  ],
+  "layout_raw": 0.9592,
+  "floor": 0.423,
+  "std": "10/10"
+ }
+}

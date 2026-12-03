@@ -1,0 +1,2 @@
+OK
+near-identical mimic; split arrow, labels, bullets, title bar and footer all match the original

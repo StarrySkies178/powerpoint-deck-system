@@ -1,0 +1,2 @@
+OK
+complete, faithful mimic of both line charts with titles, axes, legends and footer; only thinner line weights than the original

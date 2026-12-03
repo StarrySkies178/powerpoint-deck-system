@@ -1,0 +1,131 @@
+{
+ "id": "H05-text-columns-case20-vaccine",
+ "passed": true,
+ "standards": [
+  {
+   "check": "slide size",
+   "ok": true,
+   "detail": "ref [13.333, 7.5] in, got [13.333, 7.5] in"
+  },
+  {
+   "check": "title position",
+   "ok": true,
+   "detail": "ref left 0.45 top 0.32; got left 0.45 top 0.32 in"
+  },
+  {
+   "check": "title size",
+   "ok": true,
+   "detail": "ref 28.0 pt, got 28.0 pt"
+  },
+  {
+   "check": "title bold",
+   "ok": true,
+   "detail": "ref False, got False"
+  },
+  {
+   "check": "title colour",
+   "ok": true,
+   "detail": "ref #101011, got #101011 (ΔE 0)"
+  },
+  {
+   "check": "title font",
+   "ok": true,
+   "detail": "ref Times New Roman, got Times New Roman"
+  },
+  {
+   "check": "body text size",
+   "ok": true,
+   "detail": "ref median 14.5 / min 11.5 pt; got 14.5 / 11.5 pt"
+  },
+  {
+   "check": "fonts",
+   "ok": true,
+   "detail": "ref ['Times New Roman'], got ['Times New Roman']"
+  },
+  {
+   "check": "body margins",
+   "ok": true,
+   "detail": "ref L 0.85 R 0.34; got L 0.85 R 0.34 in"
+  },
+  {
+   "check": "colours",
+   "ok": true,
+   "detail": "all colours in the reference palette"
+  },
+  {
+   "check": "source line",
+   "ok": true,
+   "detail": "ref 10.5 pt at 7.11 in; got 10.5 pt at 7.11 in"
+  }
+ ],
+ "layout": 0.95,
+ "visual": 0.97,
+ "n_std": 11,
+ "n_std_ok": 11,
+ "candidate": {
+  "size_in": [
+   13.333,
+   7.5
+  ],
+  "title": {
+   "text": "Customer trends pose 2 key questions to Supermonkey’s future strategy",
+   "left_in": 0.45,
+   "top_in": 0.323,
+   "box": [
+    0.45,
+    0.213,
+    12.89,
+    0.993
+   ],
+   "above": 0,
+   "pt": 28.0,
+   "bold": false,
+   "font": "Times New Roman",
+   "colour": "101011"
+  },
+  "body": {
+   "median_pt": 14.5,
+   "min_pt": 11.5
+  },
+  "margins": {
+   "left_in": 0.851,
+   "right_in": 0.345
+  },
+  "fonts": {
+   "latin": [
+    "Times New Roman"
+   ],
+   "ea": [],
+   "cjk": false
+  },
+  "source": {
+   "pt": 10.5,
+   "top_in": 7.114
+  },
+  "theme_colours": [
+   "00A1DE",
+   "161617",
+   "212F4D",
+   "577670",
+   "72C7E7",
+   "76767E",
+   "847370",
+   "AF8A8A",
+   "BA8D8C",
+   "DE1508",
+   "FFFFFF"
+  ],
+  "render_colours": [
+   "CC240C",
+   "E4E4E4",
+   "CCCCCC",
+   "FCE4E4",
+   "CC0C0C",
+   "B4B4B4",
+   "E4CCCC",
+   "9C9C9C",
+   "848484",
+   "E4B4B4"
+  ]
+ }
+}
