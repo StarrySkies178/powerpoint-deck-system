@@ -4,6 +4,7 @@ Previous versions of changed files are in `archive/`.
 
 | Version | Date | What changed | Why | Files touched |
 |---|---|---|---|---|
+| 2.197 | 2026-12-03 | held7 B gap: set_texts keeps spacer paragraphs between text paragraphs (same paragraph count) | H07 B section labels could not be refilled without the band shrinking | Generators/objstore.py bench/README.md |
 | 2.196 | 2026-12-03 | C17: Fusion and BeAnInnovator re-extracted with font records; reextract_store gives kept parts their whole object's ds:f | copies of these decks set Arial runs in Calibri (held7 H01, held2 H01, held3 H03) | Objects/store/case22-fusion.jsonl.gz Objects/store/case22-beaninnovator.jsonl.gz Objects/store/index.json scripts/reextract_store.py bench/README.md |
 | 2.195 | 2026-12-03 | C16: wrap-none source titles keep that (profile title.wrap; HOUSE widens the title placeholder to the slide edge) | held7 H03 title broke into 3 lines inside the measured box; source breaks at the edge | scripts/make_style_profile.py Generators/house.js bench/README.md bench/review-mimic-held7/ |
 | 2.194 | 2026-12-03 | C15 (v2.194): finalize keeps one a:pPr per paragraph (title runs keep their bold words) | held7 H01: title runs wrote an a:pPr before each run | Generators/house.js, bench/README.md |

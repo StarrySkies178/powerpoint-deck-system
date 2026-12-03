@@ -2040,7 +2040,8 @@ def set_texts(obj, texts, fixed=None):
     a dict {"lvl": n, "runs": ...} (taken from another box of the object when this box has none at that level). A
     paragraph entry is a string (one run) or a list of strings (runs): run k keeps the format of the original's k-th
     run of a new format (bold lead, red "Mitigation:", superscript; runs of one format count as one). A paragraph whose
-    text is unchanged keeps its original runs exactly. Empty spacer paragraphs before and after the text stay. On new
+    text is unchanged keeps its original runs exactly. Empty spacer paragraphs before, between (v2.197) and after the text
+    stay. On new
     text, letter spacing (spc) is dropped, and in text boxes (not table cells) the paragraph's right margin (marR, a
     PDF import's line-break margin) too.
     An item None leaves that box as it is.
@@ -2096,6 +2097,12 @@ def set_texts(obj, texts, fixed=None):
         trail = paras[ti[-1] + 1:] if ti else []              # and after it
         cell = tb.tag == A + "txBody"
         old_txt = _norm_text(tb)
+        # v2.197 (held7 B gap, H07): empty spacer paragraphs BETWEEN the text paragraphs stay too, when the new text has
+        # as many paragraphs as the old: new paragraph i is followed by the spacers that followed text paragraph i, so
+        # section labels set apart by blank lines keep their rows
+        txi = [i for i, p_ in enumerate(paras) if has_t(p_)]
+        gaps = [paras[a + 1:b] for a, b in zip(txi, txi[1:])]
+        if not any(gaps) or len(lines) != len(txi): gaps = []
         for p_ in paras: tb.remove(p_)
         for p_ in lead: tb.append(p_)
         for i, line in enumerate(lines):
@@ -2129,6 +2136,8 @@ def set_texts(obj, texts, fixed=None):
                 if pp is None: pp = etree.Element(A + "pPr"); np_.insert(0, pp)
                 pp.set("lvl", str(want))
             tb.append(np_)
+            if gaps and i < len(lines) - 1:
+                for p_ in gaps[i]: tb.append(copy.deepcopy(p_))
         for p_ in trail: tb.append(p_)
         if not cell: _keep_one_line(tb, old_txt, f)
     return _store(obj, f)
