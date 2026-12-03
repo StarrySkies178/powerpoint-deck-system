@@ -4,6 +4,7 @@ Previous versions of changed files are in `archive/`.
 
 | Version | Date | What changed | Why | Files touched |
 |---|---|---|---|---|
+| 2.199 | 2026-12-03 | held7 B gap: drop(respace) re-lays a row that had one item more than its grid on the other rows' columns | H09 B: respace took the dropped graphic for a grid cell, leaving an empty block | Generators/objstore.py bench/README.md bench/mimic-held7/H09-chart-commentary-atk/B/ bench/review-mimic-held7/ |
 | 2.198 | 2026-12-03 | held7 B gap: table_size(cols=) matches indents row by row, so rows keep their own indents | H02 B: all cells went flush left and bullets lost their hanging indent | Generators/objstore.py bench/README.md |
 | 2.197 | 2026-12-03 | held7 B gap: set_texts keeps spacer paragraphs between text paragraphs (same paragraph count) | H07 B section labels could not be refilled without the band shrinking | Generators/objstore.py bench/README.md |
 | 2.196 | 2026-12-03 | C17: Fusion and BeAnInnovator re-extracted with font records; reextract_store gives kept parts their whole object's ds:f | copies of these decks set Arial runs in Calibri (held7 H01, held2 H01, held3 H03) | Objects/store/case22-fusion.jsonl.gz Objects/store/case22-beaninnovator.jsonl.gz Objects/store/index.json scripts/reextract_store.py bench/README.md |

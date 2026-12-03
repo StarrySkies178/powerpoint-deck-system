@@ -807,7 +807,9 @@ def _respace(f, dbb, big_tag=None, big_bb=None):
         lv, lh = [e for e in sv if like(e)], [e for e in sh if like(e)]
         if lv and not lh: sh = []
         elif lh and not lv: sv = []
-    if sv and sh: return                                                       # a cell of a grid
+    if sv and sh:                                                              # a cell of a grid: nothing moves,
+        _regrid(f, (X0, Y0, X1 - X0, Y1 - Y0), big_tag)                        # unless its row now matches the others
+        return
     if not sv and not sh: return
     vert = bool(sv)
     k0, k1 = (1, 3) if vert else (0, 2)               # along the flow: y,h (rows) or x,w (columns)
@@ -863,6 +865,39 @@ def _respace(f, dbb, big_tag=None, big_bb=None):
         xf.set("flipH", "1") if ex < sx else xf.attrib.pop("flipH", None)
         xf.set("flipV", "1") if ey < sy else xf.attrib.pop("flipV", None)
         _set_xfrm(e, min(sx, ex), min(sy, ey), abs(ex - sx), abs(ey - sy))
+
+def _regrid(f, db, tag=None):
+    """v2.199 (held7 B gap, H09): a dropped item in a row (or column) that had one item more than the other rows of
+    its grid: the row's remaining items take the other rows' column centres (AT Kearney 231: 4 graphics on top, 3 in
+    each row below; one top graphic dropped). Items are parts like the dropped one (same kind, 0.6-1.6x its size).
+    Nothing moves when the other rows differ in count or their columns do not line up, or when other parts share the
+    row's band. Returns True when it moved the row."""
+    like = []
+    for e in f:
+        b = _xfrm(e)
+        if b and (tag is None or e.tag == tag) and all(0.6 <= b[j] / max(db[j], 1) <= 1.6 for j in (2, 3)): like.append((e, b))
+    for k0, k1, c0, c1 in ((1, 3, 0, 2), (0, 2, 1, 3)):          # rows (bands along y), then columns (bands along x)
+        bands = []
+        for e, b in sorted(like, key=lambda t: t[1][k0]):
+            if bands and b[k0] < bands[-1][1]: bands[-1][1] = max(bands[-1][1], b[k0] + b[k1]); bands[-1][2].append((e, b))
+            else: bands.append([b[k0], b[k0] + b[k1], [(e, b)]])
+        mid = db[k0] + db[k1] / 2
+        mine = [bd for bd in bands if bd[0] <= mid <= bd[1]]
+        if len(mine) != 1: continue
+        mine = mine[0]; others = [bd for bd in bands if bd is not mine]
+        n = len(mine[2])
+        if n < 2 or not others or any(len(bd[2]) != n for bd in others): continue
+        cols = [sorted(b[c0] + b[c1] / 2 for _, b in bd[2]) for bd in others]
+        pitch = (cols[0][-1] - cols[0][0]) / (n - 1)
+        if pitch <= 0 or any(max(c[j] for c in cols) - min(c[j] for c in cols) > 0.25 * pitch for j in range(n)): continue
+        cx = [sum(c[j] for c in cols) / len(cols) for j in range(n)]
+        ids = set(id(e) for e, _ in mine[2])
+        if any(id(e) not in ids and _xfrm(e) and _xfrm(e)[k0] < mine[1] and _xfrm(e)[k0] + _xfrm(e)[k1] > mine[0]
+               and _xfrm(e)[k1] < 2 * (mine[1] - mine[0]) for e in f): continue      # other parts in the band
+        for j, (e, b) in enumerate(sorted(mine[2], key=lambda t: t[1][c0] + t[1][c1] / 2)):
+            nb = list(b); nb[c0] = cx[j] - b[c1] / 2; _set_xfrm(e, *nb)
+        return True
+    return False
 
 def swap(obj, i, other):
     """v2.146 (G2): the object with its top-level part i (usually a picture: a chart or diagram kept as an image)
