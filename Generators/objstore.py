@@ -1569,7 +1569,8 @@ def set_cell_style(obj, cells, like, which=0):
 
 def table_size(obj, rows=None, cols=None, which=0):
     """Resize a stored table: add rows/columns (copies of the last body row/column, emptied) or remove them.
-    The table keeps its total width (columns re-divided) and grows/shrinks in height by row height."""
+    The table keeps its total width (columns re-divided) and grows/shrinks in height by row height.
+    v2.183: a merge that reaches the last row or column grows with an added one and shrinks with a removed one."""
     obj = copy.deepcopy(obj); f = _frag(obj)
     gfs = [g for g in f.iter(P + "graphicFrame") if g.find(".//a:tbl", NS) is not None]
     if not gfs: raise ValueError("object has no table")
@@ -1581,6 +1582,23 @@ def table_size(obj, rows=None, cols=None, which=0):
     def fills(tr):   # each cell's fill colour (the store's private attributes aside)
         return tuple(tuple((etree.QName(c).localname, c.get("val")) for c in f_.iter()) if f_ is not None else ()
                      for f_ in (tc.find("a:tcPr/a:solidFill", NS) for tc in tr.findall("a:tc", NS)))
+    # v2.183 (B5): merged cells. Each row has one a:tc per grid column (merge continuations included), so cell j of
+    # every row is grid column j. A row or column added inside a merge's reach joins the merge (its origin's
+    # rowSpan or gridSpan grows); one removed from it leaves the merge (the span shrinks)
+    def _span(origin, att, d):
+        v = int(origin.get(att, "1")) + d
+        if v > 1: origin.set(att, str(v))
+        else: origin.attrib.pop(att, None)
+    def _v_origin(r_i, j):          # the cell starting the vertical merge that cell (r_i, j) continues
+        for k in range(r_i - 1, -1, -1):
+            c = trs[k].findall("a:tc", NS)[j]
+            if c.get("vMerge") != "1": return c if int(c.get("rowSpan", "1")) > 1 else None
+        return None
+    def _h_origin(tr, j):
+        cs_ = tr.findall("a:tc", NS)
+        for k in range(j - 1, -1, -1):
+            if cs_[k].get("hMerge") != "1": return cs_[k] if int(cs_[k].get("gridSpan", "1")) > 1 else None
+        return None
     if rows is not None:
         # banded rows (fills alternate): a new row copies the row two above, so the bands go on alternating
         banded = len(trs) >= 3 and fills(trs[-1]) != fills(trs[-2]) and fills(trs[-1]) == fills(trs[-3])
@@ -1594,16 +1612,40 @@ def table_size(obj, rows=None, cols=None, which=0):
                     old = pn.find("a:lnT", NS); new = pl.find("a:lnT", NS)
                     if old is not None: pn.remove(old)
                     if new is not None: pn.insert(0, copy.deepcopy(new))
+            last = trs[-1].findall("a:tc", NS)
+            for j, tc in enumerate(nr.findall("a:tc", NS)):
+                tc.attrib.pop("rowSpan", None)
+                in_merge = j < len(last) and (last[j].get("vMerge") == "1" or int(last[j].get("rowSpan", "1")) > 1)
+                if in_merge and (src is trs[-1] or tc.get("vMerge") == "1"):   # the merge above reaches the new row
+                    o_ = last[j] if last[j].get("vMerge") != "1" else _v_origin(len(trs) - 1, j)
+                    if o_ is not None: _span(o_, "rowSpan", 1); tc.set("vMerge", "1"); continue
+                tc.attrib.pop("vMerge", None)
             tbl.insert(list(tbl).index(trs[-1]) + 1, nr); trs.append(nr)
-        while len(trs) > max(1, rows): tbl.remove(trs.pop())
+        while len(trs) > max(1, rows):
+            for j, tc in enumerate(trs[-1].findall("a:tc", NS)):
+                if tc.get("vMerge") == "1":
+                    o_ = _v_origin(len(trs) - 1, j)
+                    if o_ is not None: _span(o_, "rowSpan", -1)
+            tbl.remove(trs.pop())
     if cols is not None:
         gcs = grid.findall("a:gridCol", NS); total = sum(int(g.get("w")) for g in gcs)
         while len(gcs) < cols:
             ng = copy.deepcopy(gcs[-1]); grid.append(ng); gcs.append(ng)
-            for tr in tbl.findall("a:tr", NS): tr.append(empty(copy.deepcopy(tr.findall("a:tc", NS)[-1])))
+            for tr in tbl.findall("a:tr", NS):
+                lt = tr.findall("a:tc", NS)[-1]; nc = empty(copy.deepcopy(lt)); nc.attrib.pop("gridSpan", None)
+                if lt.get("hMerge") == "1" or int(lt.get("gridSpan", "1")) > 1:      # a merge reaching the last column grows
+                    o_ = lt if lt.get("hMerge") != "1" else _h_origin(tr, len(tr.findall("a:tc", NS)) - 1)
+                    if o_ is not None:
+                        _span(o_, "gridSpan", 1); nc.set("hMerge", "1")
+                tr.append(nc)
         while len(gcs) > max(1, cols):
             grid.remove(gcs.pop())
-            for tr in tbl.findall("a:tr", NS): tr.remove(tr.findall("a:tc", NS)[-1])
+            for tr in tbl.findall("a:tr", NS):
+                lt = tr.findall("a:tc", NS)[-1]
+                if lt.get("hMerge") == "1":
+                    o_ = _h_origin(tr, len(tr.findall("a:tc", NS)) - 1)
+                    if o_ is not None: _span(o_, "gridSpan", -1)
+                tr.remove(lt)
         first = int(gcs[0].get("w")) if len(gcs) > 2 else None
         rest = (total - (first or 0)) / (len(gcs) - (1 if first else 0))
         for i, g in enumerate(gcs): g.set("w", str(int(first if (first and i == 0) else rest)))
