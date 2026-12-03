@@ -1751,9 +1751,14 @@ def set_cell_style(obj, cells, like, which=0):
                     (ln.addnext(copy.deepcopy(sf)) if ln is not None else rp.insert(0, copy.deepcopy(sf)))
     return _store(obj, f)
 
-def table_size(obj, rows=None, cols=None, which=0):
+def table_size(obj, rows=None, cols=None, which=0, keep_height=None):
     """Resize a stored table: add rows/columns (copies of the last body row/column, emptied) or remove them.
-    The table keeps its total width (columns re-divided) and grows/shrinks in height by row height.
+    The table keeps its total width (columns re-divided) and grows in height by row height. v2.200 (held7 B gap, H02):
+    with rows removed it keeps its height (keep_height=True): the remaining rows grow in proportion, and the parts lying
+    on them (photos, icons, outline boxes) follow their rows (a picture or a text box keeps its size and moves with its
+    row's centre; a shape without text stretches with the rows), so no blank band is left where the row was;
+    keep_height=False shrinks the table instead. Default (None): keep the height unless the object holds other tables
+    (calendar months side by side, held2 H02: their rows keep one height).
     v2.183: a merge that reaches the last row or column grows with an added one and shrinks with a removed one."""
     obj = copy.deepcopy(obj); f = _frag(obj)
     gfs = [g for g in f.iter(P + "graphicFrame") if g.find(".//a:tbl", NS) is not None]
@@ -1805,12 +1810,25 @@ def table_size(obj, rows=None, cols=None, which=0):
                     if o_ is not None: _span(o_, "rowSpan", 1); tc.set("vMerge", "1"); continue
                 tc.attrib.pop("vMerge", None)
             tbl.insert(list(tbl).index(trs[-1]) + 1, nr); trs.append(nr)
+        hs0 = [int(tr.get("h", "370840")) for tr in trs]
         while len(trs) > max(1, rows):
             for j, tc in enumerate(trs[-1].findall("a:tc", NS)):
                 if tc.get("vMerge") == "1":
                     o_ = _v_origin(len(trs) - 1, j)
                     if o_ is not None: _span(o_, "rowSpan", -1)
             tbl.remove(trs.pop())
+        if keep_height is None: keep_height = len(gfs) == 1
+        if keep_height and len(trs) < len(hs0) and sum(hs0[:len(trs)]):
+            kept = sum(hs0[:len(trs)]); k = sum(hs0) / kept; gb = _xfrm(gf); ty = gb[1]; tol = 0.02 * kept
+            for tr, h_ in zip(trs, hs0): tr.set("h", str(int(round(h_ * k))))
+            for e in list(f):
+                b = _xfrm(e)
+                if e is gf or not b or b[1] < ty - tol or b[1] + b[3] > ty + kept + tol: continue
+                if b[2] > 0.9 * gb[2] and b[3] > 0.9 * kept: continue                   # a panel behind the table
+                if e.tag == P + "pic" or e.tag == P + "grpSp" or _text(e).strip():
+                    _set_xfrm(e, b[0], ty + (b[1] + b[3] / 2 - ty) * k - b[3] / 2, b[2], b[3])
+                else:
+                    _set_xfrm(e, b[0], ty + (b[1] - ty) * k, b[2], b[3] * k)
     if cols is not None:
         gcs = grid.findall("a:gridCol", NS); total = sum(int(g.get("w")) for g in gcs)
         while len(gcs) < cols:

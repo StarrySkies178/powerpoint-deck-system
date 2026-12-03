@@ -4,6 +4,7 @@ Previous versions of changed files are in `archive/`.
 
 | Version | Date | What changed | Why | Files touched |
 |---|---|---|---|---|
+| 2.200 | 2026-12-03 | held7 B gap: table_size keeps the table height when rows are removed (parts follow their rows; not for objects with several tables) | H02 B left a blank band where the dropped row was | Generators/objstore.py bench/README.md bench/mimic-held7/H02-persona-cards-case-jaguar-amorepacific/B/ bench/review-mimic-held7/ |
 | 2.199 | 2026-12-03 | held7 B gap: drop(respace) re-lays a row that had one item more than its grid on the other rows' columns | H09 B: respace took the dropped graphic for a grid cell, leaving an empty block | Generators/objstore.py bench/README.md bench/mimic-held7/H09-chart-commentary-atk/B/ bench/review-mimic-held7/ |
 | 2.198 | 2026-12-03 | held7 B gap: table_size(cols=) matches indents row by row, so rows keep their own indents | H02 B: all cells went flush left and bullets lost their hanging indent | Generators/objstore.py bench/README.md |
 | 2.197 | 2026-12-03 | held7 B gap: set_texts keeps spacer paragraphs between text paragraphs (same paragraph count) | H07 B section labels could not be refilled without the band shrinking | Generators/objstore.py bench/README.md |
