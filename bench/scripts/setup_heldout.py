@@ -11,7 +11,7 @@ For each chosen slide it writes bench/mimic-held/<case>/:
   brief.md                          the bench/mimic brief, pointed at this folder, plus the no-work-around rule of this run
 A deck that is a .ppt is converted to .pptx by LibreOffice first, the same conversion the store's objects came from.
 Refuses to run when Verdana, Tahoma or Arial would fall back to a substitute (the picture would break lines differently)."""
-import json, os, random, statistics as st, subprocess, sys
+import json, os, random, re, statistics as st, subprocess, sys
 B = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); ROOT = os.path.dirname(B); sys.path.insert(0, os.path.join(B, "scripts"))
 from bench_score import measure, render_pdf_page, dominant_colours, layout_raw, visual_raw
 from pptx import Presentation
@@ -36,6 +36,16 @@ def deck_files(template):
     pdf = os.path.join(T, stem + ".pdf")
     if not os.path.exists(pdf):
         subprocess.run(["soffice", f"-env:UserInstallation=file://{T}/lo", "--headless", "--convert-to", "pdf", "--outdir", T, pptx], check=True, capture_output=True)
+    if template.lower().endswith(".ppt"):
+        # v2.142: the picture of a .ppt slide comes from the .ppt itself. A .pptx conversion can lose the deck's
+        # embedded charts: LibreOffice 24.2 gives every AT Kearney slide the same four chart parts, so slide 102
+        # drew the pie of 151 and the waterfall of 156. The conversion still gives the measurements and the store.
+        d2 = os.path.join(T, "fromppt"); os.makedirs(d2, exist_ok=True); ppdf = os.path.join(d2, stem + ".pdf")
+        if not os.path.exists(ppdf):
+            subprocess.run(["soffice", f"-env:UserInstallation=file://{T}/lo", "--headless", "--convert-to", "pdf", "--outdir", d2, src], check=True, capture_output=True)
+        pages = lambda f: int(re.search(r"Pages:\s+(\d+)", subprocess.run(["pdfinfo", f], capture_output=True, text=True).stdout).group(1))
+        if pages(ppdf) == len(Presentation(pptx).slides): pdf = ppdf
+        else: print(f"  {template}: the .ppt draws {pages(ppdf)} pages, the conversion has {len(Presentation(pptx).slides)} slides; picture from the conversion")
     return pptx, pdf
 
 def slide_text(pptx, n):

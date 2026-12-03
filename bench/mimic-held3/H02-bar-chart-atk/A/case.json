@@ -6,8 +6,8 @@
  "suite": "held-out",
  "palette": "deck",
  "floor": {
-  "layout": 0.503,
-  "visual": 0.606,
+  "layout": 0.501,
+  "visual": 0.647,
   "others": [
    39,
    178,
@@ -21,6 +21,7 @@
   "deck_colours": [
    "242424",
    "3C3C3C",
+   "3C3C84",
    "545454",
    "6C6C6C",
    "6C843C",
@@ -41,6 +42,7 @@
    "E4CCCC",
    "E4E4CC",
    "E4E4E4",
+   "FC9C54",
    "FCE4E4"
   ]
  },
