@@ -89,12 +89,54 @@ def _keep_font(el, kind, theme_names):
     if tf and not tf.startswith("+") and tf not in theme_names: el.set(DS + "f", tf)
     el.set("typeface", "+mn-" + kind)
 
-def original_fonts(obj):
-    """The fonts the source deck named on the object's runs (ds:f), back in place (v2.111)."""
+_THEMES = {}
+def _src_theme(obj, store_dir):
+    """v2.144 (G6): the theme the object's source slide inherits {"mn-lt", "mj-lt", "tx1", ...}, from
+    Objects/store/themes.json (scripts/build_store_themes.py); {} when unknown."""
+    if not store_dir: return {}
+    p = os.path.join(store_dir, "themes.json")
+    if p not in _THEMES: _THEMES[p] = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+    d = _THEMES[p].get(obj.get("deck") or "")
+    if not d: return {}
+    n = obj.get("slide") or 1
+    return d["themes"][d["slides"][n - 1]] if 0 < n <= len(d["slides"]) else d["themes"][0]
+
+_RPR_BEFORE_LATIN = ("ln", "noFill", "solidFill", "gradFill", "blipFill", "pattFill", "grpFill", "effectLst", "effectDag",
+                     "highlight", "uLnTx", "uLn", "uFillTx", "uFill")
+
+def original_fonts(obj, theme=None):
+    """The fonts the source deck named on the object's runs (ds:f), back in place (v2.111). With theme (v2.144, G6:
+    the source slide's theme, _src_theme), text the source set in its theme font ("+mn-lt", "+mj-lt", or no font
+    named at all) gets that font's name, so a copy does not take the target deck's theme font."""
     obj = copy.deepcopy(obj); f = _frag(obj)
     for e in f.iter(A + "latin", A + "ea", A + "cs"):
         if e.get(DS + "f"): e.set("typeface", e.get(DS + "f"))
+        elif theme and e.tag == A + "latin" and e.get("typeface") in ("+mn-lt", "+mj-lt") and theme.get(e.get("typeface")[1:]):
+            e.set("typeface", theme[e.get("typeface")[1:]])
+    if theme and theme.get("mn-lt"):
+        for rp in list(f.iter(A + "rPr", A + "defRPr", A + "endParaRPr")):
+            if rp.find("a:latin", NS) is None:
+                lat = etree.Element(A + "latin"); lat.set("typeface", theme["mn-lt"])
+                kids = [c for c in rp if etree.QName(c).localname in _RPR_BEFORE_LATIN]
+                (kids[-1].addnext(lat) if kids else rp.insert(0, lat))
     return _store(obj, f)
+
+_FILLS = ("noFill", "solidFill", "gradFill", "blipFill", "pattFill", "grpFill")
+def _text_colour_tx1(f, hx):
+    """v2.144 (G6): text that names no colour inherits tx1 of the deck it lands in; give it the source's tx1."""
+    for sp in f.iter(P + "sp"):
+        tb = sp.find("p:txBody", NS)
+        if tb is None: continue
+        fr = sp.find("p:style/a:fontRef", NS)
+        if fr is not None and len(fr): continue                      # the shape's style gives its text a colour
+        if any(c is not None for c in (d.find("a:" + x, NS) for d in tb.iter(A + "defRPr") for x in _FILLS)): continue
+        for r in tb.iter(A + "r"):
+            rp = r.find("a:rPr", NS)
+            if rp is None: rp = etree.Element(A + "rPr"); r.insert(0, rp)
+            if any(rp.find("a:" + x, NS) is not None for x in _FILLS): continue
+            sf = etree.Element(A + "solidFill"); etree.SubElement(sf, A + "srgbClr", val=hx)
+            ln = rp.find("a:ln", NS)
+            (ln.addnext(sf) if ln is not None else rp.insert(0, sf))
 
 def _theme_colors(z, slide_name):
     """Resolve the slide's theme (slide -> layout -> master -> theme) to {slot: hex} incl. clrMap aliases."""
@@ -489,9 +531,10 @@ def _store(obj, frag):
     return obj
 
 # ------------------------------------------------------------------ OPERATIONS
-def original_colours(obj):
+def original_colours(obj, theme=None):
     """Put back the colours the object had in its source slide (needs role_src, saved since 2026-11-23).
-    Use when the user names that exact reference slide; otherwise objects follow the deck theme."""
+    Use when the user names that exact reference slide; otherwise objects follow the deck theme.
+    theme (v2.144, G6): the source slide's theme; text that names no colour gets the source's tx1."""
     src = obj.get("role_src") or {}
     obj = copy.deepcopy(obj)
     def fix(tree):   # each colour's own original (kept per colour since v2.85), else the slot's most used original
@@ -500,6 +543,7 @@ def original_colours(obj):
             if hx: c.tag = A + "srgbClr"; c.set("val", hx)
             c.attrib.pop(DS + "c", None)
     f = _frag(obj); fix(f)
+    if theme and theme.get("tx1"): _text_colour_tx1(f, theme["tx1"])
     for k, part in obj.get("charts", {}).items():
         ct = etree.fromstring(part["xml"].encode("utf-8")); fix(ct); part["xml"] = etree.tostring(ct, encoding="unicode")
     return _store(obj, f)
@@ -1737,8 +1781,8 @@ def place(pptx_path, slide_no, obj, box_in, store_dir, keep_aspect=True, align="
     ax = bx + (bw - tw) / 2 if align == "center" else bx
     ay = by + (bh - th) / 2
     if texts is not None: obj = set_texts(obj, texts)
-    if colours == "original": obj = original_colours(obj)
-    if fonts == "original": obj = original_fonts(obj)    # v2.111: the source deck's own fonts, for a copy
+    if colours == "original": obj = original_colours(obj, _src_theme(obj, store_dir))   # v2.144: + source tx1
+    if fonts == "original": obj = original_fonts(obj, _src_theme(obj, store_dir))    # v2.111; v2.144: + theme font
     frag = _strip_ds(_frag(obj))
     k = s if keep_aspect else min(rx, ry)
     warnings = []

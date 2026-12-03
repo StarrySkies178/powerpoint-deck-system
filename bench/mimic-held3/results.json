@@ -29,17 +29,19 @@
   "handover_B": [],
   "layout_raw": 0.8745,
   "floor": 0.734,
-  "std": "11/11"
+  "std": "10/11"
  },
  "H04-timeline-case24-basil": {
   "original_from": "LibreOffice render, real fonts",
   "A": "built",
-  "handover_A": [],
+  "handover_A": [
+   "(h?) 91 run(s) in Calibri where the original has Arial, e.g. 'Strategy Recommendation' (a note: does not fail the check)"
+  ],
   "B": "built",
   "handover_B": [],
-  "layout_raw": 0.975,
+  "layout_raw": 0.9412,
   "floor": 0.631,
-  "std": "11/11"
+  "std": "10/11"
  },
  "H05-text-columns-case21-truenorth": {
   "original_from": "LibreOffice render, real fonts",
