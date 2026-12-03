@@ -26,8 +26,15 @@ rows = [("Track record", "Net TVPI* above 2.0x across the last two funds"),
         ("Team stability", "Same three lead partners for at least eight years"),
         ("Strategy fit", "Early-stage focus, 60% of capital in Series A"),
         ("Terms", "Management fee at or below 2.0%, carry at 20%")]
-# slot reading order per row: the description box (top edge higher) before the chevron label
-texts = ["Criterion", "Threshold"] + [t for r in rows for t in (r[1], r[0])]   # v2.141: the two column headers are slots now (left, right)
+# v2.147: rows keep their size after extend (G4), so a row's parts can share a top edge and the reading order inside a
+# row is no longer fixed: each text goes to its box by position (objstore.slot_boxes); headers are the top slots
+sb = dict(o.slot_boxes(ob)); top = min(b[1] for b in sb.values())
+heads = sorted([i for i, b in sb.items() if b[1] <= top + 0.05], key=lambda i: sb[i][0])
+body = [i for i in sb if i not in heads]; mid = sum(sb[i][0] for i in body) / len(body)
+left = sorted([i for i in body if sb[i][0] < mid], key=lambda i: sb[i][1]); right = sorted([i for i in body if sb[i][0] >= mid], key=lambda i: sb[i][1])
+texts = [""] * len(sb)
+for i, t in zip(heads, ("Criterion", "Threshold")): texts[i] = t
+for (l, r_), (lab, desc) in zip(zip(left, right), rows): texts[l] = lab; texts[r_] = desc
 x, y, w, h = [v / EMU for v in ob["bbox"]]
 o.place(deck, 1, ob, (x, y, w, h), STORE, texts=texts, colours="original", fonts="original", layer="top")
 print("ok")

@@ -1140,8 +1140,19 @@ def _extend(obj, n, indices=None, strict=True):
         gap = ((end - start) - len(order) * size) / max(1, len(order) - 1); gap0 = gap
         new_size = min(size, ((end - start) - (n - 1) * gap) / n)
         pictured = any(e.tag == P + "pic" or e.find(".//a:blip", NS) is not None for i in order for e in members[i])
+        # v2.147 (G4): a row of drawn parts (a chevron beside its box, mono 27) is one repeat: each item carries a second
+        # outlined or filled shape about its size along the flow. Such rows keep their size; the gaps widen
+        def _drawn(e):
+            sp = e.find("p:spPr", NS)
+            if sp is None or e.tag != P + "sp": return False
+            if _filled(e): return True
+            ln = sp.find("a:ln", NS)
+            if ln is not None: return ln.find("a:noFill", NS) is None
+            lr = e.find("p:style/a:lnRef", NS); return lr is not None and lr.get("idx", "0") != "0"
+        rowlike = all(any(m_ and _drawn(e) and _xfrm(e) and 0.6 <= size_of(_xfrm(e)) / max(size, 1) <= 1.6
+                          for m_, e in enumerate(members[i])) for i in order)
         if n < len(order) and n >= 2:   # v2.105: fewer items spread over the same span instead of keeping the old pitch
-            if pictured: gap = ((end - start) - n * size) / (n - 1)               # pictures keep their size; the gaps widen
+            if pictured or rowlike: gap = ((end - start) - n * size) / (n - 1)    # pictures (rows: v2.147) keep their size; the gaps widen
             else: new_size = ((end - start) - (n - 1) * gap) / n                    # shapes grow along the flow; the gaps stay
         elif n > len(order) and n >= 2 and ((end - start) - n * size) / (n - 1) >= 0.25 * size:
             new_size = size; gap = ((end - start) - n * size) / (n - 1)            # small items with wide gaps: the gaps give way
@@ -1462,6 +1473,26 @@ def _reading_pos(tb):
         bb = [int(o.get("x")) + (bb[0] - int(co.get("x"))) * sx, int(o.get("y")) + (bb[1] - int(co.get("y"))) * sy, bb[2] * sx, bb[3] * sy]
         par = par.getparent()
     return (round(bb[1] / 200000), bb[0])
+
+def slot_boxes(obj):
+    """v2.147: [(i, (x, y, w, h) in inches)] of the slots in the order set_texts fills them, so a build can hand
+    each text to the right box (rows whose parts share a top edge read left to right, others top to bottom)."""
+    marks = [f"\u2063{i}\u2063" for i in range(400)]
+    f = _frag(set_texts(obj, marks)); out = []
+    for tb in f.iter(P + "txBody"):
+        t = "".join(x.text or "" for x in tb.iter(A + "t"))
+        m = re.search("\u2063(\\d+)\u2063", t)
+        if not m: continue
+        el = tb.getparent(); bb = _xfrm(el) or [0, 0, 0, 0]; par = el.getparent()
+        while par is not None and etree.QName(par).localname == "grpSp":
+            xf = par.find("p:grpSpPr/a:xfrm", NS)
+            if xf is None: break
+            o_, e_, co, ce = (xf.find("a:" + k, NS) for k in ("off", "ext", "chOff", "chExt"))
+            sx = int(e_.get("cx")) / max(1, int(ce.get("cx"))); sy = int(e_.get("cy")) / max(1, int(ce.get("cy")))
+            bb = [int(o_.get("x")) + (bb[0] - int(co.get("x"))) * sx, int(o_.get("y")) + (bb[1] - int(co.get("y"))) * sy, bb[2] * sx, bb[3] * sy]
+            par = par.getparent()
+        out.append((int(m.group(1)), tuple(round(v / EMU, 3) for v in bb)))
+    return sorted(out)
 
 def fixed_texts(obj):
     """[(index, text)] of the text set_texts(fixed=...) can reach beyond the slots (v2.102)."""
