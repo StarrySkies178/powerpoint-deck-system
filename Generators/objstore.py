@@ -1512,6 +1512,13 @@ def _extend(obj, n, indices=None, strict=True):
                         else: _set_xfrm(e, b[0] + off_[0], shape_start + off_[1], eb[2] * k, eb[3] * k)
                     elif horiz: _set_xfrm(e, shape_start + (eb[0] - b[0]) * k, eb[1], eb[2] * k, eb[3])
                     else: _set_xfrm(e, eb[0], shape_start + (eb[1] - b[1]) * k, eb[2], eb[3] * k)
+                elif k != 1 and key(eb) >= key(b) - 0.15 * size and key(eb) + size_of(eb) <= key(b) + 1.15 * size and (
+                        e.tag == P + "cxnSp" or size_of(eb) >= 0.5 * size):
+                    # v2.178 (B3): a part lying along the item's own span (the bracket under and beside a column, its
+                    # detail box) narrows with it instead of keeping its width as a label does (RB 8, variation 4)
+                    nk = shape_start + (key(eb) - key(b)) * k
+                    if horiz: _set_xfrm(e, nk, eb[1], eb[2] * k, eb[3])
+                    else: _set_xfrm(e, eb[0], nk, eb[2], eb[3] * k)
                 elif e.tag == P + "cxnSp": move([e], (shape_start - key(b)) if horiz else 0, 0 if horiz else (shape_start - key(b)))
                 else:                                                  # its labels: keep their size unless wider than a slot
                     off = key(eb) + size_of(eb) / 2 - key(b)                  # label centre relative to its shape
