@@ -2133,7 +2133,17 @@ def place(pptx_path, slide_no, obj, box_in, store_dir, keep_aspect=True, align="
             if not sg: continue
             sub = etree.Element(P + "spTree")
             for e in sg: sub.append(e)
-            roots.append(_group(sub, X, Y, W, H, (ax, ay), (tw, th)))
+            if not keep_aspect and any(e.tag == P + "cxnSp" for e in sub.iter(P + "cxnSp")):
+                # v2.166 (G15): stretched unevenly, connectors drawn through a scaling group are re-routed by
+                # LibreOffice through the boxes they join; the stretch is written into each part instead, so every
+                # connector's ends sit on its shapes at their new size
+                kx_, ky_ = (tw / W if W else 1), (th / H if H else 1)
+                for e in sub:
+                    b_ = _xfrm(e)
+                    if b_: _set_xfrm(e, ax + (b_[0] - X) * kx_, ay + (b_[1] - Y) * ky_, b_[2] * kx_, b_[3] * ky_)
+                roots.append(_group(sub, ax, ay, tw, th, (ax, ay), (tw, th)))
+            else:
+                roots.append(_group(sub, X, Y, W, H, (ax, ay), (tw, th)))
         else: roots.append(sg)
     g = roots[0] if roots and roots[0].tag == P + "grpSp" else None
     z = zipfile.ZipFile(pptx_path); files = {n: z.read(n) for n in z.namelist()}; z.close()
