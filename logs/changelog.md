@@ -4,6 +4,7 @@ Previous versions of changed files are in `archive/`.
 
 | Version | Date | What changed | Why | Files touched |
 |---|---|---|---|---|
+| 2.187 | 2026-12-03 | C12 (v2.187): the short-label no-wrap rule leaves boxes the source drew on two lines | held6 H02: labels ran into each other at scale 1 | Generators/objstore.py, bench/README.md, held6 H02 A, H09 A and pictures |
 | 2.186 | 2026-12-03 | C10 (v2.186): L.start measures a profile from the source slide when the deck has none | held6 H08 page size, H02 title | bench/lib/bench_lib.js, bench/README.md, rebuilt held3 H03/H04, held5 H09, held6 H01/H02/H07/H08 and pictures |
 | 2.185 | 2026-12-03 | Sixth held-out set (seed 20261206): built, judged (v3 first), my look: copies 6/10, changed 4/10 | planner's request: carry on to a sixth held-out set | bench/scripts/pick_heldout.py, bench/mimic-held6/, bench/review-mimic-held6/, bench/review-mimic-held6-b/, bench/judge-compare/predictions-mimic-held6*.csv, bench/README.md, logs/proposals.md |
 | 2.184 | 2026-12-03 | C9 (v2.184): extract keeps body placeholders with text as plain shapes; EY re-extracted | held5 H10: EY 94 row-1 box missing from the store | Generators/objstore.py, Objects/store/ey.jsonl.gz, Objects/store/index.json, bench/README.md, held5 H10 A and pictures |

@@ -2392,6 +2392,27 @@ def _layer_index(tree, kids, layer, box):
         if min(x + w, bx + bw) - max(x, bx) > 0 and min(y + h, by + bh) - max(y, by) > 0: return list(tree).index(c)
     return None
 
+def _drawn_lines(el):
+    """v2.187 (C12): a box whose source drew its short text on two or more lines: its height holds at least two
+    lines of its largest text (1.2 em each, insets off), or its text is at least 1.3 times its width, while the
+    text has more than one word, so the wrap was the source's own ("Industry / average" under a bar), not a font
+    fitting a one-line label. The short-label no-wrap rule leaves such a box wrapping."""
+    bb = _xfrm(el); bp = el.find("p:txBody/a:bodyPr", NS)
+    if not bb or bp is None or len(_text(el).split()) < 2: return False
+    if bp.get("vert") not in (None, "horz"): return False
+    paras = [p_ for p_ in el.findall("p:txBody/a:p", NS) if _para_text(p_).strip()]
+    if len(paras) != 1: return False                   # several paragraphs: their own lines, not a wrap
+    szs = [int(r.get("sz")) for r in el.iter(A + "rPr", A + "endParaRPr") if r.get("sz")]
+    if not szs:
+        d = el.find("p:txBody/a:lstStyle/a:lvl1pPr/a:defRPr", NS)
+        szs = [int(d.get("sz"))] if d is not None and d.get("sz") else [1800]
+    line = max(szs) / 100 * 12700 * 1.2
+    h = bb[3] - int(bp.get("tIns", 45720)) - int(bp.get("bIns", 45720))
+    if h >= 1.75 * line: return True
+    # or far too narrow for it on one line (Arial about 0.52 em a character): the source wrapped it too
+    w = bb[2] - int(bp.get("lIns", 91440)) - int(bp.get("rIns", 91440))
+    return bp.get("wrap") != "none" and w > 0 and len(_text(el).strip()) * 0.52 * max(szs) / 100 * 12700 >= 1.3 * w
+
 def place(pptx_path, slide_no, obj, box_in, store_dir, keep_aspect=True, align="center", scale_text=True, out_path=None, texts=None, move_labels=True, colours="theme", layer="auto", fonts="theme"):
     """Insert obj into slide `slide_no` (1-based) of a .pptx, fitted into box_in=(x,y,w,h) inches.
     Vector scaling via a group; text sizes scaled with it (min 8 pt); media copied and linked.
@@ -2451,7 +2472,7 @@ def place(pptx_path, slide_no, obj, box_in, store_dir, keep_aspect=True, align="
         # Chinese is not taken for a short label (RB 400's pillar texts ran on one line into the next pillar)
         t_ = _text(el); n_cjk = len(re.findall(r"[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af\uff00-\uffef]", t_))
         words = len(re.sub(r"[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af\uff00-\uffef]", " ", t_).split()) + n_cjk
-        if not _filled(el) and ((words <= 3 if n_cjk else len(t_.split()) <= 3) or _one_line(el)):
+        if not _filled(el) and ((words <= 3 if n_cjk else len(t_.split()) <= 3) or _one_line(el)) and not _drawn_lines(el):
             bp = el.find("p:txBody/a:bodyPr", NS)
             if bp is not None: bp.set("wrap", "none")
     for bp in frag.iter(A + "bodyPr"):        # a box that must not wrap must not resize either: LibreOffice 26 wraps a
