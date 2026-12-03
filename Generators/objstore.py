@@ -559,6 +559,51 @@ def recolour(obj, mapping):
         else: c.set("val", v)
     return _store(obj, f)
 
+def drop(obj, indices):
+    """v2.146 (G2): the object without its top-level parts `indices` (numbered as elements(obj) lists them): a
+    picture fragment over a native chart, a chart's dashed connectors, picture charts whose numbers cannot change.
+    The rest keeps its place; the box is re-measured, so place the result at its own bbox to keep scale 1."""
+    obj = ungroup(obj); f = _frag(obj); kids = list(f)
+    bad = [i for i in indices if not 0 <= i < len(kids)]
+    if bad: raise ValueError(f"{obj.get('id')}: no part {bad}; it has {len(kids)} (see elements())")
+    if len(set(indices)) >= len(kids): raise ValueError(f"{obj.get('id')}: dropping every part leaves nothing")
+    for i in sorted(set(indices)): f.remove(kids[i])
+    obj["id"] += ".drop" + "-".join(str(i) for i in sorted(set(indices)))
+    x = etree.tostring(f, encoding="unicode")
+    obj["charts"] = {k: v for k, v in (obj.get("charts") or {}).items() if "CHART:" + k in x}
+    return _used_media(_store(obj, f))
+
+def swap(obj, i, other):
+    """v2.146 (G2): the object with its top-level part i (usually a picture: a chart or diagram kept as an image)
+    replaced by the object `other` (its vectorised version, e.g. case22-beaninnovator-007v3 for part 18 of 007),
+    fitted into that part's box. Text in `other` is scaled with it; pictures and native charts come along."""
+    obj = ungroup(obj); f = _frag(obj); kids = list(f)
+    if not 0 <= i < len(kids): raise ValueError(f"{obj.get('id')}: no part {i}; it has {len(kids)}")
+    bb = _xfrm(kids[i])
+    if not bb: raise ValueError(f"{obj.get('id')}: part {i} has no box")
+    other = copy.deepcopy(other); of = _frag(other); X, Y, W, H = other["bbox"]
+    osrc = other.get("role_src") or {}
+    for c in of.iter(A + "schemeClr"):                          # its own original colours travel with its shapes
+        if not c.get(DS + "c") and osrc.get(c.get("val")): c.set(DS + "c", osrc[c.get("val")])
+    charts = dict(obj.get("charts") or {}); x = etree.tostring(of, encoding="unicode")
+    for k, part in (other.get("charts") or {}).items():          # a chart name already used here gets a new one
+        k2 = k
+        while k2 in charts: k2 += "s"
+        if k2 != k: x = x.replace("CHART:" + k + '"', "CHART:" + k2 + '"')
+        charts[k2] = part
+    of = etree.fromstring(x)
+    k = min(bb[2] / W if W else 1, bb[3] / H if H else 1)
+    if abs(k - 1) > 0.005:                                       # a group scales shapes, not type sizes
+        for rp in of.iter(A + "rPr", A + "defRPr", A + "endParaRPr"):
+            if rp.get("sz"): rp.set("sz", str(max(100, int(round(int(rp.get("sz")) * k / 50.0)) * 50)))
+    g = _group(of, X, Y, W, H, (bb[0], bb[1]), (bb[2], bb[3]))
+    kids[i].addprevious(g); f.remove(kids[i])
+    obj["charts"] = charts
+    obj["media"] = sorted(set(obj.get("media") or []) | set(other.get("media") or []))
+    if other.get("media_src"): obj["media_src"] = dict(other["media_src"], **(obj.get("media_src") or {}))
+    obj["id"] += f".swap{i}-{other.get('id')}"
+    return _used_media(_store(obj, f))
+
 def element(obj, i):
     """Lift top-level shape i out of an object."""
     obj = ungroup(obj); f = _frag(obj)

@@ -4,6 +4,7 @@ Previous versions of changed files are in `archive/`.
 
 | Version | Date | What changed | Why | Files touched |
 |---|---|---|---|---|
+| 2.146 | 2026-12-03 | G2: new objstore.drop(obj, indices) and objstore.swap(obj, i, other) (a picture part replaced by its vectorised object) | held3 H01-H04: no way to remove one part or swap a picture part | Generators/objstore.py, archive/objstore_before-fixG2_2026-12-03.py, bench/README.md |
 | 2.145 | 2026-12-03 | G8: set_chart_data raises NeedsGenerator on an object with no native chart (was StopIteration), ValueError for an unknown chart name | held3 H02 builder hit StopIteration | Generators/objstore.py, archive/objstore_before-fixG8_2026-12-03.py, bench/README.md |
 | 2.144 | 2026-12-03 | G6: place(fonts/colours='original') give a copy the source slide's theme font and tx1 (new Objects/store/themes.json, scripts/build_store_themes.py) | held3 H09: Calibri text and black text fell to house Arial and dark grey | Generators/objstore.py, Objects/store/themes.json, scripts/build_store_themes.py, archive/objstore_before-fixG6_2026-12-03.py, bench/README.md, held1-3 changed candidates and review pictures, held3 H09 build.js |
 | 2.143 | 2026-12-03 | G7: a frame object keeps the slide box after set_texts and other edits (element pieces still re-measured) | held3 H04, H05, H08, H10: refilled frames placed at (0,0,W,H) stretched | Generators/objstore.py, archive/objstore_before-fixG7_2026-12-03.py, bench/README.md, bench/mimic-held3/H09 B candidate, bench/review-mimic-held3*/H09 |
