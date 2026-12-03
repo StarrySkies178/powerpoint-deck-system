@@ -954,6 +954,41 @@ def set_bar_values(obj, bars, values, old_values=None, labels=None):
             break
     return _store(obj, f)
 
+def set_columns(obj, lines, labels, n):
+    """v2.209 (held8 B gap, H04): a grid of evenly spaced columns drawn as divider lines with a label in each column
+    (Roland Berger 252's 15 week columns), re-divided into n columns over the same span. lines: top-level part
+    indices of the vertical dividers; labels: indices of the column labels, one more than the lines (numbered as
+    elements(obj) lists them). The span runs one mean pitch beyond the first and last divider. Dividers and labels
+    are reused; more columns copy the last divider and label (labels emptied of text), fewer drop the last ones. Each
+    label keeps its offset from its column's left edge and is narrowed to fit a narrower column. Parts spanning the
+    grid (its frame, the header arrow, a rule) are left as they are. Fill the labels afterwards with set_texts."""
+    obj = ungroup(obj); f = _frag(obj); kids = list(f)
+    if len(labels) != len(lines) + 1: raise ValueError("one label more than dividers")
+    if n < 1: raise ValueError("n >= 1")
+    L = sorted((kids[i] for i in lines), key=lambda e: _xfrm(e)[0]); T = sorted((kids[i] for i in labels), key=lambda e: _xfrm(e)[0])
+    xs = [_xfrm(e)[0] for e in L]
+    pitch = (xs[-1] - xs[0]) / max(1, len(xs) - 1) if len(xs) > 1 else _xfrm(T[1])[0] - _xfrm(T[0])[0]
+    x0, x1 = xs[0] - pitch, xs[-1] + pitch; p = (x1 - x0) / n
+    off = _xfrm(T[0])[0] - x0; wl = max(_xfrm(t)[2] for t in T)
+    ids = [int(c.get("id")) for c in f.iter(P + "cNvPr") if (c.get("id") or "").isdigit()]; nid = max(ids + [1000]) + 1
+    def copy_of(e, empty=False):
+        nonlocal nid
+        c = copy.deepcopy(e); cn = c.find(".//p:cNvPr", NS)
+        if cn is not None: cn.set("id", str(nid)); nid += 1
+        if empty:
+            for t in c.iter(A + "t"): t.text = ""
+        e.addnext(c); return c
+    while len(L) < n - 1: L.append(copy_of(L[-1]))
+    while len(T) < n: T.append(copy_of(T[-1], empty=True))
+    for e in L[n - 1:]: f.remove(e) if e.getparent() is f else e.getparent().remove(e)
+    for e in T[n:]: f.remove(e) if e.getparent() is f else e.getparent().remove(e)
+    L, T = L[:n - 1], T[:n]
+    for i, e in enumerate(L):
+        b = _xfrm(e); _set_xfrm(e, x0 + (i + 1) * p, b[1], b[2], b[3])
+    for i, e in enumerate(T):
+        b = _xfrm(e); w = min(b[2], max(0, p - off - 0.05 * p)); _set_xfrm(e, x0 + i * p + min(off, 0.2 * p), b[1], w if p < wl + off else b[2], b[3])
+    return _store(obj, f)
+
 def swap(obj, i, other):
     """v2.146 (G2): the object with its top-level part i (usually a picture: a chart or diagram kept as an image)
     replaced by the object `other` (its vectorised version, e.g. case22-beaninnovator-007v3 for part 18 of 007),
