@@ -755,13 +755,15 @@ def drop(obj, indices, respace=False):
     if len(set(indices)) >= len(kids): raise ValueError(f"{obj.get('id')}: dropping every part leaves nothing")
     dbb = [_xfrm(kids[i]) for i in set(indices) if _xfrm(kids[i])]
     for i in sorted(set(indices)): f.remove(kids[i])
-    if respace and dbb: _respace(f, dbb)
+    if respace and dbb:
+        big = max((kids[i] for i in set(indices) if _xfrm(kids[i])), key=lambda e: _xfrm(e)[2] * _xfrm(e)[3])
+        _respace(f, dbb, big.tag, _xfrm(big))
     obj["id"] += ".drop" + "-".join(str(i) for i in sorted(set(indices)))
     x = etree.tostring(f, encoding="unicode")
     obj["charts"] = {k: v for k, v in (obj.get("charts") or {}).items() if "CHART:" + k in x}
     return _used_media(_store(obj, f))
 
-def _respace(f, dbb):
+def _respace(f, dbb, big_tag=None, big_bb=None):
     """v2.165 (G12); v2.177 (B2): close up a list after one item was dropped.
     - The item is the largest cluster of dropped boxes (a far-off marker dropped with it does not count).
     - The list's direction is where the item has siblings (parts about its size, beside it across the flow and apart
@@ -798,6 +800,13 @@ def _respace(f, dbb):
             if 0.4 * dsz <= b[k1] <= 2.5 * dsz and 0.4 * (hi - lo) <= b[c1] <= 2.5 * (hi - lo): out.append(e)
         return out
     sv, sh = siblings(True), siblings(False)
+    if sv and sh and big_tag is not None:
+        # v2.192 (B-b): only siblings like the dropped item (same kind of part, about its size both ways) make a
+        # grid: RB 420's three panels beside one bigger left box are a column, not a grid
+        like = lambda e: e.tag == big_tag and all(0.6 <= _xfrm(e)[j] / max(big_bb[j], 1) <= 1.6 for j in (2, 3))
+        lv, lh = [e for e in sv if like(e)], [e for e in sh if like(e)]
+        if lv and not lh: sh = []
+        elif lh and not lv: sv = []
     if sv and sh: return                                                       # a cell of a grid
     if not sv and not sh: return
     vert = bool(sv)
@@ -808,6 +817,7 @@ def _respace(f, dbb):
     for e in f:
         b = _xfrm(e)
         if not b: continue
+        if e.tag == P + "cxnSp": continue                 # v2.192 (B-b): connectors are re-tied below, not list items
         ov = min(b[c0] + b[c1], hi) - max(b[c0], lo)
         if ov <= 0.5 * max(1, min(b[c1], hi - lo)): continue                       # not beside the dropped item
         if b[k0] <= d0 + 0.02 * dsz and b[k0] + b[k1] >= d1 - 0.02 * dsz: continue    # a panel around it: stays
@@ -830,10 +840,29 @@ def _respace(f, dbb):
     tol = 0.02 * dsz
     odd = [r for r in rows if r[1] - r[0] > 2.5 * dsz and not (r[0] <= span0 + tol and r[1] >= span1 - tol)]
     shift = 0 if odd else freed / 2
+    moved = []                                            # (old box, delta along the flow)
     for r in items:
         dlt = shift - (pitch if r in after else 0)
         for e in r[2]:
-            b = _xfrm(e); nb = list(b); nb[k0] = b[k0] + dlt; _set_xfrm(e, *nb)
+            b = _xfrm(e); nb = list(b); nb[k0] = b[k0] + dlt; _set_xfrm(e, *nb); moved.append((b, dlt))
+    # v2.192 (B-b): a connector with an end on a moved item keeps that end on it (RB 420's fork to its panels)
+    tol = 0.02 * dsz
+    for e in f:
+        if e.tag != P + "cxnSp": continue
+        b = _xfrm(e); xf = e.find("p:spPr/a:xfrm", NS)
+        if not b or xf is None: continue
+        fh, fv = xf.get("flipH") == "1", xf.get("flipV") == "1"
+        ends = [[b[0] + (b[2] if fh else 0), b[1] + (b[3] if fv else 0)], [b[0] + (0 if fh else b[2]), b[1] + (0 if fv else b[3])]]
+        hit = False
+        for pt in ends:
+            for ob_, dlt in moved:
+                if dlt and ob_[0] - tol <= pt[0] <= ob_[0] + ob_[2] + tol and ob_[1] - tol <= pt[1] <= ob_[1] + ob_[3] + tol:
+                    pt[0 if k0 == 0 else 1] += dlt; hit = True; break
+        if not hit: continue
+        (sx, sy), (ex, ey) = ends
+        xf.set("flipH", "1") if ex < sx else xf.attrib.pop("flipH", None)
+        xf.set("flipV", "1") if ey < sy else xf.attrib.pop("flipV", None)
+        _set_xfrm(e, min(sx, ex), min(sy, ey), abs(ex - sx), abs(ey - sy))
 
 def swap(obj, i, other):
     """v2.146 (G2): the object with its top-level part i (usually a picture: a chart or diagram kept as an image)
@@ -1026,7 +1055,7 @@ def _fresh_ids(f, placed, g):
         for cx in e.iter(A + "stCxn", A + "endCxn"):
             if cx.get("id") in remap: cx.set("id", remap[cx.get("id")])
 
-def _units(f, idx):
+def _units(f, idx, columns=False):
     """Attach each repeated shape's label (text-only boxes inside or nearest to it) so they move together."""
     kids = list(f); reps = [kids[i] for i in idx]
     texts = [i for i, el in enumerate(kids) if i not in idx and not _filled(el) and _text(el) and _xfrm(el)]
@@ -1053,6 +1082,26 @@ def _units(f, idx):
         same = offs and all(abs(o[0] - offs[0][0]) <= tol and abs(o[1] - offs[0][1]) <= tol for o in offs)
         if paired and (len(paired) == len([i for i in idx if not unit[i]])) and same:
             for i, t in paired.items(): unit[i].append(t)
+    # v2.192 (B-c), extend(columns=True): repeats in one row (or column): the parts standing in a repeat's column (a
+    # milestone's number, rotated label, pointer and icon above and below its dot, Deloitte 199; a text column's rule
+    # and bullets) move with it, so a milestone is one unit; parts wider than the pitch (the track, the callouts, a
+    # heading) stay. Opt-in: builds that refill parts by number after extend keep their numbering
+    if columns and len(idx) >= 2:
+        cs_ = sorted((cen(_xfrm(kids[i])), i) for i in idx)
+        xs = [c[0][0] for c in cs_]; ys = [c[0][1] for c in cs_]
+        horiz = (max(xs) - min(xs)) >= (max(ys) - min(ys)); a, w_ = (0, 2) if horiz else (1, 3)
+        pos = sorted((cen(_xfrm(kids[i]))[a], i) for i in idx)
+        pitch = (pos[-1][0] - pos[0][0]) / (len(pos) - 1)
+        if pitch > 0:
+            taken = {t for v in unit.values() for t in v} | set(idx)
+            for j, el in enumerate(kids):
+                if j in taken or not _xfrm(el): continue
+                b = _xfrm(el); c = cen(b)[a]
+                inside = [i for i in idx if _xfrm(kids[i])[a] - 0.1 * _xfrm(kids[i])[w_] <= b[a] and
+                          b[a] + b[w_] <= _xfrm(kids[i])[a] + 1.1 * _xfrm(kids[i])[w_]]   # within a repeat's own width
+                near = [i for p_, i in pos if abs(c - p_) <= 0.35 * pitch] if b[w_] <= 0.9 * pitch else []
+                hit = inside if len(inside) == 1 else near
+                if len(hit) == 1: unit[hit[0]].append(j)
     return unit
 
 class NeedsGenerator(ValueError):
@@ -1174,9 +1223,10 @@ def _is_arc_segment(el, cx, cy, R, n):
     if abs(math.cos(axis - radial)) > 0.6: return False
     return ang_span >= 0.75 * (360 / n) and (max(rads) - min(rads)) <= 0.72 * R and min(rads) > 0.25 * R
 
-def _gate_linear(bbs, order, horiz):
-    """Regular row/column: aligned on the cross axis, even pitch, no overlaps."""
-    if len(order) < 3: return False
+def _gate_linear(bbs, order, horiz, two_ok=False):
+    """Regular row/column: aligned on the cross axis, even pitch, no overlaps. v2.192 (B-d): two items given by
+    the caller (indices=) are a row too (McKinsey 173's two columns), when aligned and of one size."""
+    if len(order) < (2 if two_ok else 3): return False
     c = [((b[0] + b[2] / 2), (b[1] + b[3] / 2)) for b in (bbs[i] for i in order)]
     cross = [p[1] if horiz else p[0] for p in c]; size_cross = max((bbs[i][3] if horiz else bbs[i][2]) for i in order)
     if max(cross) - min(cross) > 0.2 * size_cross: return False                     # not aligned (diagonal, scattered)
@@ -1202,15 +1252,17 @@ def _is_ring_geom(el):
         return len(paths) >= 2 or len(el.findall(".//a:pathLst//a:arcTo", NS)) >= 2
     return False
 
-def extend(obj, n, indices=None, strict=True):
+def extend(obj, n, indices=None, strict=True, columns=False):
     """Change the count in place when the layout is regular; otherwise raise NeedsGenerator(pattern).
-    A territory map (pattern "map", v2.135) can lose items: see _extend_map."""
+    A territory map (pattern "map", v2.135) can lose items: see _extend_map.
+    columns=True (v2.192): each repeat takes every small part standing in its column with it (a timeline's
+    milestone: dot, pointer, icon, number and label move as one unit, Deloitte 199)."""
     if obj.get("pattern") == "map": return _extend_map(obj, n, indices)
     if indices and len(indices) >= 2:          # v2.148 (G5): one arc of a cycle, drawn as segments on an ellipse
         r = _extend_arc(obj, n, indices)
         if r is not None: return r
     try:
-        return _extend(obj, n, indices, strict)
+        return _extend(obj, n, indices, strict, columns)
     except NeedsGenerator:
         raise
     except ValueError as e:
@@ -1414,7 +1466,7 @@ def _extend_map(obj, n, indices=None):
     obj["id"] += f".x{n}"; obj["extend_mode"] = "map-merged"
     return _store(obj, f)
 
-def _extend(obj, n, indices=None, strict=True):
+def _extend(obj, n, indices=None, strict=True, columns=False):
     """Change how many times the object's repeated element appears (e.g. 4 arrows -> 5).
     Each repeat moves together with its label. LINE layouts are re-spaced over the same span
     (elements shrink if they would overlap); CIRCLE layouts are re-spaced at 360/n with each copy
@@ -1443,7 +1495,7 @@ def _extend(obj, n, indices=None, strict=True):
     if not idx:
         raise ValueError("NOT REPEATABLE: this object has no repeated part (a single drawing). "
                          "Use a generator for the pattern, or pass indices=[...] (see elements())")
-    unit = _units(f, idx) if mode == "shapes" else _label_units(f, idx, extra)
+    unit = _units(f, idx, columns) if mode == "shapes" else _label_units(f, idx, extra)
     if not circular_hint(f, idx): unit = _lane_units(f, idx, unit)
     # v2.113: a connector that ends on a repeat (an org-chart line into a box) belongs to that repeat: it is copied,
     # moved and removed with it, its end re-tied to the copy
@@ -1548,7 +1600,7 @@ def _extend(obj, n, indices=None, strict=True):
                     _set_xfrm(l, ccx + lr * math.cos(ra) - b[2] / 2, ccy + lr * math.sin(ra) - b[3] / 2, b[2], b[3])
                 new.append(l)
     else:
-        if strict and not _gate_linear(bbs, order, horiz):
+        if strict and not _gate_linear(bbs, order, horiz, two_ok=bool(indices) and len(indices) == 2):
             raise NeedsGenerator(_route(obj, "layout not a regular row/column"))
         key = (lambda b: b[0]) if horiz else (lambda b: b[1])
         size_of = (lambda b: b[2]) if horiz else (lambda b: b[3])
@@ -1569,14 +1621,27 @@ def _extend(obj, n, indices=None, strict=True):
             lr = e.find("p:style/a:lnRef", NS); return lr is not None and lr.get("idx", "0") != "0"
         rowlike = all(any(m_ and _drawn(e) and _xfrm(e) and 0.6 <= size_of(_xfrm(e)) / max(size, 1) <= 1.6
                           for m_, e in enumerate(members[i])) for i in order)
+        # v2.192 (B-c): round markers (a timeline's dots) keep their size too: a circle must not turn into an ellipse
+        round_ = all(_geom(kids[i]) in ("ellipse", "donut", "flowChartConnector") for i in order)
         if n < len(order) and n >= 2:   # v2.105: fewer items spread over the same span instead of keeping the old pitch
-            if pictured or rowlike: gap = ((end - start) - n * size) / (n - 1)    # pictures (rows: v2.147) keep their size; the gaps widen
+            if pictured or rowlike or round_: gap = ((end - start) - n * size) / (n - 1)    # pictures (rows: v2.147) keep their size; the gaps widen
             else: new_size = ((end - start) - (n - 1) * gap) / n                    # shapes grow along the flow; the gaps stay
         elif n > len(order) and n >= 2 and ((end - start) - n * size) / (n - 1) >= 0.25 * size:
             new_size = size; gap = ((end - start) - n * size) / (n - 1)            # small items with wide gaps: the gaps give way
         if n > len(order):   # v2.113: more items that still fit inside the drawing at their own pitch keep size and pitch
             ext = max((key(_xfrm(e)) + size_of(_xfrm(e)) for e in kids if _xfrm(e)), default=end)
-            if start + n * size + (n - 1) * gap0 <= ext + 0.02 * size: new_size = size; gap = gap0
+            # v2.192 (B-c): ... unless the added items would land on another filled part of the drawing (Deloitte 199's
+            # 8th milestone under the right callout): then they are spaced over the items' own span
+            mem = {id(e) for i in order for e in members[i]}
+            lo_ = start + len(order) * (size + gap0) - gap0; hi_ = start + n * size + (n - 1) * gap0
+            ac0 = min((bbs[i][1] if horiz else bbs[i][0]) for i in order); ac1 = max(((bbs[i][1] + bbs[i][3]) if horiz else (bbs[i][0] + bbs[i][2])) for i in order)
+            def _blocks(e):
+                b = _xfrm(e)
+                if not b or id(e) in mem or not _filled(e): return False
+                a0, a1 = (b[1], b[1] + b[3]) if horiz else (b[0], b[0] + b[2])
+                return key(b) < hi_ and key(b) >= lo_ - 0.5 * size and a0 < ac1 and a1 > ac0   # beyond the list, not a panel behind it
+            if start + n * size + (n - 1) * gap0 <= ext + 0.02 * size and not any(_blocks(e) for e in f):
+                new_size = size; gap = gap0
         if new_size < size * 0.35:
             new_size = size * 0.35; gap = ((end - start) - n * new_size) / max(1, n - 1)
         k = new_size / size
@@ -2206,8 +2271,46 @@ def set_chart_data(obj, categories, series, chart=None, axis_titles=None):
             for tag in ("dPt", "dLbls/" + C_ + "dLbl"):
                 for dp in ser.findall(C_ + tag):
                     if int(dp.find(C_ + "idx").get("val")) >= m: dp.getparent().remove(dp)
+    # v2.192 (B-a): per-point labels written as static text (c:dLbl/c:tx/c:rich, "72%" on TrueNorth 4's market chart)
+    # would keep the old numbers: each is rewritten from the new data in the form it had, a share of its column
+    # ("72%" = 72% of the column's total) or the value itself (its decimals and suffix kept); text that is neither
+    # stays as written
+    def _num(t_):
+        m_ = re.fullmatch(r"\s*([~≈]?)(-?[\d,]*\.?\d+)\s*(%?)\s*", t_ or "")
+        return (m_.group(1), float(m_.group(2).replace(",", "")), m_.group(3), len(m_.group(2).split(".")[1]) if "." in m_.group(2) else 0) if m_ else None
+    def _cache(ser, tag):
+        out = {}
+        for pt in ser.iter(C_ + "pt"):
+            if pt.getparent().getparent().getparent().tag != C_ + tag: continue
+            try: out[int(pt.get("idx"))] = float(pt.findtext(C_ + "v"))
+            except (TypeError, ValueError): pass
+        return out
+    old_vals = [_cache(s_, "val") for s_ in sers]
+    old_tot = {}
+    for ov in old_vals:
+        for k_, v_ in ov.items(): old_tot[k_] = old_tot.get(k_, 0) + v_
+    new_tot = {}
+    if not xy:
+        for _, vals_ in series:
+            for k_, v_ in enumerate(vals_):
+                if isinstance(v_, (int, float)): new_tot[k_] = new_tot.get(k_, 0) + v_
     for i, (ser, (name, vals)) in enumerate(zip(sers, series)):
         if xy: break
+        for dl in ser.findall(C_ + "dLbls/" + C_ + "dLbl"):
+            k_ = int(dl.find(C_ + "idx").get("val")); ts = list(dl.iter(A + "t"))
+            if not ts or k_ >= len(vals) or not isinstance(vals[k_], (int, float)): continue
+            f_ = _num("".join(t.text or "" for t in ts))
+            if not f_: continue
+            pre, shown, pct, dec = f_; ov = old_vals[i].get(k_)
+            if ov is None: continue
+            share = 100 * ov / old_tot[k_] if old_tot.get(k_) else None
+            if pct and share is not None and abs(share - shown) <= max(1.0, 0.05 * abs(shown)) and new_tot.get(k_):
+                nv = 100 * vals[k_] / new_tot[k_]
+            elif abs(ov - shown) <= max(0.5 * 10 ** -dec, 0.01 * abs(ov)) or (pct and abs(100 * ov - shown) <= 1):
+                nv = vals[k_] * (100 if pct and abs(100 * ov - shown) <= 1 and abs(ov - shown) > 1 else 1)
+            else: continue
+            ts[0].text = f"{pre}{nv:,.{dec}f}{pct}"
+            for t in ts[1:]: t.text = ""
         idx = ser.find(C_ + "idx"); order = ser.find(C_ + "order")
         if idx is not None: idx.set("val", str(i))
         if order is not None: order.set("val", str(i))
