@@ -79,6 +79,7 @@ def profile(path, slides=None):
         T["title_pt"].append(r0[1]); T["title_bold"].append(r0[2]); T["title_font"].append(r0[3]); T["title_col"].append(r0[5].upper())
         bp = t["sh"].text_frame._txBody.find(qn("a:bodyPr"))
         T["title_anchor"].append(inherited_anchor(ctx, t["sh"]))
+        T.setdefault("title_wrap", []).append("none" if bp is not None and bp.get("wrap") == "none" else "square")   # v2.195 (C16)
         il, it_, ir, ib = insets(t["sh"]); T["ins_l"].append(il); T["ins_t"].append(it_); T["ins_b"].append(ib)
         paras = []
         for p_ in t["paras"]:
@@ -240,7 +241,7 @@ def profile(path, slides=None):
         title=dict(text_top=med(T["text_top"]), text_bottom=med(T["text_bot"]),
                    align_to="bottom" if (st.pstdev(T["text_bot"]) if len(T["text_bot"]) > 1 else 0) < (st.pstdev(T["text_top"]) if len(T["text_top"]) > 1 else 0) - 0.02 else "top",
                    x=round(med(T["title_x"]) + med(T["ins_l"], 0), 3), y=med(T["title_y"]), w=round(pct(T["title_r"], 0.9) - med(T["title_x"]), 3), h=med(T["title_h"]), ins_t=med(T["ins_t"], 0), ins_b=med(T["ins_b"], 0), pt=med(T["title_pt"], 24, 1), lines=mode(T["title_lines"], 1),
-                   bold=mode(T["title_bold"], False), colour=title_col, anchor=mode(T["title_anchor"], "b"),
+                   bold=mode(T["title_bold"], False), colour=title_col, anchor=mode(T["title_anchor"], "b"), wrap=mode(T.get("title_wrap", []), "square"),
                    sub=dict(colour=mode(T["sub_col"]), pt=med(T["sub_pt"], None, 1)) if T["sub_col"] else None,
                    band=dict(colour=band[0], x=round(band[1], 2), y=round(band[2], 2), w=round(band[3], 2), h=round(band[4], 2)) if band else None,
                    rule=dict(colour=rule[0], x=round(rule[1], 2), y=round(rule[2], 2), w=round(rule[3], 2)) if rule else None),

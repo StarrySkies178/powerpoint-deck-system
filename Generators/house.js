@@ -80,7 +80,11 @@ function defineLayouts(pres) {
     // the title's text edge is pinned where the reference keeps it: the top line (grows down) or the bottom line (grows up)
     const th2 = (T.pt * 1.2 * 2) / 72 + 0.06, toBottom = T.align_to === "bottom";
     const ty = toBottom ? (T.text_bottom ?? T.y + T.h) - th2 : (T.text_top ?? T.y);
-    const tph = { placeholder: { options: t({ name: "title", type: "title", x: T.x, y: ty, w: T.w, h: th2, fontSize: T.pt, bold: !!T.bold, color: T.colour,
+    // v2.195 (C16): a reference whose title box does not wrap (wrap="none", BeAnInnovator 3: its first line runs
+    // past the box) gets a title box that reaches the slide's right edge, so the title breaks where the source's
+    // did, at the edge, not inside the measured box (LibreOffice ignores wrap="none" on a title placeholder)
+    const tw_ = T.wrap === "none" ? Math.max(T.w, W - T.x - 0.05) : T.w;
+    const tph = { placeholder: { options: t({ name: "title", type: "title", x: T.x, y: ty, w: tw_, h: th2, fontSize: T.pt, bold: !!T.bold, color: T.colour,
       align: "left", valign: toBottom ? "bottom" : "top" }), text: "Action title" } };
     const sl = S.source_line || { x: GRID.left, y: GRID.footY, pt: TYPE.foot, colour: R("grey1") };
     const sph = { placeholder: { options: t({ name: "source", type: "body", x: sl.x, y: sl.y, w: W * 0.7, h: Math.min(0.25, H - sl.y - 0.01), fontSize: sl.pt, color: sl.colour || R("grey1"), valign: "top" }), text: "Source: …" } };
