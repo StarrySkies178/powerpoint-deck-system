@@ -1801,16 +1801,20 @@ def table_size(obj, rows=None, cols=None, which=0):
         # The data columns now share one width, so their paragraph indents must match too: a source that placed its
         # numbers with a right indent on some columns only (C03) would otherwise space them unevenly. Each data
         # column's indents are set to the smallest found among them (per side), so the text keeps its alignment.
+        # v2.198 (held7 B gap, H02): row by row and paragraph by paragraph (k-th paragraph of each cell), so a row
+        # whose text is indented (bullets with a hanging indent, a PDF-made table centred with marL) keeps its own
+        # indent; before, every row took the smallest of the whole table (0) and went flush left.
         data = range(1 if first else 0, len(gcs))
-        def col_ppr(j):
-            return [p_.find("a:pPr", NS) for tr in tbl.findall("a:tr", NS) for p_ in tr.findall("a:tc", NS)[j].iter(A + "p")
-                    if p_.find(".//a:t", NS) is not None and _para_text(p_).strip() or tr is tbl.findall("a:tr", NS)[0]]
-        for side in ("marR", "marL"):
-            seen = [int(pp.get(side, 0)) if pp is not None else 0 for j in data for pp in col_ppr(j)]
-            low = min(seen) if seen else 0
-            for j in data:
-                for tr in tbl.findall("a:tr", NS):
-                    for p_ in tr.findall("a:tc", NS)[j].iter(A + "p"):
+        for tr in tbl.findall("a:tr", NS):
+            tcs = tr.findall("a:tc", NS)
+            cells = [[p_ for p_ in tcs[j].iter(A + "p")] for j in data if j < len(tcs)]
+            for k in range(max((len(c) for c in cells), default=0)):
+                ps = [c[k] for c in cells if k < len(c)]
+                txt = [p_ for p_ in ps if p_.find(".//a:t", NS) is not None and _para_text(p_).strip()] or ps
+                for side in ("marR", "marL"):
+                    seen = [int(p_.find("a:pPr", NS).get(side, 0)) if p_.find("a:pPr", NS) is not None else 0 for p_ in txt]
+                    low = min(seen) if seen else 0
+                    for p_ in ps:
                         pp = p_.find("a:pPr", NS)
                         if pp is None:
                             if not low: continue
