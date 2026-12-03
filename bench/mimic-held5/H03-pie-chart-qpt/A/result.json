@@ -53,8 +53,8 @@
    "detail": "all colours in the reference palette"
   }
  ],
- "layout": 0.86,
- "visual": 0.9,
+ "layout": 0.96,
+ "visual": 0.95,
  "n_std": 10,
  "n_std_ok": 9,
  "candidate": {

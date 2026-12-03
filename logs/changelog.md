@@ -4,6 +4,7 @@ Previous versions of changed files are in `archive/`.
 
 | Version | Date | What changed | Why | Files touched |
 |---|---|---|---|---|
+| 2.174 | 2026-12-03 | C7 (v2.174): frame_object merges the layout's placeholder list style over the master's | held5 H03: QPT footer texts at 18 pt, left, because the layout's empty lstStyle hid the master's | Generators/objstore.py, bench/README.md, bench/mimic-held5/H03-pie-chart-qpt, bench/review-mimic-held5 |
 | 2.173 | 2026-12-03 | C6 (v2.173): CJK text not caught by the short-label no-wrap rule in place() | held5 H06 A: Chinese pillar texts counted as one word, set wrap=none, ran into the next pillar | Generators/objstore.py, bench/README.md, bench/mimic-held5/H06-temple-rb, bench/mimic-held3/H06-options-branch-rb, bench/review-mimic-held5, bench/review-mimic-held3-b |
 | 2.172 | 2026-12-03 | Fifth held-out set (seed 20261205): 10 cases built A and B with v2.171 tools, scored and rendered, judge v3 first (A 9/10, B 6/10 OK), own look (A 8/10, B 6/10); copy faults C6-C9, B gaps and reference rows as proposals | Planner: fifth held-out set after the copy and B fixes | bench/scripts/pick_heldout.py, bench/mimic-held5/, bench/review-mimic-held5*/, bench/judge-compare/, bench/README.md, logs/proposals.md |
 | 2.171 | 2026-12-03 | G16: set_chart_data(axis_titles=...) and added series in an unused accent colour | held4 H01 B: 'Axis Title' left, no colour for a 4th series | Generators/objstore.py, archive/objstore_before-fixG16_2026-12-03.py, bench/README.md |

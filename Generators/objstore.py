@@ -411,6 +411,41 @@ def _frag(obj): return etree.fromstring(obj["xml"])
 
 FRAME_PH = ("ftr", "sldNum", "dt")
 
+def _merge_lststyle(base, over):
+    """v2.174 (C7): a list style with `over`'s levels laid over `base`'s: attributes of each level's pPr and of its
+    defRPr are merged (over wins), other children of a level are replaced by tag. `base` may be None."""
+    out = copy.deepcopy(base) if base is not None else etree.Element(A + "lstStyle")
+    for lv in over:
+        cur = out.find(lv.tag.replace(A, "a:"), NS)
+        if cur is None: out.append(copy.deepcopy(lv)); continue
+        cur.attrib.update(lv.attrib)
+        for ch in lv:
+            old = cur.find(ch.tag.replace(A, "a:"), NS)
+            if ch.tag == A + "defRPr" and old is not None:
+                old.attrib.update(ch.attrib)
+                for g in ch:
+                    o_ = old.find(g.tag.replace(A, "a:"), NS)
+                    if o_ is not None: old.replace(o_, copy.deepcopy(g))
+                    else: old.append(copy.deepcopy(g))
+            elif old is not None: cur.replace(old, copy.deepcopy(ch))
+            else: cur.append(copy.deepcopy(ch))
+        _schema_order(cur, _PPR_ORDER)
+        d_ = cur.find("a:defRPr", NS)
+        if d_ is not None: _schema_order(d_, _RPR_ORDER)
+    return out
+
+_PPR_ORDER = ["lnSpc", "spcBef", "spcAft", "buClrTx", "buClr", "buSzTx", "buSzPct", "buSzPts", "buFontTx", "buFont",
+              "buNone", "buAutoNum", "buChar", "buBlip", "tabLst", "defRPr", "extLst"]
+_RPR_ORDER = ["ln", "noFill", "solidFill", "gradFill", "blipFill", "pattFill", "grpFill", "effectLst", "effectDag",
+              "highlight", "uLnTx", "uLn", "uFillTx", "uFill", "latin", "ea", "cs", "sym", "hlinkClick", "hlinkMouseOver",
+              "rtl", "extLst"]
+
+def _schema_order(el, order):
+    kids = list(el)
+    kids.sort(key=lambda c: order.index(etree.QName(c).localname) if etree.QName(c).localname in order else len(order))
+    for c in kids: el.remove(c)
+    for c in kids: el.append(c)
+
 def frame_object(deck_path, slide_no, deck_key="deck"):
     """v2.112: the slide's FRAME from its source deck, as an object to place at (0, 0, slide width, slide height):
     the master's and layout's own shapes (logo pictures, rules, footer texts; none when the slide or layout hides
@@ -466,7 +501,13 @@ def frame_object(deck_path, slide_no, deck_key="deck"):
                 xf = sp.find("a:xfrm", NS)
                 if xf is not None: xf.addnext(g)
             tb = e.find("p:txBody", NS)
-            ls = first("p:txBody/a:lstStyle")
+            # v2.174 (C7): the list style is merged level by level, the layout's over the master's: a layout whose
+            # lstStyle holds only an empty <lvl1pPr><defRPr/></lvl1pPr> no longer hides the master's size, alignment
+            # and weight (QPT 125's footer texts came out at 18 pt, left, not bold)
+            ls = None
+            for x in reversed(srcs):
+                l_ = x.find("p:txBody/a:lstStyle", NS)
+                if l_ is not None: ls = _merge_lststyle(ls, l_)
             if ls is not None and tb is not None:
                 old = tb.find("a:lstStyle", NS)
                 if old is None or not len(old):
