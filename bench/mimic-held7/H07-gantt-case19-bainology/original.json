@@ -1,0 +1,88 @@
+{
+ "size_in": [
+  14.042,
+  7.903
+ ],
+ "title": {
+  "text": "Appendix6:2019-2023ImplementationPlanandKeyPerformanceMilestones inStrategyExecution",
+  "left_in": 0.178,
+  "top_in": 0.378,
+  "box": [
+   0.178,
+   0.364,
+   13.345,
+   0.895
+  ],
+  "above": 0,
+  "pt": 26.0,
+  "bold": true,
+  "font": "Arial",
+  "colour": "FFFFFF"
+ },
+ "body": {
+  "median_pt": 10.0,
+  "min_pt": 6.0
+ },
+ "margins": {
+  "left_in": 0.488,
+  "right_in": 0.147
+ },
+ "fonts": {
+  "latin": [
+   "Arial",
+   "Arial MT",
+   "Microsoft YaHei UI"
+  ],
+  "ea": [],
+  "cjk": false
+ },
+ "source": {
+  "pt": 9.0,
+  "top_in": 7.614
+ },
+ "theme_colours": [
+  "000000",
+  "0000FF",
+  "1F497D",
+  "4BACC6",
+  "4F81BD",
+  "800080",
+  "8064A2",
+  "9BBB59",
+  "C0504D",
+  "EEECE1",
+  "F79646",
+  "FFFFFF"
+ ],
+ "render_colours": [
+  "0C0C0C",
+  "0C0C24",
+  "240C0C",
+  "240C24",
+  "242424",
+  "245484",
+  "246CB4",
+  "3C2424",
+  "3C3C3C",
+  "3C5484",
+  "3C549C",
+  "545454",
+  "546C9C",
+  "6C6C6C",
+  "848484",
+  "9C9C9C",
+  "9C9CB4",
+  "9CB4CC",
+  "9CB4E4",
+  "B4B4B4",
+  "B4B4CC",
+  "B4CCE4",
+  "CCCCCC",
+  "CCCCE4",
+  "CCE4E4",
+  "CCE4FC",
+  "E4CCCC",
+  "E4E4E4",
+  "E4E4FC"
+ ]
+}

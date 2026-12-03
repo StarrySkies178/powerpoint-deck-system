@@ -1,0 +1,46 @@
+{
+ "id": "H01-temple-case22-fusion",
+ "deck": "Case-2022-Fusion-GenkiForest-rebuilt",
+ "slide": 7,
+ "kind": "temple",
+ "suite": "held-out",
+ "palette": "deck",
+ "floor": {
+  "layout": 0.696,
+  "visual": 0.694,
+  "others": [
+   10,
+   4,
+   11,
+   2,
+   3,
+   14,
+   9,
+   13
+  ],
+  "deck_colours": [
+   "3C3C3C",
+   "545454",
+   "6C6C6C",
+   "848484",
+   "9C9C9C",
+   "B4543C",
+   "B45454",
+   "B49C9C",
+   "B4B4B4",
+   "B4CCE4",
+   "CC240C",
+   "CC3C24",
+   "CC543C",
+   "CCB4CC",
+   "CCCCCC",
+   "E4B4B4",
+   "E4CCCC",
+   "E4CCE4",
+   "E4E4E4",
+   "E4E4FC",
+   "FCE4E4"
+  ]
+ },
+ "skip_checks": []
+}

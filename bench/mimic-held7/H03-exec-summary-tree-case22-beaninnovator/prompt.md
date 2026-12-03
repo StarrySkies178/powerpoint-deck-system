@@ -1,0 +1,28 @@
+Reference: `Templates/Case-2022-BeAnInnovator-GenkiForest-rebuilt.pptx`. Make this slide in the same style as that deck.
+
+The slide's text and numbers, read from the slide (top to bottom, left to right; ' / ' is a line break):
+
+"Executive Summary: Genki Forest should focus on channel expansion, pricing and / new business opportunities to achieve a better growth performance"
+"Goal: Build a growth strategy for Genki Forest to gain more revenue"
+"Non-cola carbonates market grows steadily / Main drivers include lower-tier cities and / category expansion"
+"Market Overview"
+"Sparkling milk remains blank / Genki Forest is relatively weak in 2C channels / in lower-tier cities and 2B channels"
+"Competitive Landscape"
+"Consumer Profile"
+"7 types of consumers shown by the survey / 3 types of target consumers of Genki Forest"
+"Strategy"
+"Main Business"
+"New Business Opportunities"
+"Channel Expansion"
+"Price"
+"New Product Launch"
+"Follow the 3-step approach to / launch BUBMILK in the carbonated / milk market"
+"Follow the 4-step approach to actively lay out offline / distribution channels in lower-tier cities"
+"Conduct a one-time increase / in the ex-factory price by / 0.25-0.30 CNY/bottle in Tier / 1&2 cities in 2022"
+"Collaborate with leading barbecue brands while reaching the / individual barbecue shop to gain growth in 2B2C channels"
+"Achieve a second growth in / addition to the main business"
+"Sales Volume for Original Product"
+"Unit Price"
+"Sales Volume for New Product"
+"Source: BeAniNnovator Analysis"
+"3"

@@ -1,0 +1,45 @@
+{
+ "id": "H02-persona-cards-case-jaguar-amorepacific",
+ "deck": "Case-2016-Jaguar-Amorepacific-China",
+ "slide": 6,
+ "kind": "persona-cards",
+ "suite": "held-out",
+ "palette": "deck",
+ "floor": {
+  "layout": 0.626,
+  "visual": 0.694,
+  "others": [
+   4,
+   12,
+   17,
+   9,
+   2,
+   16,
+   20,
+   19
+  ],
+  "deck_colours": [
+   "0C0C0C",
+   "242424",
+   "3C3C3C",
+   "545454",
+   "6C6C6C",
+   "848484",
+   "9C9C9C",
+   "B4B4B4",
+   "CC0C0C",
+   "CC240C",
+   "CC3C24",
+   "CC5454",
+   "CCCCCC",
+   "E4543C",
+   "E46C54",
+   "E48484",
+   "E49C84",
+   "E4E4E4",
+   "FCCCCC",
+   "FCE4E4"
+  ]
+ },
+ "skip_checks": []
+}

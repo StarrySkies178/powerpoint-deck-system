@@ -1,0 +1,45 @@
+{
+ "id": "H04-gantt-bp",
+ "deck": "BearingPoint-diagrams",
+ "slide": 126,
+ "kind": "gantt",
+ "suite": "held-out",
+ "palette": "deck",
+ "floor": {
+  "layout": 0.331,
+  "visual": 0.484,
+  "others": [
+   151,
+   17,
+   152,
+   157,
+   118,
+   65,
+   170,
+   46
+  ],
+  "deck_colours": [
+   "0C0C0C",
+   "0C6CCC",
+   "6C6C6C",
+   "848484",
+   "9C9C9C",
+   "9C9CB4",
+   "9C9CE4",
+   "B4B4B4",
+   "B4B4CC",
+   "B4B4E4",
+   "B4B4FC",
+   "CC9C54",
+   "CCCCCC",
+   "CCCCFC",
+   "CCFCFC",
+   "E4E4B4",
+   "E4E4E4",
+   "E4E4FC",
+   "FC8484",
+   "FCE4E4"
+  ]
+ },
+ "skip_checks": []
+}

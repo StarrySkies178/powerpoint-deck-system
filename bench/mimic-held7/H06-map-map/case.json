@@ -1,0 +1,31 @@
+{
+ "id": "H06-map-map",
+ "deck": "Maps-world-US-China",
+ "slide": 37,
+ "kind": "map",
+ "suite": "held-out",
+ "palette": "deck",
+ "floor": {
+  "layout": 0.603,
+  "visual": 0.593,
+  "others": [
+   7,
+   34,
+   4,
+   25,
+   30,
+   18,
+   27,
+   5
+  ],
+  "deck_colours": [
+   "6C6C6C",
+   "848484",
+   "B4B4B4",
+   "B4B4CC",
+   "CCCCCC",
+   "E4E4E4"
+  ]
+ },
+ "skip_checks": []
+}

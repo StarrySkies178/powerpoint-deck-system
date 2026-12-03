@@ -1,0 +1,126 @@
+{
+ "H01-temple-case22-fusion": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [
+   "(b) one-line label wrapped onto 2 lines: '2021 total revenue'",
+   "(b) one-line label wrapped onto 2 lines: 'Channel Expansion'",
+   "(b) one-line label wrapped onto 2 lines: 'Product Optimization'",
+   "(b) one-line label wrapped onto 2 lines: 'Innovation'",
+   "(b) one-line label wrapped onto 2 lines: '2026 total revenue'",
+   "(h?) 58 run(s) in Calibri where the original has Arial, e.g. 'GENKI FOREST' (a note: does not fail the check)"
+  ],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 0.862,
+  "floor": 0.696,
+  "std": "11/12"
+ },
+ "H02-persona-cards-case-jaguar-amorepacific": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 0.9952,
+  "floor": 0.626,
+  "std": "11/11"
+ },
+ "H03-exec-summary-tree-case22-beaninnovator": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 0.9623,
+  "floor": 0.759,
+  "std": "11/11"
+ },
+ "H04-gantt-bp": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 0.9707,
+  "floor": 0.331,
+  "std": "11/11"
+ },
+ "H05-text-columns-rb": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 1.0,
+  "floor": 0.4,
+  "std": "10/10"
+ },
+ "H06-map-map": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 1.0,
+  "floor": 0.603,
+  "std": "10/11"
+ },
+ "H07-gantt-case19-bainology": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [
+   "(h?) 1 run(s) in Microsoft YaHei UI where the original has Arial, e.g. 'Plan' (a note: does not fail the check)"
+  ],
+  "B": "built",
+  "handover_B": [
+   "(b) one-line label wrapped onto 3 lines: 'Vendor\tScope\tBuild'",
+   "(b) one-line label wrapped onto 2 lines: 'Margin & Supplier Feasibility'"
+  ],
+  "layout_raw": 1.0,
+  "floor": 0.775,
+  "std": "11/11"
+ },
+ "H08-bubble-portfolio-case-synergy-kose": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [
+   "(a) text overlaps: 'category' and 'B'",
+   "(a) text overlaps: 'Focus' and 'certain'",
+   "(a) text overlaps: 'on' and 'certain'",
+   "(a) text overlaps: 'exploration' and 'category'",
+   "(a) text overlaps: 'exploration' and 'but'",
+   "(b) one-line label wrapped onto 2 lines: 'B\tC\tA'"
+  ],
+  "B": "built",
+  "handover_B": [
+   "(b) one-line label wrapped onto 2 lines: 'MG Pechoin'",
+   "(b) one-line label wrapped onto 3 lines: 'Low-price masks with   OEM'"
+  ],
+  "layout_raw": 0.9981,
+  "floor": 0.777,
+  "std": "10/10"
+ },
+ "H09-chart-commentary-atk": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 0.9941,
+  "floor": 0.325,
+  "std": "8/9"
+ },
+ "H10-pie-chart-atk": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [
+   "(b) one-line label wrapped onto 2 lines: 'Area 1'"
+  ],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 0.9468,
+  "floor": 0.542,
+  "std": "8/10"
+ }
+}

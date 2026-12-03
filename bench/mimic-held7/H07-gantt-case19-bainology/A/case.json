@@ -1,0 +1,53 @@
+{
+ "id": "H07-gantt-case19-bainology",
+ "deck": "Case-2019-Bainology",
+ "slide": 27,
+ "kind": "gantt",
+ "suite": "held-out",
+ "palette": "deck",
+ "floor": {
+  "layout": 0.775,
+  "visual": 0.669,
+  "others": [
+   22,
+   17,
+   10,
+   11,
+   8,
+   4,
+   20,
+   23
+  ],
+  "deck_colours": [
+   "0C0C0C",
+   "0C0C24",
+   "240C0C",
+   "240C24",
+   "242424",
+   "245484",
+   "246CB4",
+   "3C2424",
+   "3C3C3C",
+   "3C5484",
+   "3C549C",
+   "545454",
+   "546C9C",
+   "6C6C6C",
+   "848484",
+   "9C9C9C",
+   "9CB4CC",
+   "9CB4E4",
+   "B4B4B4",
+   "B4B4CC",
+   "B4CCE4",
+   "CCCCCC",
+   "CCCCE4",
+   "CCE4E4",
+   "CCE4FC",
+   "E4CCCC",
+   "E4E4E4",
+   "E4E4FC"
+  ]
+ },
+ "skip_checks": []
+}

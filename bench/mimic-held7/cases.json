@@ -1,0 +1,92 @@
+[
+ {
+  "id": "H01-temple-case22-fusion",
+  "deck": "Case-2022-Fusion-GenkiForest-rebuilt",
+  "key": "case22-fusion",
+  "slide": 7,
+  "object": "case22-fusion-007",
+  "why": "native chart",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H02-persona-cards-case-jaguar-amorepacific",
+  "deck": "Case-2016-Jaguar-Amorepacific-China",
+  "key": "case-jaguar-amorepacific",
+  "slide": 6,
+  "object": "case-jaguar-amorepacific-006",
+  "why": "table",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H03-exec-summary-tree-case22-beaninnovator",
+  "deck": "Case-2022-BeAnInnovator-GenkiForest-rebuilt",
+  "key": "case22-beaninnovator",
+  "slide": 3,
+  "object": "case22-beaninnovator-003",
+  "why": "connectors",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H04-gantt-bp",
+  "deck": "BearingPoint-diagrams",
+  "key": "bp",
+  "slide": 126,
+  "object": "bp-126",
+  "why": "timeline",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H05-text-columns-rb",
+  "deck": "Roland-Berger-modules",
+  "key": "rb",
+  "slide": 215,
+  "object": "rb-215",
+  "why": "text-led",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H06-map-map",
+  "deck": "Maps-world-US-China",
+  "key": "map",
+  "slide": 37,
+  "object": "map-037",
+  "why": "Chinese",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H07-gantt-case19-bainology",
+  "deck": "Case-2019-Bainology",
+  "key": "case19-bainology",
+  "slide": 27,
+  "object": "case19-bainology-027",
+  "why": "random",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H08-bubble-portfolio-case-synergy-kose",
+  "deck": "Case-2016-Synergy-KOSE-expansion",
+  "key": "case-synergy-kose",
+  "slide": 8,
+  "object": "case-synergy-kose-008",
+  "why": "random",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H09-chart-commentary-atk",
+  "deck": "AT-Kearney-charts",
+  "key": "atk",
+  "slide": 231,
+  "object": "atk-231",
+  "why": "random",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H10-pie-chart-atk",
+  "deck": "AT-Kearney-charts",
+  "key": "atk",
+  "slide": 80,
+  "object": "atk-080",
+  "why": "random",
+  "original_from": "LibreOffice render, real fonts"
+ }
+]

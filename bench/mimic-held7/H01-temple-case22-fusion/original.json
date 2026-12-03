@@ -1,0 +1,81 @@
+{
+ "size_in": [
+  13.333,
+  7.5
+ ],
+ "title": {
+  "text": "To achieve RMB 21 Bn revenue in 2026, GF should win “Pioneering war” and“Defensive War’, to uphold the healthiness visio",
+  "left_in": 0.45,
+  "top_in": 0.285,
+  "box": [
+   0.45,
+   0.285,
+   12.504,
+   0.884
+  ],
+  "above": 0.239,
+  "pt": 26.0,
+  "bold": false,
+  "font": "Arial",
+  "colour": "000000"
+ },
+ "body": {
+  "median_pt": 14.0,
+  "min_pt": 13.5
+ },
+ "margins": {
+  "left_in": 0.0,
+  "right_in": 0.305
+ },
+ "fonts": {
+  "latin": [
+   "Arial"
+  ],
+  "ea": [
+   "Microsoft YaHei"
+  ],
+  "cjk": true
+ },
+ "source": {
+  "pt": 10.5,
+  "top_in": 7.204
+ },
+ "theme_colours": [
+  "000000",
+  "0000FF",
+  "1F497D",
+  "4BACC6",
+  "4F81BD",
+  "800080",
+  "8064A2",
+  "9BBB59",
+  "C0504D",
+  "EEECE1",
+  "F79646",
+  "FFFFFF"
+ ],
+ "render_colours": [
+  "3C3C3C",
+  "545454",
+  "6C6C6C",
+  "848484",
+  "9C9C9C",
+  "B4543C",
+  "B45454",
+  "B49C9C",
+  "B4B4B4",
+  "B4CCE4",
+  "CC240C",
+  "CC3C24",
+  "CC543C",
+  "CCB4CC",
+  "CCCCCC",
+  "E4B4B4",
+  "E4CCCC",
+  "E4CCE4",
+  "E4E4E4",
+  "E4E4FC",
+  "FCCCCC",
+  "FCE4E4"
+ ]
+}

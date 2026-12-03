@@ -1,0 +1,75 @@
+{
+ "size_in": [
+  10.83,
+  7.5
+ ],
+ "title": {
+  "text": "Project",
+  "left_in": 0.369,
+  "top_in": 0.598,
+  "box": [
+   0.271,
+   0.089,
+   7.831,
+   1.028
+  ],
+  "above": 0,
+  "pt": 28.0,
+  "bold": true,
+  "font": "Arial",
+  "colour": "000000"
+ },
+ "body": {
+  "median_pt": 16.0,
+  "min_pt": 14.0
+ },
+ "margins": {
+  "left_in": 0.179,
+  "right_in": 0.266
+ },
+ "fonts": {
+  "latin": [
+   "Arial",
+   "宋体"
+  ],
+  "ea": [
+   "宋体"
+  ],
+  "cjk": true
+ },
+ "theme_colours": [
+  "000000",
+  "0000EE",
+  "0369A3",
+  "18A303",
+  "551A8B",
+  "8E03A3",
+  "A33E03",
+  "C9211E",
+  "C99C00",
+  "FFFFFF"
+ ],
+ "render_colours": [
+  "0C0C0C",
+  "0C6CCC",
+  "6C6C6C",
+  "848484",
+  "9C9C9C",
+  "9C9CB4",
+  "9C9CE4",
+  "B4B4B4",
+  "B4B4CC",
+  "B4B4E4",
+  "B4B4FC",
+  "CC9C54",
+  "CCCCCC",
+  "CCCCFC",
+  "CCFCFC",
+  "E4E4B4",
+  "E4E4E4",
+  "E4E4FC",
+  "FC8484",
+  "FCCC6C",
+  "FCE4E4"
+ ]
+}

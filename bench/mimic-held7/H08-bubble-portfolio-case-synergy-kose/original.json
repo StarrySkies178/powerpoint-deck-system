@@ -1,0 +1,74 @@
+{
+ "size_in": [
+  10.0,
+  7.5
+ ],
+ "title": {
+  "text": "FragmentedChineseSkin CareMarketisDominated byMatureWesternBrands withFullProductLinesandAggressivelyExpanding J/K brand",
+  "left_in": 0.01,
+  "top_in": 0.193,
+  "box": [
+   0.01,
+   0.145,
+   9.979,
+   0.598
+  ],
+  "above": 0,
+  "pt": 18.0,
+  "bold": true,
+  "font": "Arial",
+  "colour": "000000"
+ },
+ "body": {
+  "median_pt": 14.0,
+  "min_pt": 10.0
+ },
+ "margins": {
+  "left_in": 0.078,
+  "right_in": 0.078
+ },
+ "fonts": {
+  "latin": [
+   "Arial",
+   "Arial MT",
+   "Microsoft YaHei"
+  ],
+  "ea": [],
+  "cjk": false
+ },
+ "theme_colours": [
+  "000000",
+  "0000FF",
+  "1F497D",
+  "4BACC6",
+  "4F81BD",
+  "800080",
+  "8064A2",
+  "9BBB59",
+  "C0504D",
+  "EEECE1",
+  "F79646",
+  "FFFFFF"
+ ],
+ "render_colours": [
+  "3C3C3C",
+  "545454",
+  "6C6C6C",
+  "848484",
+  "9C9C9C",
+  "B40C0C",
+  "B40C24",
+  "B4B4B4",
+  "CC0C0C",
+  "CC2424",
+  "CC3C3C",
+  "CCB4B4",
+  "CCCCCC",
+  "E42424",
+  "E46C6C",
+  "E48484",
+  "E49C9C",
+  "E4E4E4",
+  "FCE4E4"
+ ]
+}

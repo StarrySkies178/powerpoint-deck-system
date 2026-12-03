@@ -1,0 +1,80 @@
+{
+ "size_in": [
+  13.333,
+  7.5
+ ],
+ "title": {
+  "text": "Executive Summary: Genki Forest should focus on channel expansion, pricing andnew business opportunities to achieve a be",
+  "left_in": 0.383,
+  "top_in": 0.278,
+  "box": [
+   0.383,
+   0.278,
+   12.224,
+   0.811
+  ],
+  "above": 0,
+  "pt": 24.5,
+  "bold": true,
+  "font": "Arial",
+  "colour": "000000"
+ },
+ "body": {
+  "median_pt": 13.0,
+  "min_pt": 9.0
+ },
+ "margins": {
+  "left_in": 0.342,
+  "right_in": 0.392
+ },
+ "fonts": {
+  "latin": [
+   "Arial"
+  ],
+  "ea": [],
+  "cjk": false
+ },
+ "source": {
+  "pt": 9.5,
+  "top_in": 7.223
+ },
+ "theme_colours": [
+  "000000",
+  "0000FF",
+  "1F497D",
+  "4BACC6",
+  "4F81BD",
+  "800080",
+  "8064A2",
+  "9BBB59",
+  "C0504D",
+  "EEECE1",
+  "F79646",
+  "FFFFFF"
+ ],
+ "render_colours": [
+  "245454",
+  "545454",
+  "6C6C6C",
+  "848484",
+  "9C240C",
+  "9C2424",
+  "9C9C9C",
+  "B42424",
+  "B4B4B4",
+  "CC240C",
+  "CC2424",
+  "CC3C24",
+  "CC5454",
+  "CC6C54",
+  "CCCCCC",
+  "E46C54",
+  "E49C9C",
+  "E4B4B4",
+  "E4CCCC",
+  "E4E4E4",
+  "FC8484",
+  "FCCCCC",
+  "FCE4E4"
+ ]
+}

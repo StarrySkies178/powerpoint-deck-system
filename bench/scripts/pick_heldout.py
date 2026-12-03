@@ -29,6 +29,9 @@ bench/mimic-held3/selection.json,bench/mimic-held4/selection.json --out bench/mi
 SIXTH SET (v2.185, fixed before any build of it): `--seed 20261206 --exclude bench/mimic-held/selection.json,bench/mimic-held2/selection.json,
 bench/mimic-held3/selection.json,bench/mimic-held4/selection.json,bench/mimic-held5/selection.json --out bench/mimic-held6`: the same
 rule, the fifty held-out slides left out.
+SEVENTH SET (v2.193, fixed before any build of it): `--seed 20261207 --exclude bench/mimic-held/selection.json,...,bench/mimic-held6/selection.json
+--min-noprofile 3 --out bench/mimic-held7`: the same rule, the sixty held-out slides left out (seventy with the bench's
+own), and at least three slides from decks with no style profile (drawn before the random fill, why "no profile").
 """
 import csv, json, os, random, re, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -38,6 +41,7 @@ EXCLUDE = set()
 if "--exclude" in sys.argv:
     EXCLUDE = {o["id"] for f_ in sys.argv[sys.argv.index("--exclude") + 1].split(",") for o in json.load(open(f_, encoding="utf-8"))["slides"]}
 OUT = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else os.path.join("bench", "mimic-held")
+MIN_NOPROF = int(sys.argv[sys.argv.index("--min-noprofile") + 1]) if "--min-noprofile" in sys.argv else 0
 C_DECKS = {"case19-polaris", "case19-ecluster", "case19-mindcraft", "case-truenorth-pola"}
 TEXT_TAGS = {"text-columns", "exec-summary-tree", "evidence-panels", "quotes", "case-study"}
 
@@ -86,6 +90,14 @@ def pick():
         if not cand: notes.append(f"no slide of kind '{kind}' in the pool"); continue
         o = rng.choice(cand); o = dict(o, why=kind); chosen.append(o); per[o["deck"]] = per.get(o["deck"], 0) + 1
     rest = [o for o in P if ok(o) and o["id"] not in {c["id"] for c in chosen}]
+    # v2.193: --min-noprofile K: before the random fill, slides from decks with no style profile
+    # (Style/refs/<deck name>.profile.json) are drawn until K of the set come from such decks
+    noprof = lambda o: not os.path.exists(os.path.join(ROOT, "Style", "refs", o["deck_name"] + ".profile.json"))
+    while sum(1 for c in chosen if noprof(c)) < MIN_NOPROF and len(chosen) < N:
+        cand = [o for o in rest if noprof(o) and per.get(o["deck"], 0) < PER_DECK]
+        if not cand: notes.append("not enough slides from decks with no profile"); break
+        o = rng.choice(cand); rest.remove(o)
+        chosen.append(dict(o, why="no profile")); per[o["deck"]] = per.get(o["deck"], 0) + 1
     while len(chosen) < N and rest:
         o = rng.choice(rest); rest.remove(o)
         if per.get(o["deck"], 0) >= PER_DECK: continue

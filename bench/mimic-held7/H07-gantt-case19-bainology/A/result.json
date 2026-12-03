@@ -1,0 +1,131 @@
+{
+ "id": "H07-gantt-case19-bainology",
+ "passed": true,
+ "standards": [
+  {
+   "check": "slide size",
+   "ok": true,
+   "detail": "ref [14.042, 7.903] in, got [14.042, 7.903] in"
+  },
+  {
+   "check": "title position",
+   "ok": true,
+   "detail": "ref left 0.18 top 0.48; got left 0.18 top 0.48 in"
+  },
+  {
+   "check": "title size",
+   "ok": true,
+   "detail": "ref 26.0 pt, got 26.0 pt"
+  },
+  {
+   "check": "title bold",
+   "ok": true,
+   "detail": "ref True, got True"
+  },
+  {
+   "check": "title colour",
+   "ok": true,
+   "detail": "ref #FFFFFF, got #FFFFFF (ΔE 0)"
+  },
+  {
+   "check": "title font",
+   "ok": true,
+   "detail": "ref Arial, got Arial"
+  },
+  {
+   "check": "body text size",
+   "ok": true,
+   "detail": "ref median 10.0 / min 6.0 pt; got 10.0 / 6.0 pt"
+  },
+  {
+   "check": "fonts",
+   "ok": true,
+   "detail": "ref ['Arial', 'Arial MT', 'Microsoft YaHei UI'], got ['Arial', 'Arial MT', 'Microsoft YaHei UI']"
+  },
+  {
+   "check": "body margins",
+   "ok": true,
+   "detail": "ref L 0.49 R 0.15; got L 0.49 R 0.15 in"
+  },
+  {
+   "check": "colours",
+   "ok": true,
+   "detail": "all colours in the reference palette"
+  },
+  {
+   "check": "source line",
+   "ok": true,
+   "detail": "ref 9.0 pt at 7.61 in; got 9.0 pt at 7.61 in"
+  }
+ ],
+ "layout": 1.0,
+ "visual": 0.99,
+ "n_std": 11,
+ "n_std_ok": 11,
+ "candidate": {
+  "size_in": [
+   14.042,
+   7.903
+  ],
+  "title": {
+   "text": "Appendix 6: 2019-2023 Implementation Plan and Key Performance Milestones in Strategy Execution",
+   "left_in": 0.18,
+   "top_in": 0.483,
+   "box": [
+    0.18,
+    0.38,
+    13.34,
+    0.927
+   ],
+   "above": 0,
+   "pt": 26.0,
+   "bold": true,
+   "font": "Arial",
+   "colour": "FFFFFF"
+  },
+  "body": {
+   "median_pt": 10.0,
+   "min_pt": 6.0
+  },
+  "margins": {
+   "left_in": 0.488,
+   "right_in": 0.147
+  },
+  "fonts": {
+   "latin": [
+    "Arial",
+    "Arial MT",
+    "Microsoft YaHei UI"
+   ],
+   "ea": [],
+   "cjk": false
+  },
+  "source": {
+   "pt": 9.0,
+   "top_in": 7.614
+  },
+  "theme_colours": [
+   "000000",
+   "00A1DE",
+   "395590",
+   "72C7E7",
+   "B4B4B4",
+   "C3CFE0",
+   "DCDCDC",
+   "EDCAD2",
+   "FFFFFF"
+  ],
+  "render_colours": [
+   "CCCCE4",
+   "3C549C",
+   "CCCCCC",
+   "B4B4B4",
+   "E4E4E4",
+   "3C5484",
+   "B4B4CC",
+   "9C9CB4",
+   "9C9C9C",
+   "848484"
+  ]
+ }
+}
