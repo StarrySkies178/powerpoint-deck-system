@@ -829,6 +829,18 @@ def _respace(f, dbb, big_tag=None, big_bb=None):
         s0, s1 = b[k0], b[k0] + b[k1]
         if rows and s0 < rows[-1][1] - 0.1 * min(b[k1], rows[-1][1] - rows[-1][0]): rows[-1][1] = max(rows[-1][1], s1); rows[-1][2].append(e)
         else: rows.append([s0, s1, [e]])
+    if len(dbb) > 1:
+        # v2.207 (held8 B gap, H10): an item made of several parts side by side (a legend arrow and its label) is one
+        # unit: rows as close as the dropped item's own parts are joined while the unit stays about its size, so
+        # Deloitte 153's "Weak" arrow moves with its label (it stayed behind, on the "L" of the new "Low")
+        ds_ = sorted(dbb, key=lambda b: b[k0])
+        g_in = max([0] + [ds_[i + 1][k0] - (ds_[i][k0] + ds_[i][k1]) for i in range(len(ds_) - 1)])
+        thr = max(1.5 * g_in, 0.05 * dsz); joined = []
+        for r in rows:
+            if joined and r[0] - joined[-1][1] <= thr and max(r[1], joined[-1][1]) - joined[-1][0] <= 1.3 * dsz:
+                joined[-1][1] = max(joined[-1][1], r[1]); joined[-1][2] += r[2]
+            else: joined.append([r[0], r[1], list(r[2])])
+        rows = joined
     items = [r for r in rows if 0.4 * dsz <= r[1] - r[0] <= 2.5 * dsz]             # the list: items about the dropped one's size
     if not items: return
     before = [r for r in items if r[1] <= d0 + 0.02 * dsz]; after = [r for r in items if r[0] >= d1 - 0.02 * dsz]
