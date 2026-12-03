@@ -4,6 +4,7 @@ Previous versions of changed files are in `archive/`.
 
 | Version | Date | What changed | Why | Files touched |
 |---|---|---|---|---|
+| 2.177 | 2026-12-03 | B2 (v2.177): respace keeps grids, finds the list direction from siblings, keeps the list's own spacing | held5 H05 grid, H01 callout row, H08 label and value split | Generators/objstore.py, bench/README.md, held4 H05 B, held5 H08 B, their B pictures |
 | 2.176 | 2026-12-03 | B1 (v2.176): set_chart_data fills scatter and bubble charts with (x, y[, size]) points | held5 H01 B: bubble panel left out, set_chart_data wrote cat/val into bubble series | Generators/objstore.py, bench/README.md |
 | 2.175 | 2026-12-03 | C8 (v2.175): copies keep the source deck's presentation default text size and weight | held5 H10: EY copy text 18 pt instead of the deck's 16 pt default; held5 H03 footer not bold | Generators/objstore.py, scripts/build_store_themes.py, Objects/store/themes.json, bench/README.md, held, held4, held5 rebuilt cases and pictures |
 | 2.174 | 2026-12-03 | C7 (v2.174): frame_object merges the layout's placeholder list style over the master's | held5 H03: QPT footer texts at 18 pt, left, because the layout's empty lstStyle hid the master's | Generators/objstore.py, bench/README.md, bench/mimic-held5/H03-pie-chart-qpt, bench/review-mimic-held5 |

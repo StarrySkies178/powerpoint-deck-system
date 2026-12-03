@@ -678,8 +678,45 @@ def drop(obj, indices, respace=False):
     return _used_media(_store(obj, f))
 
 def _respace(f, dbb):
+    """v2.165 (G12); v2.177 (B2): close up a list after one item was dropped.
+    - The item is the largest cluster of dropped boxes (a far-off marker dropped with it does not count).
+    - The list's direction is where the item has siblings (parts about its size, beside it across the flow and apart
+      along it), not the item's shape: a row of wide callouts closes up sideways.
+    - An item with siblings both ways is a cell of a grid: nothing moves (a gap in a grid is left as it is).
+    - The items after the dropped one move back by its pitch and the list is then centred in its old span, so the
+      list keeps its own spacing (a label and its value stay together). When a larger part beside the list covers
+      only some of its items (a panel behind two of them, a chart), it is not centred: only the items after the gap close up."""
+    grown = lambda b, m: (b[0] - m * b[2], b[1] - m * b[3], b[0] + b[2] * (1 + m), b[1] + b[3] * (1 + m))
+    meet = lambda a, b: a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
+    def near(a, b):                                    # touching, or side by side in one band (a label and its value)
+        if meet(grown(a, 0.1), grown(b, 0.1)): return True
+        gx = max(a[0], b[0]) - min(a[0] + a[2], b[0] + b[2]); gy = max(a[1], b[1]) - min(a[1] + a[3], b[1] + b[3])
+        return (gy < 0 and gx <= 4 * max(a[2], b[2])) or (gx < 0 and gy <= 4 * max(a[3], b[3]))
+    rest = sorted(dbb, key=lambda x: -x[2] * x[3]); cl = [rest.pop(0)]               # grow from the largest part
+    while True:
+        cb = (min(x[0] for x in cl), min(x[1] for x in cl), max(x[0] + x[2] for x in cl), max(x[1] + x[3] for x in cl))
+        m = 0.5 * max(cb[2] - cb[0], cb[3] - cb[1])
+        add = [x for x in rest if any(near(x, y) for y in cl) or meet((cb[0] - m, cb[1] - m, cb[2] + m, cb[3] + m), grown(x, 0))]
+        if not add: break
+        cl += add; rest = [x for x in rest if x not in add]
+    dbb = cl
     X0 = min(b[0] for b in dbb); Y0 = min(b[1] for b in dbb); X1 = max(b[0] + b[2] for b in dbb); Y1 = max(b[1] + b[3] for b in dbb)
-    vert = (X1 - X0) >= (Y1 - Y0)                     # a wide item (a row) leaves a gap down the page; a tall one across
+    def siblings(vert):
+        k0, k1 = (1, 3) if vert else (0, 2); c0, c1 = (0, 2) if vert else (1, 3)
+        lo, hi = (X0, X1) if vert else (Y0, Y1); d0, d1 = (Y0, Y1) if vert else (X0, X1); dsz = d1 - d0
+        out = []
+        for e in f:
+            b = _xfrm(e)
+            if not b: continue
+            ov = min(b[c0] + b[c1], hi) - max(b[c0], lo)
+            if ov <= 0.5 * max(1, min(b[c1], hi - lo)): continue
+            if b[k0] < d1 and b[k0] + b[k1] > d0: continue                     # overlaps the item along the flow
+            if 0.4 * dsz <= b[k1] <= 2.5 * dsz and 0.4 * (hi - lo) <= b[c1] <= 2.5 * (hi - lo): out.append(e)
+        return out
+    sv, sh = siblings(True), siblings(False)
+    if sv and sh: return                                                       # a cell of a grid
+    if not sv and not sh: return
+    vert = bool(sv)
     k0, k1 = (1, 3) if vert else (0, 2)               # along the flow: y,h (rows) or x,w (columns)
     c0, c1 = (0, 2) if vert else (1, 3)               # across it
     lo, hi = (X0, X1) if vert else (Y0, Y1); d0, d1 = (Y0, Y1) if vert else (X0, X1); dsz = d1 - d0
@@ -698,17 +735,21 @@ def _respace(f, dbb):
         else: rows.append([s0, s1, [e]])
     items = [r for r in rows if 0.4 * dsz <= r[1] - r[0] <= 2.5 * dsz]             # the list: items about the dropped one's size
     if not items: return
-    allr = sorted([(r[0], r[1]) for r in items] + [(d0, d1)])
-    gaps = [allr[i + 1][0] - allr[i][1] for i in range(len(allr) - 1)]
-    gap = max(0, sorted(gaps)[len(gaps) // 2]) if gaps else 0
-    span0, span1 = allr[0][0], allr[-1][1]
-    block = sum(r[1] - r[0] for r in items) + gap * (len(items) - 1)
-    pos = span0 + (span1 - span0 - block) / 2
+    before = [r for r in items if r[1] <= d0 + 0.02 * dsz]; after = [r for r in items if r[0] >= d1 - 0.02 * dsz]
+    if not after and not before: return
+    nxt = min(r[0] for r in after) if after else None; prv = max(r[1] for r in before) if before else None
+    pitch = (nxt - d0) if nxt is not None else (d1 - prv)                           # the dropped item and one gap
+    span0 = min([r[0] for r in items] + [d0]); span1 = max([r[1] for r in items] + [d1])
+    freed = pitch if after else span1 - prv
+    # centred in the old span, unless a part beside the list is larger than an item and covers only some of them (a
+    # panel behind two callouts, a chart): then only the items after the dropped one close up (none if it was last)
+    tol = 0.02 * dsz
+    odd = [r for r in rows if r[1] - r[0] > 2.5 * dsz and not (r[0] <= span0 + tol and r[1] >= span1 - tol)]
+    shift = 0 if odd else freed / 2
     for r in items:
-        dlt = pos - r[0]
+        dlt = shift - (pitch if r in after else 0)
         for e in r[2]:
             b = _xfrm(e); nb = list(b); nb[k0] = b[k0] + dlt; _set_xfrm(e, *nb)
-        pos += (r[1] - r[0]) + gap
 
 def swap(obj, i, other):
     """v2.146 (G2): the object with its top-level part i (usually a picture: a chart or diagram kept as an image)
