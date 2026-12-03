@@ -110,8 +110,15 @@ function chartIn(pres, slide, c, box) {
     slide.addChart(t === "pie" ? pres.ChartType.pie : pres.ChartType.doughnut, data.slice(0, 1), { ...box, chartColors: pc, showLegend: true, legendPos: "r", legendFontSize: 9, showPercent: true, showValue: false, dataLabelColor: C.white, dataLabelFontSize: 10, holeSize: 55 });
   } else {
     const stacked = t === "stacked" || t === "stacked100";
-    slide.addChart(pres.ChartType.bar, data, { ...common, barDir: t === "bar" ? "bar" : "col", barGrouping: t === "stacked100" ? "percentStacked" : stacked ? "stacked" : "clustered",
-      dataLabelPosition: stacked ? "ctr" : "outEnd", dataLabelColor: stacked ? C.white : C.text, barGapWidthPct: 50 });
+    // v2.189 (C14): the caller's own label colour, gap width (c.options) win over these defaults; a stacked chart's
+    // labels take, series by series, the colour readable on its fill (c.labelColors to give them); c.seriesLines
+    // (true or {color, dash, w}) draws the dashed lines joining the segments. Both are written at finalize.
+    slide.addChart(pres.ChartType.bar, data, { dataLabelPosition: stacked ? "ctr" : "outEnd", dataLabelColor: stacked ? C.white : C.text, barGapWidthPct: 50,
+      ...common, barDir: t === "bar" ? "bar" : "col", barGrouping: t === "stacked100" ? "percentStacked" : stacked ? "stacked" : "clustered" });
+    const lum = (h) => { const v = [0, 2, 4].map((i) => parseInt(String(h).slice(i, i + 2), 16)); return 0.299 * v[0] + 0.587 * v[1] + 0.114 * v[2]; };
+    const own = (c.options || {}).dataLabelColor;
+    const labelColors = c.labelColors || (stacked && !own ? colors.map((f) => (/^[0-9A-Fa-f]{6}$/.test(f) && lum(f) > 150 ? "000000" : "FFFFFF")) : null);
+    if (labelColors || c.seriesLines) require("./house.js").CHART_FIX.push({ names: c.series.map((s) => s.name), labelColors, serLines: c.seriesLines || null });
   }
 }
 

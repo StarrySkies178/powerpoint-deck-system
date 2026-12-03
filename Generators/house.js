@@ -199,8 +199,33 @@ function linkXml(xml) {
     return m;
   });
 }
+// v2.189 (C14): chart details pptxgenjs cannot write, recorded by the generators (patterns_story.chartIn) and written
+// into the chart part at finalize: per-series data-label colours and series lines (the dashed lines joining the
+// segments of a stacked column chart). A chart is found by its series names, in order.
+const CHART_FIX = [];
+function applyChartFix(x) {
+  const names = [...x.matchAll(/<c:ser>[\s\S]*?<c:tx>[\s\S]*?<c:v>([^<]*)<\/c:v>/g)].map((m) => m[1]);
+  const fx = CHART_FIX.find((f) => f.names.length === names.length && f.names.every((n, i) => n === names[i]));
+  if (!fx) return x;
+  if (fx.labelColors) {
+    let i = 0;
+    x = x.replace(/<c:ser>[\s\S]*?<\/c:ser>/g, (ser) => {
+      const col = fx.labelColors[i++]; if (!col) return ser;
+      return ser.replace(/(<c:dLbls>[\s\S]*?<a:defRPr\b[^>]*>\s*)<a:solidFill>[\s\S]*?<\/a:solidFill>/, `$1<a:solidFill><a:srgbClr val="${col}"/></a:solidFill>`);
+    });
+  }
+  if (fx.serLines && /<c:barChart>/.test(x) && !/<c:serLines>/.test(x)) {
+    const sl = fx.serLines === true ? {} : fx.serLines;
+    const ln = `<c:serLines><c:spPr><a:ln w="${sl.w || 6350}"><a:solidFill><a:srgbClr val="${sl.color || "808080"}"/></a:solidFill><a:prstDash val="${sl.dash || "sysDash"}"/></a:ln></c:spPr></c:serLines>`;
+    x = x.replace(/(<c:barChart>[\s\S]*?)(<c:axId)/, `$1${ln}$2`);
+  }
+  return x;
+}
 async function finalize(path, { colors = THEME_COLORS, name = STYLE ? "Reference: " + STYLE.source : "House style", template = false } = {}) {
   const zip = await JSZip.loadAsync(fs.readFileSync(path), { createFolders: false });
+  if (CHART_FIX.length)
+    for (const n of Object.keys(zip.files).filter((n) => /^ppt\/charts\/chart\d+\.xml$/.test(n)))
+      zip.file(n, applyChartFix(await zip.file(n).async("string")));
   // 1. theme: colours + Latin/East Asian fonts
   const tp = "ppt/theme/theme1.xml";
   let th = await zip.file(tp).async("string");
@@ -234,7 +259,7 @@ async function finalize(path, { colors = THEME_COLORS, name = STYLE ? "Reference
   fs.writeFileSync(path, await zip.generateAsync({ type: "nodebuffer", compression: "DEFLATE", createFolders: false }));
 }
 
-module.exports = { ROLES, TINTS, THEME_COLORS, EXTENDED, GRID, TYPE, FONT, LAYOUT, defineLayouts, newDeck, finalize, linkXml, useStyle };
+module.exports = { ROLES, TINTS, THEME_COLORS, EXTENDED, GRID, TYPE, FONT, LAYOUT, defineLayouts, newDeck, finalize, linkXml, useStyle, CHART_FIX };
 Object.defineProperty(module.exports, "W", { get: () => W, enumerable: true });
 Object.defineProperty(module.exports, "H", { get: () => H, enumerable: true });
 Object.defineProperty(module.exports, "STYLE", { get: () => STYLE, enumerable: true });
