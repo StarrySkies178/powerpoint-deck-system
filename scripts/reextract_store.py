@@ -89,26 +89,33 @@ def reextract(key, dry=False):
     pics = sorted(set(m for o in new for m in o["media"]) - set(m for o in whole.values() for m in o.get("media", [])))
     # parts and vectorised pictures are kept, but each colour in them gets the per-colour original the new extraction
     # recorded (objstore.DS + "c", v2.85), matched shape by shape (same cNvPr id) with their whole-slide object
-    recoloured = 0
+    recoloured = 0; fonted = set()
     for o in keep:
         w = newd.get(o.get("part_of") or "")
         if not w: continue
         fw, fp_ = O._frag(w), O._frag(o)
         byid = {}
-        for e in fw.iter(O.P + "sp", O.P + "cxnSp"):
+        for e in fw.iter(O.P + "sp", O.P + "cxnSp", O.P + "graphicFrame"):     # v2.196: + tables
             c = e.find("./*/p:cNvPr", O.NS)
             if c is not None: byid[c.get("id")] = e
         hit = False
-        for e in fp_.iter(O.P + "sp", O.P + "cxnSp"):
+        for e in fp_.iter(O.P + "sp", O.P + "cxnSp", O.P + "graphicFrame"):
             c = e.find("./*/p:cNvPr", O.NS); src = byid.get(c.get("id")) if c is not None else None
             if src is None: continue
             a_ = list(e.iter(O.A + "schemeClr")); b_ = list(src.iter(O.A + "schemeClr"))
-            if len(a_) != len(b_): continue
-            for x, y in zip(a_, b_):
-                if x.get("val") == y.get("val") and y.get(getattr(O, "DS", "") + "c"): x.set(O.DS + "c", y.get(O.DS + "c")); hit = True
+            if len(a_) == len(b_):
+                for x, y in zip(a_, b_):
+                    if x.get("val") == y.get("val") and y.get(getattr(O, "DS", "") + "c"): x.set(O.DS + "c", y.get(O.DS + "c")); hit = True
+            # v2.196 (C17): and each font the source deck names (ds:f, v2.111), so a part copied with fonts="original"
+            # keeps Arial where the deck's theme font is Calibri (Fusion 7, BeAnInnovator: parts cut before v2.111)
+            a_ = list(e.iter(O.A + "latin", O.A + "ea", O.A + "cs")); b_ = list(src.iter(O.A + "latin", O.A + "ea", O.A + "cs"))
+            if len(a_) == len(b_):
+                for x, y in zip(a_, b_):
+                    if x.tag == y.tag and y.get(O.DS + "f") and not x.get(O.DS + "f") and x.get("typeface") == y.get("typeface"):
+                        x.set(O.DS + "f", y.get(O.DS + "f")); hit = True; fonted.add(o["id"])
         if hit: O._store(o, fp_); recoloured += 1
     report = dict(key=key, whole_objects=len(newd), changed=len(changed), added=added, lost=lost, parts_given_colours=recoloured,
-                  shapes_added=sh_plus, shapes_removed=sh_minus, new_pictures=len(pics), parts_and_vectorised_kept=len(keep))
+                  parts_given_fonts=len(fonted), shapes_added=sh_plus, shapes_removed=sh_minus, new_pictures=len(pics), parts_and_vectorised_kept=len(keep))
     if dry: return report
     d = datetime.date.today().isoformat()
     shutil.copy(fp, os.path.join(ROOT, "archive", f"{key}_before-reextract_{d}_{datetime.datetime.now():%H%M}.jsonl.gz"))
