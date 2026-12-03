@@ -4,6 +4,7 @@ Previous versions of changed files are in `archive/`.
 
 | Version | Date | What changed | Why | Files touched |
 |---|---|---|---|---|
+| 2.179 | 2026-12-03 | B4 (v2.179): H02 year-label wrap investigated, no tool change | the wrap is in the original's LibreOffice render too; trial change taken back | bench/README.md, bench/mimic-held5/look.md, held2 H10 B, held3 H08 B, held5 H02 B rebuilt, B pictures |
 | 2.178 | 2026-12-03 | B3 (v2.178): extend narrows brackets and detail boxes with their item | held5 H07 B: 4th column's brackets kept the old width and ran together | Generators/objstore.py, bench/README.md, held5 H07 B and its picture |
 | 2.177 | 2026-12-03 | B2 (v2.177): respace keeps grids, finds the list direction from siblings, keeps the list's own spacing | held5 H05 grid, H01 callout row, H08 label and value split | Generators/objstore.py, bench/README.md, held4 H05 B, held5 H08 B, their B pictures |
 | 2.176 | 2026-12-03 | B1 (v2.176): set_chart_data fills scatter and bubble charts with (x, y[, size]) points | held5 H01 B: bubble panel left out, set_chart_data wrote cat/val into bubble series | Generators/objstore.py, bench/README.md |

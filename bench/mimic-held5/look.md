@@ -18,3 +18,5 @@ Each case: layout_raw of A (floor), judge v3 A / B, my look A / B.
 Totals. A: judge OK 9/10, me OK 8/10 (H03 footer, H06 Chinese wrap). B: judge OK 6/10, me OK 6/10. (held4: A 8/10, B 4/10 by my look.)
 
 Copy faults found (next, one per run): C6 place()'s no-wrap rule for short labels must not catch CJK text (H06); C7 frame_object text in layout placeholders without their own list style takes the master's (H03 footer); C8 a copy keeps the source deck's presentation default text size (H10); C9 body placeholders with content on a slide kept as parts (H10 row 1). B gaps: set_chart_data on bubble charts; respace on grids, list direction and split parts (H01, H05, H08); extend drags brackets and detail boxes as labels (H07); set_texts keeps marR on combined boxes (H02); table_size keeps merges (H01, H04); picture-held labels (H08: reference chat).
+
+- 2026-12-03 (v2.179) correction: H02 B "2017E" wrap is in the original render too (LibreOffice, Synergy KOSE 16 axis cell); not a set_texts gap.
