@@ -911,6 +911,49 @@ def _regrid(f, db, tag=None):
         return True
     return False
 
+def set_bar_values(obj, bars, values, old_values=None, labels=None):
+    """v2.208 (held8 B gap, H02/H09): new lengths for drawn bars (shapes, not a native chart: a vectorised chart, a
+    chart drawn with rectangles). bars: top-level part indices (numbered as elements(obj) lists them), one per value.
+    The bars' common edge is the baseline: a shared left edge makes them horizontal bars growing right, a shared
+    bottom edge vertical bars growing up; that edge stays. The scale is old_values' (sum of lengths / sum of old
+    values) when given, else the longest bar keeps its length for the largest new value (as a chart rescales). A text
+    part just beyond a bar's end (its value label) moves with the end; labels (optional, one per bar) sets its text.
+    Returns the object; raises ValueError when the bars share no edge."""
+    obj = ungroup(obj); f = _frag(obj); kids = list(f)
+    if len(bars) != len(values): raise ValueError("one value per bar")
+    bbs = [_xfrm(kids[i]) for i in bars]
+    if any(b is None for b in bbs): raise ValueError("a bar has no box")
+    tol = 0.02 * max(max(b[2], b[3]) for b in bbs)
+    horiz = max(b[0] for b in bbs) - min(b[0] for b in bbs) <= tol
+    vert = max(b[1] + b[3] for b in bbs) - min(b[1] + b[3] for b in bbs) <= tol
+    if not horiz and not vert: raise ValueError("the bars share no baseline (left or bottom edge)")
+    L = [b[2] if horiz else b[3] for b in bbs]
+    if old_values: k = sum(L) / max(1e-9, sum(old_values))
+    else: j = max(range(len(L)), key=lambda i: L[i]); k = L[j] / max(1e-9, max(values))
+    texts = [(e, _xfrm(e)) for e in kids if _text(e).strip() and _xfrm(e)]
+    for n, (i, b, v) in enumerate(zip(bars, bbs, values)):
+        nl = max(0, v * k); d = nl - (b[2] if horiz else b[3])
+        if horiz: _set_xfrm(kids[i], b[0], b[1], nl, b[3]); end = b[0] + b[2]
+        else: _set_xfrm(kids[i], b[0], b[1] - d, b[2], nl); end = b[1]
+        for e, tb in texts:   # the value label just beyond the bar's end, across from the bar
+            if horiz:
+                c = tb[1] + tb[3] / 2
+                hit = b[1] <= c <= b[1] + b[3] and end - 0.1 * b[3] <= tb[0] <= end + 2 * b[3]
+            else:
+                c = tb[0] + tb[2] / 2
+                hit = b[0] <= c <= b[0] + b[2] and end - 2 * b[2] <= tb[1] + tb[3] <= end + 0.1 * b[2]
+            if not hit: continue
+            _set_xfrm(e, tb[0] + d, tb[1], tb[2], tb[3]) if horiz else _set_xfrm(e, tb[0], tb[1] - d, tb[2], tb[3])
+            if labels is not None:
+                ps = e.findall(".//a:p", NS)
+                if ps:
+                    rs = [r for r in ps[0].findall("a:r", NS)]
+                    if rs:
+                        rs[0].find("a:t", NS).text = str(labels[n])
+                        for r in rs[1:]: ps[0].remove(r)
+            break
+    return _store(obj, f)
+
 def swap(obj, i, other):
     """v2.146 (G2): the object with its top-level part i (usually a picture: a chart or diagram kept as an image)
     replaced by the object `other` (its vectorised version, e.g. case22-beaninnovator-007v3 for part 18 of 007),
