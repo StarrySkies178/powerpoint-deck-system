@@ -478,6 +478,11 @@ def frame_object(deck_path, slide_no, deck_key="deck"):
                 xml=etree.tostring(frag, encoding="unicode"))
 def _store(obj, frag):
     obj["xml"] = etree.tostring(frag, encoding="unicode")
+    if obj.get("pattern") == "frame" and obj.get("src_slide") and len(frag) == obj.get("n_shapes"):   # not element()
+        # v2.143 (G7): a deck's frame keeps the slide's box after an edit (set_texts, recolour ...), so it is placed
+        # at (0, 0, slide width, slide height) as before; re-measured, its box shrank to its shapes and that placing
+        # stretched it (footer at mid-slide)
+        obj["bbox"] = [0, 0] + list(obj["src_slide"]); return obj
     bbs = [_xfrm(el) for el in frag if _xfrm(el)]
     X0 = min(b[0] for b in bbs); Y0 = min(b[1] for b in bbs)
     obj["bbox"] = [X0, Y0, max(b[0] + b[2] for b in bbs) - X0, max(b[1] + b[3] for b in bbs) - Y0]
