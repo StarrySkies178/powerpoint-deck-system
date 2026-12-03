@@ -24,12 +24,10 @@
  "H03-persona-cards-case22-beaninnovator": {
   "original_from": "LibreOffice render, real fonts",
   "A": "built",
-  "handover_A": [
-   "(g) 15 of the original's 16 connector lines are missing"
-  ],
+  "handover_A": [],
   "B": "built",
   "handover_B": [],
-  "layout_raw": 0.7611,
+  "layout_raw": 0.8745,
   "floor": 0.734,
   "std": "11/11"
  },

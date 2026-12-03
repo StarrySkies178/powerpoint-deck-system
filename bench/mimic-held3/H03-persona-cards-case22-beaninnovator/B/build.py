@@ -11,7 +11,7 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "candidate.pptx")
 REF = os.path.join(ROOT, "Templates/Case-2022-BeAnInnovator-GenkiForest-rebuilt.pptx")
 d = o.load_deck(S, "case22-beaninnovator")
 SLIDE = d["case22-beaninnovator-007"]
-MEKKO_PIC, CONNECTORS = 18, range(56, 71)
+MEKKO_PIC, CONNECTORS = 18, ()   # v2.140 (G1): place() now takes straight lines; was range(56, 71)
 CARD3 = {1, 15, 46, 47, 48, 49, 50, 51}                 # Carol's card: icon, "&", name, age, text, "taste", channels, income
 SHIFT = {**{i: 0.20 for i in (5, 9, 10, 30, 31, 32, 38)},           # card 1: icon (3 parts), name, text, "brand", income
          **{i: 0.80 for i in (4, 6, 14, 39, 40, 41, 43, 44)}}      # card 2: icon (2 parts), "&", name, text, "taste", city, "stores"

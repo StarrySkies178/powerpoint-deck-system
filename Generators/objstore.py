@@ -1717,17 +1717,24 @@ def place(pptx_path, slide_no, obj, box_in, store_dir, keep_aspect=True, align="
     shape; an int puts it at that position among the slide's shapes (0 = back)."""
     X, Y, W, H = obj["bbox"]
     bx, by, bw, bh = [v * EMU for v in box_in]
-    s = min(bw / W, bh / H) if keep_aspect else None
-    tw, th = (W * s, H * s) if keep_aspect else (bw, bh)
+    # v2.140 (G1): a straight line has width or height 0; scale it by its other side, and keep the zero side zero
+    _r = lambda a, b: (a / b) if b else None
+    rx, ry = _r(bw, W), _r(bh, H)
+    if rx is None and ry is None: rx = ry = 1.0
+    elif rx is None: rx = ry
+    elif ry is None: ry = rx
+    W1, H1 = (W or 1), (H or 1)                           # divisors only; a zero side stays zero below
+    s = min(rx, ry) if keep_aspect else None
+    tw, th = (W * s, H * s) if keep_aspect else ((bw if W else 0), (bh if H else 0))
     ax = bx + (bw - tw) / 2 if align == "center" else bx
     ay = by + (bh - th) / 2
     if texts is not None: obj = set_texts(obj, texts)
     if colours == "original": obj = original_colours(obj)
     if fonts == "original": obj = original_fonts(obj)    # v2.111: the source deck's own fonts, for a copy
     frag = _strip_ds(_frag(obj))
-    k = s if keep_aspect else min(bw / W, bh / H)
+    k = s if keep_aspect else min(rx, ry)
     warnings = []
-    unit = abs(tw / W - 1) < 0.005 and abs(th / H - 1) < 0.005   # placed at its own size: text is left exactly as stored
+    unit = abs((tw / W if W else rx) - 1) < 0.005 and abs((th / H if H else ry) - 1) < 0.005   # placed at its own size: text is left exactly as stored
     if scale_text and not unit:
         for tb in frag.iter(P + "txBody"):                 # make inherited sizes explicit so they can scale/fit
             d = tb.find("a:lstStyle/a:lvl1pPr/a:defRPr", NS)
@@ -1738,7 +1745,7 @@ def place(pptx_path, slide_no, obj, box_in, store_dir, keep_aspect=True, align="
                 if not rp.get("sz"): rp.set("sz", base)
         for rpr in list(frag.iter(A + "rPr")) + list(frag.iter(A + "defRPr")) + list(frag.iter(A + "endParaRPr")):
             if rpr.get("sz"): rpr.set("sz", str(max(800, int(int(rpr.get("sz")) * k / 100) * 100)))
-        warnings = _autofit(frag, (bw / W) if not keep_aspect else k, (bh / H) if not keep_aspect else k)
+        warnings = _autofit(frag, rx if not keep_aspect else k, ry if not keep_aspect else k)
         if warnings and move_labels: warnings = _move_labels_out(frag, obj["bbox"], k, warnings)
     for el in frag.iter(P + "sp"):            # short labels: never wrap mid-word when resized (also at scale 1: a
                                               # stored box sized to its font can wrap under another font, see v2.80)
@@ -1759,7 +1766,7 @@ def place(pptx_path, slide_no, obj, box_in, store_dir, keep_aspect=True, align="
         else: cur.append(e)
     segs.append(cur)
     for gf in [e for e in frag if etree.QName(e).localname == "graphicFrame" and e.find(".//a:tbl", NS) is not None]:
-        frag.remove(gf); kx = tw / W; ky = th / H
+        frag.remove(gf); kx = tw / W1 if W else rx; ky = th / H1 if H else ry
         b = _xfrm(gf); _set_xfrm(gf, ax + (b[0] - X) * kx, ay + (b[1] - Y) * ky, b[2] * kx, b[3] * ky)
         for gc in gf.iter(A + "gridCol"): gc.set("w", str(int(int(gc.get("w")) * kx)))
         for tr in gf.iter(A + "tr"): tr.set("h", str(int(int(tr.get("h", "370840")) * ky)))
