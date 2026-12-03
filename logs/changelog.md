@@ -4,6 +4,7 @@ Previous versions of changed files are in `archive/`.
 
 | Version | Date | What changed | Why | Files touched |
 |---|---|---|---|---|
+| 2.148 | 2026-12-03 | G5: extend(obj, n, indices) redraws one arc of a cycle (segments along a fitted, possibly tilted ellipse) with n segments, keeping span, band, gaps, colours and arrowhead | held3 H10 B: no stage could be added | Generators/objstore.py, archive/objstore_before-fixG5_2026-12-03.py, bench/README.md, bench/mimic-held3/H10 B build.py and candidate, bench/review-mimic-held3*/H10 |
 | 2.147 | 2026-12-03 | G4: extend keeps rows of drawn parts at their size (gaps widen) with fewer rows; new objstore.slot_boxes(obj) | held3 H08 B: boxes taller than the chevrons | Generators/objstore.py, archive/objstore_before-fixG4_2026-12-03.py, bench/README.md, bench/mimic-held3/H08 B build.py and candidate, bench/review-mimic-held3*/H08 |
 | 2.146 | 2026-12-03 | G2: new objstore.drop(obj, indices) and objstore.swap(obj, i, other) (a picture part replaced by its vectorised object) | held3 H01-H04: no way to remove one part or swap a picture part | Generators/objstore.py, archive/objstore_before-fixG2_2026-12-03.py, bench/README.md |
 | 2.145 | 2026-12-03 | G8: set_chart_data raises NeedsGenerator on an object with no native chart (was StopIteration), ValueError for an unknown chart name | held3 H02 builder hit StopIteration | Generators/objstore.py, archive/objstore_before-fixG8_2026-12-03.py, bench/README.md |

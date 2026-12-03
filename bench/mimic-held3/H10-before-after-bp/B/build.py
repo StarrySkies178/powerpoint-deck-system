@@ -1,6 +1,6 @@
 # H10 build B, step 2 (run in B/ after build.js): the deck's frame with new footer text and page number, and the
-# stored diagram bp-038 in its original design. The diagram has no text; its item count could not be changed
-# (extend raises NeedsGenerator, see report.md, Tool gaps), so it is placed as is.
+# stored diagram bp-038 in its original design. The diagram has no text; v2.148: one stage more on each arc (extend on
+# an arc; it could not be changed before, see report.md, Tool gaps).
 import sys, os
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../.."))
 sys.path.insert(0, os.path.join(ROOT, "Generators"))
@@ -18,9 +18,8 @@ frame = o.set_texts(frame, [], fixed={0: [["RETAIL BANKING       ", "12"]]})
 print(o.place(OUT, 1, frame, tuple(v / EMU for v in frame["bbox"]), STORE, layer="back"))
 
 obj = o.get(STORE, "bp-038")
-try:
-    o.extend(obj, 7)                                   # one stage more: refused for this drawing (tool gap)
-except o.NeedsGenerator as e:
-    print("extend(bp-038, 7):", e)
+# v2.148 (G5): extend takes one arc of a cycle at a time: one stage more on each arc (upper: parts 4, 6, 5;
+# lower: parts 1, 3, 2, numbered as objstore.elements lists them). Placed at the original's box.
 X, Y, W, H = [v / EMU for v in obj["bbox"]]
+obj = o.extend(o.extend(obj, 4, indices=[4, 6, 5]), 4, indices=[1, 3, 2])
 print(o.place(OUT, 1, obj, (X, Y, W, H), STORE, colours="original", fonts="original"))

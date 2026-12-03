@@ -944,12 +944,152 @@ def extend(obj, n, indices=None, strict=True):
     """Change the count in place when the layout is regular; otherwise raise NeedsGenerator(pattern).
     A territory map (pattern "map", v2.135) can lose items: see _extend_map."""
     if obj.get("pattern") == "map": return _extend_map(obj, n, indices)
+    if indices and len(indices) >= 2:          # v2.148 (G5): one arc of a cycle, drawn as segments on an ellipse
+        r = _extend_arc(obj, n, indices)
+        if r is not None: return r
     try:
         return _extend(obj, n, indices, strict)
     except NeedsGenerator:
         raise
     except ValueError as e:
         raise NeedsGenerator(_route(obj, str(e)))
+
+def _poly_pts(el):
+    """The outline points (EMU, slide coordinates) of a custom shape drawn as one polyline path, else None."""
+    cg = el.find("p:spPr/a:custGeom", NS); bb = _xfrm(el)
+    if cg is None or not bb: return None
+    pl = cg.find("a:pathLst", NS)
+    if pl is None or len(pl) != 1: return None
+    path = pl[0]; w, h = int(path.get("w") or bb[2] or 1), int(path.get("h") or bb[3] or 1); pts = []
+    for c in path:
+        if etree.QName(c).localname not in ("moveTo", "lnTo"): continue
+        pt = c.find("a:pt", NS); pts.append((bb[0] + int(pt.get("x")) * bb[2] / max(w, 1), bb[1] + int(pt.get("y")) * bb[3] / max(h, 1)))
+    return pts if len(pts) >= 8 else None
+
+def _fit_ellipse(pts):
+    """Ellipse A x^2 + B xy + C y^2 + D x + E y = 1 by least squares -> (x0, y0, a, b, theta) or None (tilt allowed)."""
+    if len(pts) < 10: return None
+    mx = sum(p[0] for p in pts) / len(pts); my = sum(p[1] for p in pts) / len(pts); sc = 914400.0
+    M = [[0.0] * 6 for _ in range(5)]
+    for x, y in pts:
+        x, y = (x - mx) / sc, (y - my) / sc; v = (x * x, x * y, y * y, x, y)
+        for i in range(5):
+            for j in range(5): M[i][j] += v[i] * v[j]
+            M[i][5] += v[i]
+    for c in range(5):
+        piv = max(range(c, 5), key=lambda r: abs(M[r][c]))
+        if abs(M[piv][c]) < 1e-12: return None
+        M[c], M[piv] = M[piv], M[c]
+        for r in range(5):
+            if r != c:
+                k = M[r][c] / M[c][c]; M[r] = [M[r][i] - k * M[c][i] for i in range(6)]
+    A_, B_, C_, D_, E_ = (M[i][5] / M[i][i] for i in range(5))
+    det = 4 * A_ * C_ - B_ * B_
+    if det <= 0: return None
+    x0 = (B_ * E_ - 2 * C_ * D_) / det; y0 = (B_ * D_ - 2 * A_ * E_) / det
+    Fc = A_ * x0 * x0 + B_ * x0 * y0 + C_ * y0 * y0 + D_ * x0 + E_ * y0 - 1
+    th = 0.5 * math.atan2(B_, A_ - C_); c, s_ = math.cos(th), math.sin(th)
+    l1 = A_ * c * c + B_ * c * s_ + C_ * s_ * s_; l2 = A_ * s_ * s_ - B_ * c * s_ + C_ * c * c
+    if Fc >= 0 or l1 <= 0 or l2 <= 0: return None
+    return (mx + x0 * sc, my + y0 * sc, math.sqrt(-Fc / l1) * sc, math.sqrt(-Fc / l2) * sc, th)
+
+def _extend_arc(obj, n, indices):
+    """v2.148 (G5): segments drawn one after another along part of an ellipse (a cycle's arc, BearingPoint 38) get
+    one more or fewer: the arc keeps its span, band, the gaps between segments and its arrowhead; the first
+    segment's colour stays first, the arrowed one stays last, the middle ones repeat. None when the parts are not
+    such an arc (extend then goes on as before)."""
+    obj = ungroup(obj); f = _frag(obj); kids = list(f)
+    if any(not 0 <= i < len(kids) for i in indices): return None
+    segs = [kids[i] for i in indices]; pts = [_poly_pts(e) for e in segs]
+    if any(p is None for p in pts): return None
+    def band(fit_, ps):
+        if not fit_: return None
+        x0_, y0_, a_, b_, t_ = fit_; c_, s2 = math.cos(t_), math.sin(t_)
+        r = sorted(math.hypot(((q[0] - x0_) * c_ + (q[1] - y0_) * s2) / a_, (-(q[0] - x0_) * s2 + (q[1] - y0_) * c_) / b_) for q in ps)
+        return r[len(r) // 10], r[-len(r) // 10 - 1]
+    own = [q for p in pts for q in p]; extra = []
+    fit = _fit_ellipse(own); bd = band(fit, own)
+    others = [_poly_pts(e) for j, e in enumerate(kids) if j not in indices]
+    others = [p for p in others if p]
+    while (not bd or bd[0] < 0.6) and others:      # one arc alone hardly fixes its ellipse: the cycle's other segments do
+        best = None
+        for p in others:
+            ft = _fit_ellipse(own + extra + p); b2 = band(ft, own + extra + p)
+            if b2 and (best is None or b2[0] > best[0][0]): best = (b2, p, ft)
+        if not best or (bd and best[0][0] <= bd[0]): break
+        bd, fit = best[0], best[2]; extra += best[1]; others.remove(best[1])
+    if not fit: return None
+    x0, y0, ea, eb, th = fit; ct, st_ = math.cos(th), math.sin(th)
+    def uv(q): dx, dy = q[0] - x0, q[1] - y0; return (dx * ct + dy * st_) / ea, (-dx * st_ + dy * ct) / eb
+    rn = lambda q: math.hypot(*uv(q))
+    allr = sorted(rn(q) for q in own + extra); h_ = len(allr) // 2
+    inner, outer = allr[h_ // 2], allr[h_ + h_ // 2]            # the band's two edges: medians of each half
+    if inner < 0.5 or outer > 1.5 or outer - inner > 0.6: return None
+    mids = []
+    for p in pts:
+        us = [uv(q) for q in p]; mids.append(math.atan2(sum(v for u, v in us), sum(u for u, v in us)))
+    base = mids[0]; unwrap = lambda t: base + ((t - base + math.pi) % (2 * math.pi)) - math.pi
+    ang = lambda q: unwrap(math.atan2(uv(q)[1], uv(q)[0]))
+    order = sorted(range(len(segs)), key=lambda i: unwrap(mids[i]))
+    lohi = {i: (min(ang(q) for q in pts[i]), max(ang(q) for q in pts[i])) for i in order}
+    if any(lohi[order[k + 1]][0] < lohi[order[k]][0] for k in range(len(order) - 1)): return None
+    if lohi[order[-1]][1] - lohi[order[0]][0] > 1.9 * math.pi: return None
+    sticks = lambda q: rn(q) > outer * 1.08 or rn(q) < inner * 0.92
+    head = {i: any(sticks(q) for q in pts[i]) for i in order}   # an arrowhead's flare leaves the band
+    d = -1 if head[order[0]] and not head[order[-1]] else 1   # the flow runs towards the arrowed end
+    if d < 0: order.reverse()
+    start = lohi[order[0]][0] if d > 0 else lohi[order[0]][1]
+    end = lohi[order[-1]][1] if d > 0 else lohi[order[-1]][0]
+    S = abs(end - start); m = len(order)
+    gaps = [((lohi[order[k + 1]][0] - lohi[order[k]][1]) if d > 0 else (lohi[order[k]][0] - lohi[order[k + 1]][1])) for k in range(m - 1)]
+    gap = max(0.0, sorted(gaps)[len(gaps) // 2]) if gaps else 0.0
+    arrow_last = head[order[-1]]
+    hp = [q for q in pts[order[-1]] if rn(q) > outer * 1.02 or rn(q) < inner * 0.98] if arrow_last else []
+    L_last = (lohi[order[-1]][1] - lohi[order[-1]][0]) if arrow_last else None
+    hl = 0.0; fo = fi = 0.0
+    if hp:
+        hl = (end - min(ang(q) for q in hp)) if d > 0 else (max(ang(q) for q in hp) - end)
+        hl = max(0.0, min(hl, L_last * 0.8)); fo = max(rn(q) for q in pts[order[-1]]) - outer; fi = inner - min(rn(q) for q in pts[order[-1]])
+    if n == m: return obj
+    if n < 1: raise NeedsGenerator(_route(obj, "an arc needs at least one segment"))
+    k_ = (n - 1) if arrow_last else n
+    each = ((S - (n - 1) * gap - (L_last or 0)) / k_) if k_ else 0
+    if k_ and each <= 0.25 * (S / m): raise NeedsGenerator(_route(obj, "too many segments for this arc"))
+    def ring_pt(t, r):
+        u, v = r * ea * math.cos(t), r * eb * math.sin(t)
+        return (x0 + u * ct - v * st_, y0 + u * st_ + v * ct)
+    def sector(a_, L, arrow):
+        e_ = a_ + d * (L - hl) if arrow else a_ + d * L; K = 36
+        o_ = [ring_pt(a_ + (e_ - a_) * k / K, outer) for k in range(K + 1)]
+        i_ = [ring_pt(a_ + (e_ - a_) * k / K, inner) for k in range(K + 1)]
+        tip = [ring_pt(e_, outer + max(fo, 0)), ring_pt(a_ + d * L, (outer + inner) / 2), ring_pt(e_, inner - max(fi, 0))] if arrow else []
+        return o_ + tip + i_[::-1]
+    mid_src = order[1:-1] or [order[0]]
+    srcs = [order[0]] + [mid_src[j % len(mid_src)] for j in range(n - 2)] + ([order[-1]] if n >= 2 else [])
+    if n == 1: srcs = [order[-1]]
+    news, t = [], start
+    for j, si in enumerate(srcs):
+        arrow = j == len(srcs) - 1 and arrow_last
+        L = L_last if arrow else each
+        poly = sector(t, L, arrow); t += d * (L + gap)
+        e = copy.deepcopy(segs[indices.index(indices[si])] if False else kids[indices[si]])
+        xs = [q[0] for q in poly]; ys = [q[1] for q in poly]; X0, Y0 = min(xs), min(ys); W_, H_ = max(xs) - X0, max(ys) - Y0
+        _set_xfrm(e, X0, Y0, W_, H_)
+        path = e.find("p:spPr/a:custGeom/a:pathLst", NS)[0]; path.set("w", str(int(W_))); path.set("h", str(int(H_)))
+        for c in list(path): path.remove(c)
+        for k, q in enumerate(poly):
+            c = etree.SubElement(path, A + ("moveTo" if k == 0 else "lnTo")); etree.SubElement(c, A + "pt", x=str(int(q[0] - X0)), y=str(int(q[1] - Y0)))
+        etree.SubElement(path, A + "close")
+        news.append(e)
+    at = min(list(f).index(e) for e in segs)
+    for e in segs: f.remove(e)
+    used = {int(c.get("id")) for c in f.iter(P + "cNvPr") if (c.get("id") or "").isdigit()}
+    nxt = max(used | {0}) + 1
+    for k, e in enumerate(news):
+        for c in e.iter(P + "cNvPr"): c.set("id", str(nxt)); nxt += 1
+        f.insert(at + k, e)
+    obj["id"] += f".arc{n}"; obj["extend_mode"] = "arc"
+    return _store(obj, f)
 
 def _extend_map(obj, n, indices=None):
     """v2.135: a territory map with n items instead of its labelled territories: the territories dropped are merged
