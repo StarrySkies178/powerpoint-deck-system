@@ -234,6 +234,30 @@ def profile(path, slides=None):
     ng = sorted([x for x in neutrals[:6] if x is not panel], key=lambda x: x[2])[:4]  # dark -> light
     greys = [c for c, a, L in ng]
     while len(greys) < 4: greys.append(["575757", "8C8C8C", "B4B4B4", "DCDCDC"][len(greys)])
+    if not T["title_x"]:
+        # v2.203 (C19): no slide had a title to measure (BearingPoint 170: its title placeholder is empty): take the
+        # title placeholder's own box (the slide's, or its layout's), its insets and anchor, and the master titleStyle's
+        # size, weight, font and colour, so a copy of such a slide still gets the deck's page and title box
+        for i in idx:
+            s = prs.slides[i - 1]; ctx = Ctx(prs, s)
+            ph = next((p for src in (s, s.slide_layout) for p in src.placeholders
+                       if p.placeholder_format.type is not None and int(p.placeholder_format.type) in (1, 3)), None)   # TITLE, CENTER_TITLE
+            if ph is None or ph.left is None or ph.width is None: continue
+            x, y, w, h = ph.left / EMU, ph.top / EMU, ph.width / EMU, ph.height / EMU
+            ms = s.slide_layout.slide_master.element.find(qn("p:txStyles") + "/" + qn("p:titleStyle") + "/" + qn("a:lvl1pPr") + "/" + qn("a:defRPr"))
+            pt = int(ms.get("sz")) / 100 if ms is not None and ms.get("sz") else 24
+            T["title_x"].append(x); T["title_y"].append(y); T["title_w"].append(w); T["title_h"].append(h); T["title_r"].append(min(W, x + w))
+            T["title_pt"].append(pt); T["title_bold"].append(ms is not None and ms.get("b") == "1")
+            lat = ms.find(qn("a:latin")) if ms is not None else None
+            if lat is not None and lat.get("typeface") and not lat.get("typeface").startswith("+"): T["title_font"].append(lat.get("typeface"))
+            sc = ms.find(qn("a:solidFill") + "/" + qn("a:srgbClr")) if ms is not None else None
+            if sc is not None: T["title_col"].append(sc.get("val").upper())
+            T["title_anchor"].append(inherited_anchor(ctx, ph))
+            il, it_, ir, ib = insets(ph); T["ins_l"].append(il); T["ins_t"].append(it_); T["ins_b"].append(ib)
+            th = pt / 72 * 1.2; an = T["title_anchor"][-1]
+            top = y + h - ib - th if an == "b" else (y + (h - th) / 2 if an == "ctr" else y + it_)
+            T["text_top"].append(top); T["text_bot"].append(top + th); T["nlines"].append(1); T["title_lines"].append(1)
+            break
     band = mode(T["band"]); rule = mode(T["rule"])
     prof = dict(
         source=os.path.basename(path), size=[round(W, 3), round(H, 3)],
