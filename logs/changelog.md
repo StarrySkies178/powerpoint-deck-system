@@ -4,6 +4,7 @@ Previous versions of changed files are in `archive/`.
 
 | Version | Date | What changed | Why | Files touched |
 |---|---|---|---|---|
+| 2.168 | 2026-12-03 | G18: L.start({deckFrame: true}) leaves the profile's footer and page number out; brief names it | held4 H01, H10: footer and page number drawn twice | bench/lib/bench_lib.js, bench/scripts/setup_heldout.py, archive/bench_lib_before-fixG18_2026-12-03.js, bench/README.md, held4 H10 A and B |
 | 2.166 | 2026-12-03 | G15: an unevenly stretched object with connectors gets the stretch written into its parts (unscaled group) | held4 H10 B: connectors through boxes | Generators/objstore.py, archive/objstore_before-fixG15_2026-12-03.py, bench/README.md, held4 H10 B |
 | 2.165 | 2026-12-03 | G12: drop(obj, indices, respace=True) closes up and centres the rest of the list; brief names it | held4 H05 B, H07 B: blank band after drop | Generators/objstore.py, archive/objstore_before-fixG12_2026-12-03.py, bench/scripts/setup_heldout.py, bench/README.md, held4 H05 B and H07 B |
 | 2.164 | 2026-12-03 | G11: extend's arc route refuses parts in a straight row or column and traced rectangles; tighter band test | held4 H03, H05: lists taken for arcs (v2.148 regression) | Generators/objstore.py, archive/objstore_before-fixG11_2026-12-03.py, bench/README.md |

@@ -116,10 +116,8 @@
   "A": "built",
   "handover_A": [],
   "B": "built",
-  "handover_B": [
-   "(b) one-line label wrapped onto 2 lines: 'Retail loan: application to payout in five working'"
-  ],
-  "layout_raw": 0.9592,
+  "handover_B": [],
+  "layout_raw": 1.0,
   "floor": 0.423,
   "std": "10/10"
  }
