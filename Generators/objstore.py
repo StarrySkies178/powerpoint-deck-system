@@ -2154,7 +2154,11 @@ def place(pptx_path, slide_no, obj, box_in, store_dir, keep_aspect=True, align="
     for el in frag.iter(P + "sp"):            # short labels: never wrap mid-word when resized (also at scale 1: a
                                               # stored box sized to its font can wrap under another font, see v2.80)
         if obj.get("pattern") == "frame": break   # v2.112: a deck's frame is copied as drawn, wrapping included
-        if not _filled(el) and (len(_text(el).split()) <= 3 or _one_line(el)):
+        # v2.173 (C6): CJK text has no spaces between words: each CJK character counts as a word, so a paragraph of
+        # Chinese is not taken for a short label (RB 400's pillar texts ran on one line into the next pillar)
+        t_ = _text(el); n_cjk = len(re.findall(r"[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af\uff00-\uffef]", t_))
+        words = len(re.sub(r"[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af\uff00-\uffef]", " ", t_).split()) + n_cjk
+        if not _filled(el) and ((words <= 3 if n_cjk else len(t_.split()) <= 3) or _one_line(el)):
             bp = el.find("p:txBody/a:bodyPr", NS)
             if bp is not None: bp.set("wrap", "none")
     for bp in frag.iter(A + "bodyPr"):        # a box that must not wrap must not resize either: LibreOffice 26 wraps a

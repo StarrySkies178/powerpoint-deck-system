@@ -10,7 +10,7 @@
   {
    "check": "title position",
    "ok": true,
-   "detail": "ref left 5.28 top 1.61; got left 5.28 top 1.54 in"
+   "detail": "ref left 5.28 top 1.61; got left 5.28 top 1.61 in"
   },
   {
    "check": "title size",
@@ -58,8 +58,8 @@
    "detail": "all colours in the reference palette"
   }
  ],
- "layout": 0.93,
- "visual": 0.93,
+ "layout": 1.0,
+ "visual": 0.98,
  "n_std": 11,
  "n_std_ok": 11,
  "candidate": {
@@ -70,7 +70,7 @@
   "title": {
    "text": "使命Mission企业为什么存在",
    "left_in": 5.281,
-   "top_in": 1.541,
+   "top_in": 1.608,
    "box": [
     5.281,
     1.467,
