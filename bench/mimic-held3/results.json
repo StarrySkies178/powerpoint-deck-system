@@ -79,8 +79,7 @@
    "(a) text overlaps: '<label>' and '<label>'",
    "(a) text overlaps: '<label>' and '<label>'",
    "(a) text overlaps: '<label>' and '<label>'",
-   "(a) text overlaps: '<label>' and '<label>'",
-   "(h?) 2 run(s) in Arial where the original has Times New Roman, e.g. '06' (a note: does not fail the check)"
+   "(a) text overlaps: '<label>' and '<label>'"
   ],
   "B": "built",
   "handover_B": [
@@ -114,7 +113,7 @@
    "(a) text overlaps: 'carry' and 'carry'",
    "(a) text overlaps: '20%' and '20%'"
   ],
-  "layout_raw": 0.9898,
+  "layout_raw": 1.0,
   "floor": 0.509,
   "std": "11/11"
  },

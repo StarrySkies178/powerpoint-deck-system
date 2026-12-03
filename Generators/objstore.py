@@ -152,7 +152,10 @@ FILLER = re.compile(r"^(text( \d+)?|header|heading|headline|title( text)?|sub-?t
 INSTRUCTION = re.compile(r"(graphic title goes here|chart title goes here|subtitle runs here|^tip[:!]|right-click|use this slide|click (here|on)|"
     r"insert appropriate|member firms|place notes|subtitle is \d+ ?point|this is an example of a tombstone|check language settings|"
     r"assign .*template|use .*template|copy and paste|keep source formatting|all phrases can be replaced|n\.b\.|"
-    r"last modified|<company name>|<message>|<title>|<footnote>|unit of measure|^\* ?\t?footnote|^source:? *source$|^source$)", re.I)
+    r"last modified|<company name>|<message>|<footnote>|unit of measure|^\* ?\t?footnote|^source:? *source$|^source$)", re.I)
+
+# v2.141 (G3): "<title>" left the list: inside a slide it is a column or box header to fill in (mono 27, 93, 97 ...);
+# the deck's own repeated "<TITLE>" box is frame (_frame_keys) and still leaves the content that way
 
 def _frame_keys(z, order):
     """Elements repeated on >=40% of a deck's slides (logos, 'Last Modified', company-name boxes) = frame, not content."""

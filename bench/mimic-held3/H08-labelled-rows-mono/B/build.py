@@ -27,7 +27,7 @@ rows = [("Track record", "Net TVPI* above 2.0x across the last two funds"),
         ("Strategy fit", "Early-stage focus, 60% of capital in Series A"),
         ("Terms", "Management fee at or below 2.0%, carry at 20%")]
 # slot reading order per row: the description box (top edge higher) before the chevron label
-texts = [t for r in rows for t in (r[1], r[0])]
+texts = ["Criterion", "Threshold"] + [t for r in rows for t in (r[1], r[0])]   # v2.141: the two column headers are slots now (left, right)
 x, y, w, h = [v / EMU for v in ob["bbox"]]
 o.place(deck, 1, ob, (x, y, w, h), STORE, texts=texts, colours="original", fonts="original", layer="top")
 print("ok")

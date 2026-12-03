@@ -10,5 +10,6 @@ W, H = fr["bbox"][2] / EMU, fr["bbox"][3] / EMU
 o.place(deck, 1, fr, (0, 0, W, H), STORE, colours="original", fonts="original", layer="back")
 ob = o.get(STORE, "mono-027")
 x, y, w, h = [v / EMU for v in ob["bbox"]]
-o.place(deck, 1, ob, (x, y, w, h), STORE, texts=["<label>"] * 10, colours="original", fonts="original", layer="top")
+# v2.141: the two column headers are slots now (were dropped as instruction text)
+o.place(deck, 1, ob, (x, y, w, h), STORE, texts=["<Title>"] * 2 + ["<label>"] * 10, colours="original", fonts="original", layer="top")
 print("ok")
