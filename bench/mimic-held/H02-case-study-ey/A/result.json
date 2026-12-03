@@ -10,7 +10,7 @@
   {
    "check": "title position",
    "ok": true,
-   "detail": "ref left 0.38 top 0.45; got left 0.38 top 0.34 in"
+   "detail": "ref left 0.38 top 0.45; got left 0.38 top 0.43 in"
   },
   {
    "check": "title size",
@@ -40,7 +40,7 @@
   {
    "check": "fonts",
    "ok": true,
-   "detail": "ref ['Arial', 'Calibri', 'Tahoma'], got ['Tahoma']"
+   "detail": "ref ['Arial', 'Calibri', 'Tahoma'], got ['Arial', 'Tahoma']"
   },
   {
    "check": "body margins",
@@ -53,8 +53,8 @@
    "detail": "all colours in the reference palette"
   }
  ],
- "layout": 0.88,
- "visual": 0.91,
+ "layout": 1.0,
+ "visual": 0.97,
  "n_std": 10,
  "n_std_ok": 9,
  "candidate": {
@@ -65,7 +65,7 @@
   "title": {
    "text": "Bringing patients into focusUsing analytics to create a 360-degree view",
    "left_in": 0.376,
-   "top_in": 0.335,
+   "top_in": 0.43,
    "box": [
     0.376,
     0.335,
@@ -88,6 +88,7 @@
   },
   "fonts": {
    "latin": [
+    "Arial",
     "Tahoma"
    ],
    "ea": [],

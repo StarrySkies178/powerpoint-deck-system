@@ -1,5 +1,5 @@
 """Write Objects/store/themes.json: for each reference deck, the theme fonts and text colour each slide inherits
-(v2.144, G6). place(fonts="original", colours="original") reads it, so a copy keeps the source deck's theme font
+(v2.144, G6), the theme's line widths (v2.162) and the deck's default text size and weight (v2.175, C8). place(fonts="original", colours="original") reads it, so a copy keeps the source deck's theme font
 (text the deck sets in "+mn-lt", or in no named font at all) and its default text colour (tx1), instead of taking
 the target deck's (house Arial, dark grey 313131).
 Usage (from the Powerpoint folder): python3 scripts/build_store_themes.py [--pptx-dir D]
@@ -32,12 +32,14 @@ for r in refs:
     pres = etree.fromstring(z.read("ppt/presentation.xml"))
     prels = {x.get("Id"): x.get("Target") for x in etree.fromstring(z.read("ppt/_rels/presentation.xml.rels"))}
     themes, idx = [], []
+    dt = o._pres_default_text(z)
     for s in pres.find("p:sldIdLst", o.NS):
         sname = "ppt/" + prels[s.get(o.RNS + "id")]
         t = dict(o._theme_font_names(z, sname)); c = o._theme_colors(z, sname)
         if c.get("tx1"): t["tx1"] = c["tx1"]
         lw = _line_widths(z, sname)                  # v2.162: the theme's line styles (chart series take style 2)
         if lw: t["lines"] = lw
+        if dt: t["deftxt"] = dt                      # v2.175 (C8): presentation default text size and weight
         if t not in themes: themes.append(t)
         idx.append(themes.index(t))
     out[r["key"]] = {"themes": themes, "slides": idx}

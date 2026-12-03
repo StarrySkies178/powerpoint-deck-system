@@ -121,6 +121,37 @@ def original_fonts(obj, theme=None):
                 (kids[-1].addnext(lat) if kids else rp.insert(0, lat))
     return _store(obj, f)
 
+def _pres_default_text(z):
+    """v2.175 (C8): the deck's presentation default text style, level 1 {"sz": 1600, "b": "1"} (only what it sets):
+    text that sets no size or weight anywhere takes it, so a copy must carry it into a deck with another default."""
+    try: pres = etree.fromstring(z.read("ppt/presentation.xml"))
+    except KeyError: return {}
+    d = pres.find("p:defaultTextStyle/a:lvl1pPr/a:defRPr", NS)
+    return {k: d.get(k) for k in ("sz", "b") if d is not None and d.get(k)}
+
+def _default_text(f, dt):
+    """v2.175 (C8): give runs that set no size (and, outside tables, no weight) the source deck's default text style
+    dt ({"sz", "b"}), unless the text body's own list style sets it for the paragraph's level. Placeholders and charts
+    are left alone (they inherit from their master and chart part)."""
+    if not dt: return
+    for tb in list(f.iter(P + "txBody", A + "txBody")):
+        sp = tb.getparent()
+        if sp.tag == P + "sp" and sp.find("p:nvSpPr/p:nvPr/p:ph", NS) is not None: continue
+        in_tbl = tb.tag == A + "txBody"
+        ls = tb.find("a:lstStyle", NS)
+        for p_ in tb.findall("a:p", NS):
+            pp = p_.find("a:pPr", NS); lvl = int(pp.get("lvl") or 0) if pp is not None else 0
+            ld = ls.find("a:lvl%dpPr/a:defRPr" % (lvl + 1), NS) if ls is not None else None
+            for k in ("sz", "b"):
+                if k not in dt or (k == "b" and in_tbl) or (ld is not None and ld.get(k)): continue
+                for rp in [r.find("a:rPr", NS) for r in p_.findall("a:r", NS) + p_.findall("a:fld", NS) + p_.findall("a:br", NS)] + [p_.find("a:endParaRPr", NS)]:
+                    if rp is None and k == "sz":
+                        continue
+                    if rp is not None and not rp.get(k): rp.set(k, dt[k])
+                for r in p_.findall("a:r", NS) + p_.findall("a:fld", NS):
+                    if r.find("a:rPr", NS) is None:
+                        rp = etree.Element(A + "rPr"); rp.set(k, dt[k]); r.insert(0, rp)
+
 _FILLS = ("noFill", "solidFill", "gradFill", "blipFill", "pattFill", "grpFill")
 def _text_colour_tx1(f, hx):
     """v2.144 (G6): text that names no colour inherits tx1 of the deck it lands in; give it the source's tx1."""
@@ -556,6 +587,7 @@ def frame_object(deck_path, slide_no, deck_key="deck"):
             lat = etree.Element(A + "latin"); lat.set("typeface", fonts["mn-lt"])
             kids = [c for c in rp if etree.QName(c).localname in ("ln", "noFill", "solidFill", "gradFill", "blipFill", "pattFill", "grpFill", "effectLst", "effectDag", "highlight", "uLnTx", "uLn", "uFillTx", "uFill")]
             (kids[-1].addnext(lat) if kids else rp.insert(0, lat))
+    _default_text(frag, _pres_default_text(z))           # v2.175 (C8): the deck's default text size and weight
     if not len(frag): raise ValueError(f"slide {slide_no} of {os.path.basename(deck_path)} has no frame")
     return dict(id=f"{deck_key}-{slide_no:03d}-frame", deck=deck_key, slide=slide_no, pattern="frame", title="frame", note="",
                 bbox=[0, 0, SW, SH], src_slide=[SW, SH], n_shapes=len(frag), text=" | ".join(filter(None, (_text(e)[:40] for e in frag)))[:200],
@@ -2168,6 +2200,8 @@ def place(pptx_path, slide_no, obj, box_in, store_dir, keep_aspect=True, align="
     if colours == "original": obj = original_colours(obj, _src_theme(obj, store_dir))   # v2.144: + source tx1
     if colours == "original" or fonts == "original": obj = _original_line_widths(obj, _src_theme(obj, store_dir))   # v2.162
     if fonts == "original": obj = original_fonts(obj, _src_theme(obj, store_dir))    # v2.111; v2.144: + theme font
+    if fonts == "original" and _src_theme(obj, store_dir).get("deftxt"):            # v2.175 (C8): + default text style
+        f_ = _frag(obj); _default_text(f_, _src_theme(obj, store_dir)["deftxt"]); obj = _store(obj, f_)
     frag = _strip_ds(_frag(obj))
     k = s if keep_aspect else min(rx, ry)
     warnings = []

@@ -54,7 +54,7 @@
   }
  ],
  "layout": 1.0,
- "visual": 0.99,
+ "visual": 1.0,
  "n_std": 10,
  "n_std_ok": 9,
  "candidate": {

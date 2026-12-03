@@ -10,12 +10,12 @@
   {
    "check": "title position",
    "ok": false,
-   "detail": "ref left 0.60 top 2.06; got left 3.09 top 2.01 in"
+   "detail": "ref left 0.60 top 2.06; got left 3.09 top 2.00 in"
   },
   {
    "check": "title size",
-   "ok": true,
-   "detail": "ref 18.0 pt, got 18.0 pt"
+   "ok": false,
+   "detail": "ref 18.0 pt, got 16.0 pt"
   },
   {
    "check": "title bold",
@@ -34,8 +34,8 @@
   },
   {
    "check": "body text size",
-   "ok": true,
-   "detail": "ref median 18.0 / min 18.0 pt; got 18.0 / 18.0 pt"
+   "ok": false,
+   "detail": "ref median 18.0 / min 18.0 pt; got 16.0 / 16.0 pt"
   },
   {
    "check": "fonts",
@@ -53,10 +53,10 @@
    "detail": "all colours in the reference palette"
   }
  ],
- "layout": 0.99,
- "visual": 0.98,
+ "layout": 1.0,
+ "visual": 1.0,
  "n_std": 10,
- "n_std_ok": 7,
+ "n_std_ok": 5,
  "candidate": {
   "size_in": [
    10.0,
@@ -65,7 +65,7 @@
   "title": {
    "text": "Text",
    "left_in": 3.09,
-   "top_in": 2.008,
+   "top_in": 2.0,
    "box": [
     2.991,
     1.821,
@@ -73,14 +73,14 @@
     1.378
    ],
    "above": 0,
-   "pt": 18.0,
+   "pt": 16.0,
    "bold": false,
    "font": "Arial",
    "colour": "646464"
   },
   "body": {
-   "median_pt": 18.0,
-   "min_pt": 18.0
+   "median_pt": 16.0,
+   "min_pt": 16.0
   },
   "margins": {
    "left_in": 0.505,
@@ -107,13 +107,13 @@
   "render_colours": [
    "E4E4E4",
    "FCE484",
-   "FCE49C",
    "FCE454",
+   "FCE49C",
    "CCCCCC",
    "FCFCCC",
    "FCFCB4",
-   "9C9C9C",
    "FCE46C",
+   "9C9C9C",
    "B4B4B4"
   ]
  }
