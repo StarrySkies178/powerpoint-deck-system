@@ -1,0 +1,52 @@
+{
+ "id": "H04-timeline-del",
+ "deck": "Deloitte-timesaver",
+ "slide": 199,
+ "kind": "timeline",
+ "suite": "held-out",
+ "palette": "deck",
+ "floor": {
+  "layout": 0.266,
+  "visual": 0.582,
+  "others": [
+   178,
+   206,
+   143,
+   160,
+   7,
+   249,
+   181,
+   132
+  ],
+  "deck_colours": [
+   "0C0C6C",
+   "0C246C",
+   "0C9CE4",
+   "242424",
+   "24B4E4",
+   "3C3C3C",
+   "3C8424",
+   "3CB4E4",
+   "545454",
+   "54B4E4",
+   "6C6C6C",
+   "6C84B4",
+   "6CCCE4",
+   "848484",
+   "84B40C",
+   "84CC0C",
+   "9C9C9C",
+   "9CCC0C",
+   "9CE4FC",
+   "B4B4B4",
+   "B4CC0C",
+   "B4E4FC",
+   "CCCCCC",
+   "E40C24",
+   "E42424",
+   "E4243C",
+   "E4E4E4"
+  ]
+ },
+ "skip_checks": []
+}

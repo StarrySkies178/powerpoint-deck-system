@@ -1,0 +1,94 @@
+{
+ "source": "McKinsey-frequently-used.pptx",
+ "size": [
+  9.799,
+  7.351
+ ],
+ "fonts": {
+  "latin": "Arial",
+  "body": "Arial",
+  "ea": null
+ },
+ "title": {
+  "text_top": 0.25,
+  "text_bottom": 0.57,
+  "align_to": "top",
+  "x": 0.13,
+  "y": 0.25,
+  "w": 9.43,
+  "h": 0.32,
+  "ins_t": 0.0,
+  "ins_b": 0.0,
+  "pt": 19.0,
+  "lines": 1,
+  "bold": true,
+  "colour": "000000",
+  "anchor": "t",
+  "sub": null,
+  "band": null,
+  "rule": null
+ },
+ "crumb": null,
+ "body": {
+  "pt": 16.0,
+  "label_pt": 16.0,
+  "text": "000000"
+ },
+ "margins": {
+  "left": 0.57,
+  "right": 0.64,
+  "body_top": 1.39
+ },
+ "source_line": null,
+ "page": {
+  "right": 9.56,
+  "y": 7.12,
+  "h": 0.2,
+  "pt": 9,
+  "colour": "808080"
+ },
+ "footer": null,
+ "roles": {
+  "main": "333333",
+  "secondary": "333333",
+  "accent": "333333",
+  "text": "000000",
+  "grey1": "575757",
+  "grey2": "8C8C8C",
+  "grey3": "B4B4B4",
+  "grey4": "DCDCDC",
+  "panel": "F2F2F2",
+  "tint": "F2F2F2"
+ },
+ "colours_ranked": [],
+ "neutrals_ranked": [],
+ "chart": {
+  "value_axis": false,
+  "gridlines": false,
+  "pt": null
+ },
+ "table": {
+  "header_fill": null,
+  "header_text": null,
+  "body_fill": null,
+  "pt": null,
+  "header_rule": null,
+  "row_rule": null,
+  "header_bold": true,
+  "style": "bands"
+ },
+ "panel": null,
+ "theme": [
+  "000000",
+  "0000ee",
+  "0369a3",
+  "18a303",
+  "551a8b",
+  "8e03a3",
+  "a33e03",
+  "c9211e",
+  "c99c00",
+  "ffffff"
+ ],
+ "variants": {}
+}

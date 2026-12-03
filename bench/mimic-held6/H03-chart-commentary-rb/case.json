@@ -1,0 +1,47 @@
+{
+ "id": "H03-chart-commentary-rb",
+ "deck": "Roland-Berger-modules",
+ "slide": 420,
+ "kind": "chart-commentary",
+ "suite": "held-out",
+ "palette": "deck",
+ "floor": {
+  "layout": 0.401,
+  "visual": 0.617,
+  "others": [
+   15,
+   346,
+   402,
+   188,
+   141,
+   208,
+   50,
+   393
+  ],
+  "deck_colours": [
+   "0C0C0C",
+   "242424",
+   "246C6C",
+   "3C6C84",
+   "545454",
+   "6C6C6C",
+   "6C8484",
+   "848484",
+   "849CB4",
+   "84B4B4",
+   "9C9C9C",
+   "9CB4B4",
+   "9CB4CC",
+   "B4B4B4",
+   "B4B4CC",
+   "B4CCCC",
+   "B4CCE4",
+   "B4E4E4",
+   "CCCCCC",
+   "CCCCE4",
+   "CCE4E4",
+   "E4E4E4"
+  ]
+ },
+ "skip_checks": []
+}

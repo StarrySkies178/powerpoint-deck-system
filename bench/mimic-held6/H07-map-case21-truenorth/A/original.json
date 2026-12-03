@@ -1,0 +1,89 @@
+{
+ "size_in": [
+  13.333,
+  7.5
+ ],
+ "title": {
+  "text": "Store expansion: Xianfeng can segment areas into four “Zones” withdifferent priority levels and adopt sub-franchise oper",
+  "left_in": 0.612,
+  "top_in": 0.365,
+  "box": [
+   0.612,
+   0.365,
+   11.016,
+   0.907
+  ],
+  "above": 0,
+  "pt": 26.0,
+  "bold": true,
+  "font": "Arial",
+  "colour": "09090A"
+ },
+ "body": {
+  "median_pt": 13.0,
+  "min_pt": 7.5
+ },
+ "margins": {
+  "left_in": 0.512,
+  "right_in": 0.406
+ },
+ "fonts": {
+  "latin": [
+   "Arial"
+  ],
+  "ea": [],
+  "cjk": false
+ },
+ "source": {
+  "pt": 11.0,
+  "top_in": 7.182
+ },
+ "theme_colours": [
+  "000000",
+  "0000FF",
+  "1F497D",
+  "4BACC6",
+  "4F81BD",
+  "800080",
+  "8064A2",
+  "9BBB59",
+  "C0504D",
+  "EEECE1",
+  "F79646",
+  "FFFFFF"
+ ],
+ "render_colours": [
+  "0C0C54",
+  "0C2454",
+  "0C246C",
+  "0C9CFC",
+  "240C0C",
+  "24243C",
+  "3C240C",
+  "3C2424",
+  "3C3C54",
+  "3C3C6C",
+  "543C24",
+  "54546C",
+  "6C543C",
+  "6C546C",
+  "6C6C6C",
+  "6C6C84",
+  "6C849C",
+  "846C3C",
+  "846C54",
+  "848484",
+  "84849C",
+  "9C9C9C",
+  "9C9CB4",
+  "B4846C",
+  "B49C6C",
+  "B4B4B4",
+  "B4B4CC",
+  "CC9C6C",
+  "CCCCCC",
+  "CCCCE4",
+  "E4E4E4",
+  "E4E4FC"
+ ]
+}

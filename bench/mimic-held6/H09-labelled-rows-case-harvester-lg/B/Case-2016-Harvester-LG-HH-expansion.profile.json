@@ -1,0 +1,116 @@
+{
+ "source": "Case-2016-Harvester-LG-HH-expansion.pptx",
+ "size": [
+  10.0,
+  7.5
+ ],
+ "fonts": {
+  "latin": "Calibri",
+  "body": "Calibri",
+  "ea": null
+ },
+ "title": {
+  "text_top": 0.64,
+  "text_bottom": 1.51,
+  "align_to": "top",
+  "x": 0.04,
+  "y": 0.64,
+  "w": 8.61,
+  "h": 0.9,
+  "ins_t": 0.0,
+  "ins_b": 0.0,
+  "pt": 26.0,
+  "lines": 1,
+  "bold": false,
+  "colour": "FFFFFF",
+  "anchor": "t",
+  "sub": null,
+  "band": {
+   "colour": "C00000",
+   "x": 0.0,
+   "y": 0.6,
+   "w": 10.0,
+   "h": 1.03
+  },
+  "rule": null
+ },
+ "crumb": {
+  "x": 0.12,
+  "y": 0.14,
+  "pt": 18.0,
+  "bold": true,
+  "colours": [
+   "C0C0C0",
+   "000000"
+  ]
+ },
+ "body": {
+  "pt": 14.0,
+  "label_pt": 14.0,
+  "text": "000000"
+ },
+ "margins": {
+  "left": 0.16,
+  "right": 0.18,
+  "body_top": 1.85
+ },
+ "source_line": null,
+ "page": {
+  "right": 9.71,
+  "y": 7.22,
+  "h": 0.19,
+  "pt": 10.0,
+  "colour": "808080"
+ },
+ "footer": null,
+ "roles": {
+  "main": "C00000",
+  "secondary": "C00000",
+  "accent": "C00000",
+  "text": "000000",
+  "grey1": "969696",
+  "grey2": "D7D7D7",
+  "grey3": "B4B4B4",
+  "grey4": "DCDCDC",
+  "panel": "F2F2F2",
+  "tint": "F2F2F2"
+ },
+ "colours_ranked": [
+  "C00000"
+ ],
+ "neutrals_ranked": [
+  "D7D7D7",
+  "969696"
+ ],
+ "chart": {
+  "value_axis": false,
+  "gridlines": false,
+  "pt": null
+ },
+ "table": {
+  "header_fill": null,
+  "header_text": null,
+  "body_fill": null,
+  "pt": null,
+  "header_rule": null,
+  "row_rule": null,
+  "header_bold": true,
+  "style": "bands"
+ },
+ "panel": null,
+ "theme": [
+  "000000",
+  "0000FF",
+  "1F497D",
+  "4BACC6",
+  "4F81BD",
+  "800080",
+  "8064A2",
+  "9BBB59",
+  "C0504D",
+  "EEECE1",
+  "F79646",
+  "FFFFFF"
+ ],
+ "variants": {}
+}

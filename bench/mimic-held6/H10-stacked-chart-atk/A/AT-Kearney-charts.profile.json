@@ -1,0 +1,36 @@
+{
+ "source": "AT-Kearney-charts.ppt (slide 74, measured from original.json / original-1920.png; no profile in Style/refs)",
+ "size": [10.0, 7.5],
+ "fonts": { "latin": "Arial", "body": "Arial", "ea": null },
+ "title": {
+  "text_top": 0.83,
+  "text_bottom": 1.24,
+  "align_to": "top",
+  "x": 0.27,
+  "y": 0.88,
+  "w": 9.45,
+  "h": 0.36,
+  "pt": 24.0,
+  "lines": 1,
+  "bold": false,
+  "colour": "000000",
+  "anchor": "t",
+  "band": null,
+  "rule": null
+ },
+ "body": { "pt": 12.0, "label_pt": 12.0, "text": "000000" },
+ "margins": { "left": 0.22, "right": 0.22, "body_top": 1.7 },
+ "roles": {
+  "main": "9C0C0C",
+  "secondary": "3C3C84",
+  "accent": "E4843C",
+  "text": "000000",
+  "grey1": "000000",
+  "grey2": "6C6C6C",
+  "grey3": "9C9C9C",
+  "grey4": "CCCCCC",
+  "panel": "E4E4E4"
+ },
+ "chart": { "value_axis": true, "gridlines": false, "pt": 12.0 },
+ "table": { "header_fill": "9C0C0C", "header_text": "FFFFFF", "body_fill": "E4E4E4", "pt": 12.0 }
+}

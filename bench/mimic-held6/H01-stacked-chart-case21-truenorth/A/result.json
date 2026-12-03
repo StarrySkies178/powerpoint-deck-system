@@ -1,0 +1,129 @@
+{
+ "id": "H01-stacked-chart-case21-truenorth",
+ "passed": true,
+ "standards": [
+  {
+   "check": "slide size",
+   "ok": true,
+   "detail": "ref [13.333, 7.5] in, got [13.333, 7.5] in"
+  },
+  {
+   "check": "title position",
+   "ok": true,
+   "detail": "ref left 6.97 top 0.55; got left 6.97 top 0.55 in"
+  },
+  {
+   "check": "title size",
+   "ok": true,
+   "detail": "ref 27.0 pt, got 27.0 pt"
+  },
+  {
+   "check": "title bold",
+   "ok": true,
+   "detail": "ref True, got True"
+  },
+  {
+   "check": "title colour",
+   "ok": true,
+   "detail": "ref #030304, got #030304 (ΔE 0)"
+  },
+  {
+   "check": "title font",
+   "ok": true,
+   "detail": "ref Arial, got Arial"
+  },
+  {
+   "check": "body text size",
+   "ok": true,
+   "detail": "ref median 13.0 / min 7.5 pt; got 13.0 / 7.5 pt"
+  },
+  {
+   "check": "fonts",
+   "ok": true,
+   "detail": "ref ['Arial'], got ['Arial']"
+  },
+  {
+   "check": "body margins",
+   "ok": true,
+   "detail": "ref L 0.38 R 0.12; got L 0.38 R 0.12 in"
+  },
+  {
+   "check": "colours",
+   "ok": true,
+   "detail": "all colours in the reference palette"
+  },
+  {
+   "check": "source line",
+   "ok": true,
+   "detail": "ref 10.5 pt at 7.18 in; got 10.5 pt at 7.18 in"
+  }
+ ],
+ "layout": 0.92,
+ "visual": 0.92,
+ "n_std": 11,
+ "n_std_ok": 11,
+ "candidate": {
+  "size_in": [
+   13.333,
+   7.5
+  ],
+  "title": {
+   "text": "lower-tier cities",
+   "left_in": 6.975,
+   "top_in": 0.552,
+   "box": [
+    6.975,
+    0.847,
+    2.543,
+    0.359
+   ],
+   "above": 0,
+   "pt": 27.0,
+   "bold": true,
+   "font": "Arial",
+   "colour": "030304"
+  },
+  "body": {
+   "median_pt": 13.0,
+   "min_pt": 7.5
+  },
+  "margins": {
+   "left_in": 0.379,
+   "right_in": 0.124
+  },
+  "fonts": {
+   "latin": [
+    "Arial"
+   ],
+   "ea": [],
+   "cjk": false
+  },
+  "source": {
+   "pt": 10.5,
+   "top_in": 7.178
+  },
+  "theme_colours": [
+   "002776",
+   "00A1DE",
+   "313131",
+   "575757",
+   "72C7E7",
+   "81BC00",
+   "8C8C8C",
+   "B4B4B4",
+   "DCDCDC",
+   "FFFFFF"
+  ],
+  "render_colours": [
+   "E4E4E4",
+   "CCCCCC",
+   "B4B4B4",
+   "54546C",
+   "9C9C9C",
+   "848484",
+   "6C6C6C",
+   "84CCE4",
+   "0C246C"
+  ]
+ }
+}

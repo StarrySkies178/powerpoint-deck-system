@@ -1,0 +1,73 @@
+{
+ "size_in": [
+  10.835,
+  7.5
+ ],
+ "title": {
+  "text": "Unit of measure",
+  "left_in": 0.148,
+  "top_in": 0.594,
+  "box": [
+   0.148,
+   0.594,
+   10.419,
+   0.284
+  ],
+  "above": 0,
+  "pt": 17.0,
+  "bold": false,
+  "font": "Arial",
+  "colour": "000000"
+ },
+ "body": {
+  "median_pt": 11.0,
+  "min_pt": 11.0
+ },
+ "margins": {
+  "left_in": 0.663,
+  "right_in": 0.856
+ },
+ "fonts": {
+  "latin": [
+   "Arial"
+  ],
+  "ea": [],
+  "cjk": false
+ },
+ "theme_colours": [
+  "000000",
+  "0000EE",
+  "0369A3",
+  "18A303",
+  "551A8B",
+  "8E03A3",
+  "A33E03",
+  "C9211E",
+  "C99C00",
+  "FFFFFF"
+ ],
+ "render_colours": [
+  "0C0C0C",
+  "242424",
+  "246C6C",
+  "3C6C84",
+  "545454",
+  "6C6C6C",
+  "6C8484",
+  "848484",
+  "849CB4",
+  "84B4B4",
+  "9C9C9C",
+  "9CB4B4",
+  "9CB4CC",
+  "B4B4B4",
+  "B4B4CC",
+  "B4CCCC",
+  "B4CCE4",
+  "B4E4E4",
+  "CCCCCC",
+  "CCCCE4",
+  "CCE4E4",
+  "E4E4E4"
+ ]
+}

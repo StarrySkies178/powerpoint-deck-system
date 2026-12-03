@@ -1,0 +1,149 @@
+{
+ "H01-stacked-chart-case21-truenorth": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [
+   "(b) one-line label wrapped onto 2 lines: '3.5%'",
+   "(b) one-line label wrapped onto 2 lines: '2021E'",
+   "(b) one-line label wrapped onto 2 lines: '2015'",
+   "(b) one-line label wrapped onto 2 lines: '2016'",
+   "(b) one-line label wrapped onto 2 lines: '2017'",
+   "(b) one-line label wrapped onto 2 lines: '2018'",
+   "(b) one-line label wrapped onto 2 lines: '2019'",
+   "(b) one-line label wrapped onto 2 lines: '2020'",
+   "(b) one-line label wrapped onto 2 lines: '2022E'",
+   "(b) one-line label wrapped onto 2 lines: '2023E'"
+  ],
+  "B": "built",
+  "handover_B": [
+   "(b) one-line label wrapped onto 2 lines: '2021E'",
+   "(b) one-line label wrapped onto 2 lines: '2015'",
+   "(b) one-line label wrapped onto 2 lines: '2016'",
+   "(b) one-line label wrapped onto 2 lines: '2017'",
+   "(b) one-line label wrapped onto 2 lines: '2018'",
+   "(b) one-line label wrapped onto 2 lines: '2019'",
+   "(b) one-line label wrapped onto 2 lines: '2020'",
+   "(b) one-line label wrapped onto 2 lines: '2022E'",
+   "(b) one-line label wrapped onto 2 lines: '2023E'"
+  ],
+  "layout_raw": 0.9784,
+  "floor": 0.72,
+  "std": "11/11"
+ },
+ "H02-value-chain-case-sssr-gree": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [
+   "(a) text overlaps: 'Gree' and 'average'",
+   "(b) one-line label wrapped onto 2 lines: 'bargaining power show offline strength'",
+   "(f) no text where the original has '2017 Bain Cup Case Competition | 05' (at 10.39, 7.27 in)"
+  ],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 0.986,
+  "floor": 0.75,
+  "std": "7/11"
+ },
+ "H03-chart-commentary-rb": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 0.9775,
+  "floor": 0.401,
+  "std": "9/10"
+ },
+ "H04-timeline-del": {
+  "original_from": "PowerPoint PDF export",
+  "A": "built",
+  "handover_A": [],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 1.0,
+  "floor": 0.266,
+  "std": "9/10"
+ },
+ "H05-text-columns-mck": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 0.8846,
+  "floor": 0.175,
+  "std": "10/10"
+ },
+ "H06-map-map": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [
+   "(a) text overlaps: 'é¾' and 'é»å¤§ä»åº'",
+   "(a) text overlaps: 'é¾' and 'æ·±æ°´æ­¥åº'",
+   "(a) text overlaps: 'ä¹' and 'é»å¤§ä»åº'",
+   "(a) text overlaps: 'ä¹' and 'æ·±æ°´æ­¥åº'",
+   "(a) text overlaps: 'é»å¤§ä»åº' and 'è§'",
+   "(a) text overlaps: 'é»å¤§ä»åº' and 'æ·±æ°´æ­¥åº'",
+   "(a) text overlaps: 'è§' and 'æ·±æ°´æ­¥åº'",
+   "(a) text overlaps: 'æ·±æ°´æ­¥åº' and 'æ²¹'",
+   "(a) text overlaps: 'åº' and 'å¡'",
+   "(a) text overlaps: 'åº' and 'ä¸åº'",
+   "(a) text overlaps: 'æº' and 'åº'",
+   "(a) text overlaps: 'åº' and 'æ¹¾ä»åº'"
+  ],
+  "B": "built",
+  "handover_B": [
+   "(a) text overlaps: '24' and 'ä¸­è¥¿åº'",
+   "(a) text overlaps: 'ä¹é¾å' and '19'"
+  ],
+  "layout_raw": 1.0,
+  "floor": 0.64,
+  "std": "10/11"
+ },
+ "H07-map-case21-truenorth": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 0.9806,
+  "floor": 0.633,
+  "std": "9/11"
+ },
+ "H08-opposing-mono": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [
+   "(a) text overlaps: 'Last' and 'ç²§'",
+   "(a) text overlaps: 'Modified:' and '10:14'",
+   "(a) text overlaps: 'Modified:' and 'æ¹°å±'"
+  ],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 0.449,
+  "floor": 0.578,
+  "std": "7/11"
+ },
+ "H09-labelled-rows-case-harvester-lg": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 1.0,
+  "floor": 0.635,
+  "std": "10/10"
+ },
+ "H10-stacked-chart-atk": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [
+   "(b) one-line label wrapped onto 2 lines: '100% scale with series lines'"
+  ],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 0.8997,
+  "floor": 0.481,
+  "std": "7/10"
+ }
+}

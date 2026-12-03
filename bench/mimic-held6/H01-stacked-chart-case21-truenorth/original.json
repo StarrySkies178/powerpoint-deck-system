@@ -1,0 +1,84 @@
+{
+ "size_in": [
+  13.333,
+  7.5
+ ],
+ "title": {
+  "text": "lower-tier cities",
+  "left_in": 6.975,
+  "top_in": 0.847,
+  "box": [
+   6.975,
+   0.847,
+   2.543,
+   0.359
+  ],
+  "above": 0,
+  "pt": 27.0,
+  "bold": true,
+  "font": "Arial",
+  "colour": "030304"
+ },
+ "body": {
+  "median_pt": 13.0,
+  "min_pt": 7.5
+ },
+ "margins": {
+  "left_in": 0.379,
+  "right_in": 0.124
+ },
+ "fonts": {
+  "latin": [
+   "Arial"
+  ],
+  "ea": [],
+  "cjk": false
+ },
+ "source": {
+  "pt": 10.5,
+  "top_in": 7.178
+ },
+ "theme_colours": [
+  "000000",
+  "0000FF",
+  "1F497D",
+  "4BACC6",
+  "4F81BD",
+  "800080",
+  "8064A2",
+  "9BBB59",
+  "C0504D",
+  "EEECE1",
+  "F79646",
+  "FFFFFF"
+ ],
+ "render_colours": [
+  "0C0C54",
+  "0C2454",
+  "0C246C",
+  "0C9CFC",
+  "3C240C",
+  "3C3C54",
+  "543C24",
+  "545454",
+  "54546C",
+  "6C546C",
+  "6C6C6C",
+  "6C849C",
+  "846C3C",
+  "848484",
+  "84849C",
+  "84CCE4",
+  "9C9C9C",
+  "9C9CB4",
+  "B49C6C",
+  "B4B4B4",
+  "B4B4CC",
+  "CC9C6C",
+  "CCCCCC",
+  "CCCCE4",
+  "E4E4E4",
+  "E4E4FC",
+  "FCFCFC"
+ ]
+}

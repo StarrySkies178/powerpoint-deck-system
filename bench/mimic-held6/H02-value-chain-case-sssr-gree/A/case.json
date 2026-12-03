@@ -1,0 +1,37 @@
+{
+ "id": "H02-value-chain-case-sssr-gree",
+ "deck": "Case-2017-SSSR-GREE-online",
+ "slide": 10,
+ "kind": "value-chain",
+ "suite": "held-out",
+ "palette": "deck",
+ "floor": {
+  "layout": 0.75,
+  "visual": 0.648,
+  "others": [
+   23,
+   3,
+   18,
+   20,
+   29,
+   2,
+   8,
+   19
+  ],
+  "deck_colours": [
+   "6C6C6C",
+   "848484",
+   "9C9C9C",
+   "B4B4B4",
+   "CC0C0C",
+   "CCCCCC",
+   "E46C6C",
+   "E48484",
+   "E49C9C",
+   "E4E4E4",
+   "FCE4CC",
+   "FCE4E4"
+  ]
+ },
+ "skip_checks": []
+}

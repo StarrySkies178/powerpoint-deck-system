@@ -1,0 +1,46 @@
+{
+ "id": "H10-stacked-chart-atk",
+ "deck": "AT-Kearney-charts",
+ "slide": 74,
+ "kind": "stacked-chart",
+ "suite": "held-out",
+ "palette": "deck",
+ "floor": {
+  "layout": 0.481,
+  "visual": 0.566,
+  "others": [
+   225,
+   161,
+   136,
+   227,
+   31,
+   86,
+   32,
+   209
+  ],
+  "deck_colours": [
+   "3C3C84",
+   "6C6C6C",
+   "6C843C",
+   "84843C",
+   "84846C",
+   "848484",
+   "9C0C0C",
+   "9C2424",
+   "9C9C84",
+   "9C9C9C",
+   "B4B49C",
+   "B4B4B4",
+   "CC8484",
+   "CCCCB4",
+   "CCCCCC",
+   "E4843C",
+   "E4CCCC",
+   "E4E4E4",
+   "FC9C54",
+   "FCE4B4",
+   "FCE4E4"
+  ]
+ },
+ "skip_checks": []
+}

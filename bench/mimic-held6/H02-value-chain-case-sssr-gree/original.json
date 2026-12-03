@@ -1,0 +1,71 @@
+{
+ "size_in": [
+  13.333,
+  7.5
+ ],
+ "title": {
+  "text": "Greeshouldleverageitsestablishedstrongofflinepresencetohelpits developmentinonlinechannel",
+  "left_in": 0.386,
+  "top_in": 0.274,
+  "box": [
+   0.386,
+   0.211,
+   11.282,
+   0.85
+  ],
+  "above": 0.225,
+  "pt": 26.0,
+  "bold": false,
+  "font": "Arial MT",
+  "colour": "FFFFFF"
+ },
+ "body": {
+  "median_pt": 14.0,
+  "min_pt": 12.0
+ },
+ "margins": {
+  "left_in": 0.199,
+  "right_in": 0.199
+ },
+ "fonts": {
+  "latin": [
+   "Arial",
+   "Arial MT"
+  ],
+  "ea": [],
+  "cjk": false
+ },
+ "source": {
+  "pt": 12.0,
+  "top_in": 7.229
+ },
+ "theme_colours": [
+  "000000",
+  "0000FF",
+  "1F497D",
+  "4BACC6",
+  "4F81BD",
+  "800080",
+  "8064A2",
+  "9BBB59",
+  "C0504D",
+  "EEECE1",
+  "F79646",
+  "FFFFFF"
+ ],
+ "render_colours": [
+  "6C6C6C",
+  "848484",
+  "9C9C9C",
+  "B4B4B4",
+  "CC0C0C",
+  "CCCCCC",
+  "E46C6C",
+  "E48484",
+  "E49C9C",
+  "E4B4B4",
+  "E4E4E4",
+  "FCE4CC",
+  "FCE4E4"
+ ]
+}

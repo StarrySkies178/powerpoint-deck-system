@@ -1,0 +1,94 @@
+{
+ "source": "Roland-Berger-modules.pptx",
+ "size": [
+  10.835,
+  7.5
+ ],
+ "fonts": {
+  "latin": "Arial",
+  "body": "Arial",
+  "ea": null
+ },
+ "title": {
+  "text_top": 0.59,
+  "text_bottom": 0.88,
+  "align_to": "top",
+  "x": 0.15,
+  "y": 0.59,
+  "w": 10.42,
+  "h": 0.28,
+  "ins_t": 0.0,
+  "ins_b": 0.0,
+  "pt": 17.0,
+  "lines": 1,
+  "bold": false,
+  "colour": "000000",
+  "anchor": "t",
+  "sub": null,
+  "band": null,
+  "rule": null
+ },
+ "crumb": null,
+ "body": {
+  "pt": 11.0,
+  "label_pt": 11.0,
+  "text": "000000"
+ },
+ "margins": {
+  "left": 0.66,
+  "right": 0.86,
+  "body_top": 0.92
+ },
+ "source_line": null,
+ "page": {
+  "right": 10.83,
+  "y": 7.3,
+  "h": 0.15,
+  "pt": 9,
+  "colour": "808080"
+ },
+ "footer": null,
+ "roles": {
+  "main": "333333",
+  "secondary": "333333",
+  "accent": "333333",
+  "text": "000000",
+  "grey1": "575757",
+  "grey2": "8C8C8C",
+  "grey3": "B4B4B4",
+  "grey4": "DCDCDC",
+  "panel": "F2F2F2",
+  "tint": "F2F2F2"
+ },
+ "colours_ranked": [],
+ "neutrals_ranked": [],
+ "chart": {
+  "value_axis": false,
+  "gridlines": false,
+  "pt": null
+ },
+ "table": {
+  "header_fill": null,
+  "header_text": null,
+  "body_fill": null,
+  "pt": null,
+  "header_rule": null,
+  "row_rule": null,
+  "header_bold": true,
+  "style": "bands"
+ },
+ "panel": null,
+ "theme": [
+  "000000",
+  "0000ee",
+  "0369a3",
+  "18a303",
+  "551a8b",
+  "8e03a3",
+  "a33e03",
+  "c9211e",
+  "c99c00",
+  "ffffff"
+ ],
+ "variants": {}
+}

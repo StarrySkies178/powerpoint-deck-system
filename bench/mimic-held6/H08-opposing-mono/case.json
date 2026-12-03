@@ -1,0 +1,33 @@
+{
+ "id": "H08-opposing-mono",
+ "deck": "Concept-graphics-mono",
+ "slide": 62,
+ "kind": "opposing",
+ "suite": "held-out",
+ "palette": "deck",
+ "floor": {
+  "layout": 0.578,
+  "visual": 0.783,
+  "others": [
+   152,
+   46,
+   18,
+   65,
+   123,
+   84,
+   176,
+   96
+  ],
+  "deck_colours": [
+   "0C0C0C",
+   "545454",
+   "6C6C6C",
+   "848484",
+   "9C9C9C",
+   "B4B4B4",
+   "CCCCCC",
+   "E4E4E4"
+  ]
+ },
+ "skip_checks": []
+}

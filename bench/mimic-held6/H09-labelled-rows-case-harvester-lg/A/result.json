@@ -1,0 +1,118 @@
+{
+ "id": "H09-labelled-rows-case-harvester-lg",
+ "passed": true,
+ "standards": [
+  {
+   "check": "slide size",
+   "ok": true,
+   "detail": "ref [10.0, 7.5] in, got [10.0, 7.5] in"
+  },
+  {
+   "check": "title position",
+   "ok": true,
+   "detail": "ref left 0.04 top 0.75; got left 0.04 top 0.75 in"
+  },
+  {
+   "check": "title size",
+   "ok": true,
+   "detail": "ref 26.0 pt, got 26.0 pt"
+  },
+  {
+   "check": "title bold",
+   "ok": true,
+   "detail": "ref False, got False"
+  },
+  {
+   "check": "title colour",
+   "ok": true,
+   "detail": "ref #FFFFFF, got #FFFFFF (ΔE 0)"
+  },
+  {
+   "check": "title font",
+   "ok": true,
+   "detail": "ref Calibri, got Calibri"
+  },
+  {
+   "check": "body text size",
+   "ok": true,
+   "detail": "ref median 14.0 / min 14.0 pt; got 14.0 / 14.0 pt"
+  },
+  {
+   "check": "fonts",
+   "ok": true,
+   "detail": "ref ['Calibri'], got ['Calibri']"
+  },
+  {
+   "check": "body margins",
+   "ok": true,
+   "detail": "ref L 0.16 R 0.18; got L 0.16 R 0.18 in"
+  },
+  {
+   "check": "colours",
+   "ok": true,
+   "detail": "all colours in the reference palette"
+  }
+ ],
+ "layout": 1.0,
+ "visual": 0.97,
+ "n_std": 10,
+ "n_std_ok": 10,
+ "candidate": {
+  "size_in": [
+   10.0,
+   7.5
+  ],
+  "title": {
+   "text": "C1Premium skin care market: Emphasis on offline channel, especially department store",
+   "left_in": 0.04,
+   "top_in": 0.75,
+   "box": [
+    0.04,
+    0.64,
+    8.61,
+    0.927
+   ],
+   "above": 0.492,
+   "pt": 26.0,
+   "bold": false,
+   "font": "Calibri",
+   "colour": "FFFFFF"
+  },
+  "body": {
+   "median_pt": 14.0,
+   "min_pt": 14.0
+  },
+  "margins": {
+   "left_in": 0.157,
+   "right_in": 0.181
+  },
+  "fonts": {
+   "latin": [
+    "Calibri"
+   ],
+   "ea": [],
+   "cjk": false
+  },
+  "theme_colours": [
+   "000000",
+   "00A1DE",
+   "72C7E7",
+   "969696",
+   "B4B4B4",
+   "C00000",
+   "D7D7D7",
+   "DCDCDC",
+   "FFFFFF"
+  ],
+  "render_colours": [
+   "E4E4E4",
+   "CCCCCC",
+   "CC0C0C",
+   "9C9C9C",
+   "B4B4B4",
+   "848484",
+   "B40C0C",
+   "6C6C6C"
+  ]
+ }
+}

@@ -1,0 +1,116 @@
+{
+ "id": "H03-chart-commentary-rb",
+ "passed": false,
+ "standards": [
+  {
+   "check": "slide size",
+   "ok": true,
+   "detail": "ref [10.835, 7.5] in, got [10.835, 7.5] in"
+  },
+  {
+   "check": "title position",
+   "ok": true,
+   "detail": "ref left 0.15 top 0.66; got left 0.15 top 0.70 in"
+  },
+  {
+   "check": "title size",
+   "ok": true,
+   "detail": "ref 17.0 pt, got 17.0 pt"
+  },
+  {
+   "check": "title bold",
+   "ok": true,
+   "detail": "ref False, got False"
+  },
+  {
+   "check": "title colour",
+   "ok": true,
+   "detail": "ref #000000, got #000000 (ΔE 0)"
+  },
+  {
+   "check": "title font",
+   "ok": true,
+   "detail": "ref Arial, got Arial"
+  },
+  {
+   "check": "body text size",
+   "ok": false,
+   "detail": "ref median 11.0 / min 11.0 pt; got 9.9 / 9.9 pt"
+  },
+  {
+   "check": "fonts",
+   "ok": true,
+   "detail": "ref ['Arial'], got ['Arial']"
+  },
+  {
+   "check": "body margins",
+   "ok": true,
+   "detail": "ref L 0.66 R 0.86; got L 0.68 R 0.93 in"
+  },
+  {
+   "check": "colours",
+   "ok": true,
+   "detail": "all colours in the reference palette"
+  }
+ ],
+ "layout": 0.96,
+ "visual": 0.93,
+ "n_std": 10,
+ "n_std_ok": 9,
+ "candidate": {
+  "size_in": [
+   10.835,
+   7.5
+  ],
+  "title": {
+   "text": "Unit of measure",
+   "left_in": 0.15,
+   "top_in": 0.703,
+   "box": [
+    0.15,
+    0.59,
+    10.42,
+    0.627
+   ],
+   "above": 0,
+   "pt": 17.0,
+   "bold": false,
+   "font": "Arial",
+   "colour": "000000"
+  },
+  "body": {
+   "median_pt": 9.9,
+   "min_pt": 9.9
+  },
+  "margins": {
+   "left_in": 0.681,
+   "right_in": 0.933
+  },
+  "fonts": {
+   "latin": [
+    "Arial"
+   ],
+   "ea": [],
+   "cjk": false
+  },
+  "theme_colours": [
+   "000000",
+   "00A1DE",
+   "333333",
+   "575757",
+   "72C7E7",
+   "8C8C8C",
+   "B4B4B4",
+   "DCDCDC",
+   "FFFFFF"
+  ],
+  "render_colours": [
+   "E4E4E4",
+   "CCCCCC",
+   "B4B4B4",
+   "9C9C9C",
+   "848484",
+   "CCE4E4"
+  ]
+ }
+}

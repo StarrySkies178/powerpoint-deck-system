@@ -1,0 +1,92 @@
+[
+ {
+  "id": "H01-stacked-chart-case21-truenorth",
+  "deck": "Case-2021-TrueNorth-Xianfeng-rebuilt",
+  "key": "case21-truenorth",
+  "slide": 4,
+  "object": "case21-truenorth-004",
+  "why": "native chart",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H02-value-chain-case-sssr-gree",
+  "deck": "Case-2017-SSSR-GREE-online",
+  "key": "case-sssr-gree",
+  "slide": 10,
+  "object": "case-sssr-gree-010",
+  "why": "table",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H03-chart-commentary-rb",
+  "deck": "Roland-Berger-modules",
+  "key": "rb",
+  "slide": 420,
+  "object": "rb-420",
+  "why": "connectors",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H04-timeline-del",
+  "deck": "Deloitte-timesaver",
+  "key": "del",
+  "slide": 199,
+  "object": "del-199",
+  "why": "timeline",
+  "original_from": "PowerPoint PDF export"
+ },
+ {
+  "id": "H05-text-columns-mck",
+  "deck": "McKinsey-frequently-used",
+  "key": "mck",
+  "slide": 173,
+  "object": "mck-173",
+  "why": "text-led",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H06-map-map",
+  "deck": "Maps-world-US-China",
+  "key": "map",
+  "slide": 11,
+  "object": "map-011",
+  "why": "Chinese",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H07-map-case21-truenorth",
+  "deck": "Case-2021-TrueNorth-Xianfeng-rebuilt",
+  "key": "case21-truenorth",
+  "slide": 10,
+  "object": "case21-truenorth-010",
+  "why": "random",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H08-opposing-mono",
+  "deck": "Concept-graphics-mono",
+  "key": "mono",
+  "slide": 62,
+  "object": "mono-062",
+  "why": "random",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H09-labelled-rows-case-harvester-lg",
+  "deck": "Case-2016-Harvester-LG-HH-expansion",
+  "key": "case-harvester-lg",
+  "slide": 18,
+  "object": "case-harvester-lg-018",
+  "why": "random",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H10-stacked-chart-atk",
+  "deck": "AT-Kearney-charts",
+  "key": "atk",
+  "slide": 74,
+  "object": "atk-074",
+  "why": "random",
+  "original_from": "LibreOffice render, real fonts"
+ }
+]

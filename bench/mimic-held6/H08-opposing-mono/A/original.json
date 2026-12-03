@@ -1,0 +1,63 @@
+{
+ "size_in": [
+  11.708,
+  8.28
+ ],
+ "title": {
+  "text": "<Section Ghost>",
+  "left_in": 2.147,
+  "top_in": 0.815,
+  "box": [
+   2.097,
+   0.764,
+   7.5,
+   0.367
+  ],
+  "above": 0.559,
+  "pt": 19.0,
+  "bold": false,
+  "font": "Times New Roman",
+  "colour": "EEEEEE"
+ },
+ "body": {
+  "median_pt": 8.0,
+  "min_pt": 6.0
+ },
+ "margins": {
+  "left_in": 0.028,
+  "right_in": 2.111
+ },
+ "fonts": {
+  "latin": [
+   "Arial",
+   "Times New Roman"
+  ],
+  "ea": [
+   "Arial",
+   "Times New Roman"
+  ],
+  "cjk": true
+ },
+ "theme_colours": [
+  "000000",
+  "0000EE",
+  "0369A3",
+  "18A303",
+  "551A8B",
+  "8E03A3",
+  "A33E03",
+  "C9211E",
+  "C99C00",
+  "FFFFFF"
+ ],
+ "render_colours": [
+  "0C0C0C",
+  "545454",
+  "6C6C6C",
+  "848484",
+  "9C9C9C",
+  "B4B4B4",
+  "CCCCCC",
+  "E4E4E4"
+ ]
+}
