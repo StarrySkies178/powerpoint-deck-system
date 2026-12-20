@@ -7,14 +7,13 @@
    "(b) one-line label wrapped onto 2 lines: 'Channel Expansion'",
    "(b) one-line label wrapped onto 2 lines: 'Product Optimization'",
    "(b) one-line label wrapped onto 2 lines: 'Innovation'",
-   "(b) one-line label wrapped onto 2 lines: '2026 total revenue'",
-   "(h?) 58 run(s) in Calibri where the original has Arial, e.g. 'GENKI FOREST' (a note: does not fail the check)"
+   "(b) one-line label wrapped onto 2 lines: '2026 total revenue'"
   ],
   "B": "built",
   "handover_B": [],
-  "layout_raw": 0.862,
+  "layout_raw": 0.8811,
   "floor": 0.696,
-  "std": "11/12"
+  "std": "12/12"
  },
  "H02-persona-cards-case-jaguar-amorepacific": {
   "original_from": "LibreOffice render, real fonts",
@@ -32,7 +31,7 @@
   "handover_A": [],
   "B": "built",
   "handover_B": [],
-  "layout_raw": 0.9623,
+  "layout_raw": 0.9686,
   "floor": 0.759,
   "std": "11/11"
  },

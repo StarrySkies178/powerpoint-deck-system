@@ -36,7 +36,7 @@
   ],
   "B": "built",
   "handover_B": [],
-  "layout_raw": 0.9298,
+  "layout_raw": 0.9786,
   "floor": 0.501,
   "std": "9/10"
  },
@@ -69,8 +69,10 @@
    "(a) text overlaps: 'A' and '...'"
   ],
   "B": "built",
-  "handover_B": [],
-  "layout_raw": 0.9695,
+  "handover_B": [
+   "(a) text overlaps: 'å¿' and 'Vision'"
+  ],
+  "layout_raw": 1.0,
   "floor": 0.544,
   "std": "11/11"
  },
@@ -100,7 +102,7 @@
   "handover_A": [],
   "B": "built",
   "handover_B": [],
-  "layout_raw": 0.9898,
+  "layout_raw": 1.0,
   "floor": 0.557,
   "std": "10/10"
  },
@@ -110,8 +112,8 @@
   "handover_A": [],
   "B": "built",
   "handover_B": [],
-  "layout_raw": 0.9953,
+  "layout_raw": 0.9857,
   "floor": 0.349,
-  "std": "7/10"
+  "std": "5/10"
  }
 }

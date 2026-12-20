@@ -58,8 +58,8 @@
    "detail": "ref 10.5 pt at 7.18 in; got 10.5 pt at 7.18 in"
   }
  ],
- "layout": 0.92,
- "visual": 0.92,
+ "layout": 0.95,
+ "visual": 0.94,
  "n_std": 11,
  "n_std_ok": 11,
  "candidate": {
@@ -103,15 +103,16 @@
    "top_in": 7.178
   },
   "theme_colours": [
-   "002776",
    "00A1DE",
-   "313131",
-   "575757",
+   "062060",
+   "111112",
+   "48516C",
+   "586A81",
+   "71859B",
    "72C7E7",
-   "81BC00",
-   "8C8C8C",
-   "B4B4B4",
-   "DCDCDC",
+   "7BCCEA",
+   "8A867B",
+   "A8C227",
    "FFFFFF"
   ],
   "render_colours": [
@@ -123,7 +124,8 @@
    "848484",
    "6C6C6C",
    "84CCE4",
-   "0C246C"
+   "0C246C",
+   "6CCCE4"
   ]
  }
 }

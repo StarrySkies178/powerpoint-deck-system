@@ -1,6 +1,6 @@
 {
  "id": "H02-value-chain-case-sssr-gree",
- "passed": false,
+ "passed": true,
  "standards": [
   {
    "check": "slide size",
@@ -10,27 +10,27 @@
   {
    "check": "title position",
    "ok": true,
-   "detail": "ref left 0.39 top 0.33; got left 0.40 top 0.44 in"
+   "detail": "ref left 0.39 top 0.33; got left 0.39 top 0.38 in"
   },
   {
    "check": "title size",
-   "ok": false,
-   "detail": "ref 26.0 pt, got 24.0 pt"
+   "ok": true,
+   "detail": "ref 26.0 pt, got 26.0 pt"
   },
   {
    "check": "title bold",
-   "ok": false,
-   "detail": "ref False, got True"
+   "ok": true,
+   "detail": "ref False, got False"
   },
   {
    "check": "title colour",
-   "ok": false,
-   "detail": "ref #FFFFFF, got #002776 (ΔE 97)"
+   "ok": true,
+   "detail": "ref #FFFFFF, got #FFFFFF (ΔE 0)"
   },
   {
    "check": "title font",
-   "ok": false,
-   "detail": "ref Arial MT, got Arial"
+   "ok": true,
+   "detail": "ref Arial MT, got Arial MT"
   },
   {
    "check": "body text size",
@@ -58,10 +58,10 @@
    "detail": "ref 12.0 pt at 7.23 in; got 12.0 pt at 7.23 in"
   }
  ],
- "layout": 0.94,
- "visual": 0.86,
+ "layout": 0.98,
+ "visual": 0.92,
  "n_std": 11,
- "n_std_ok": 7,
+ "n_std_ok": 11,
  "candidate": {
   "size_in": [
    13.333,
@@ -69,19 +69,19 @@
   ],
   "title": {
    "text": "Gree should leverage its established strong offline presence to help its development in online channel",
-   "left_in": 0.4,
-   "top_in": 0.437,
+   "left_in": 0.39,
+   "top_in": 0.375,
    "box": [
-    0.4,
-    0.3,
-    11.033,
-    0.85
+    0.39,
+    0.27,
+    11.28,
+    0.927
    ],
    "above": 0.225,
-   "pt": 24.0,
-   "bold": true,
-   "font": "Arial",
-   "colour": "002776"
+   "pt": 26.0,
+   "bold": false,
+   "font": "Arial MT",
+   "colour": "FFFFFF"
   },
   "body": {
    "median_pt": 14.0,
@@ -104,14 +104,13 @@
    "top_in": 7.228
   },
   "theme_colours": [
-   "002776",
+   "000000",
    "00A1DE",
-   "313131",
-   "575757",
    "72C7E7",
-   "81BC00",
-   "8C8C8C",
+   "959595",
    "B4B4B4",
+   "CC0000",
+   "D9D9D9",
    "DCDCDC",
    "FFFFFF"
   ],
@@ -121,11 +120,11 @@
    "CCCCCC",
    "B4B4B4",
    "9C9C9C",
-   "848484",
    "E48484",
-   "B40C0C",
+   "848484",
+   "E49C9C",
    "E4B4B4",
-   "FCE4E4"
+   "FCCCCC"
   ]
  }
 }

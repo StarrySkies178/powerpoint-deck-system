@@ -9,8 +9,8 @@
   },
   {
    "check": "title position",
-   "ok": false,
-   "detail": "ref left 0.61 top 0.47; got left 0.40 top 0.44 in"
+   "ok": true,
+   "detail": "ref left 0.61 top 0.47; got left 0.61 top 0.45 in"
   },
   {
    "check": "title size",
@@ -45,7 +45,7 @@
   {
    "check": "body margins",
    "ok": true,
-   "detail": "ref L 0.51 R 0.41; got L 0.40 R 0.41 in"
+   "detail": "ref L 0.51 R 0.41; got L 0.51 R 0.41 in"
   },
   {
    "check": "colours",
@@ -58,10 +58,10 @@
    "detail": "ref 11.0 pt at 7.18 in; got 11.0 pt at 7.18 in"
   }
  ],
- "layout": 0.95,
- "visual": 0.9,
+ "layout": 0.97,
+ "visual": 0.92,
  "n_std": 11,
- "n_std_ok": 9,
+ "n_std_ok": 10,
  "candidate": {
   "size_in": [
    13.333,
@@ -69,13 +69,13 @@
   ],
   "title": {
    "text": "Store expansion: Xianfeng can segment areas into four “Zones” withdifferent priority levels and adopt sub-franchise oper",
-   "left_in": 0.4,
-   "top_in": 0.437,
+   "left_in": 0.61,
+   "top_in": 0.448,
    "box": [
-    0.4,
-    0.3,
-    11.033,
-    0.85
+    0.61,
+    0.36,
+    11.02,
+    0.927
    ],
    "above": 0,
    "pt": 24.0,
@@ -88,7 +88,7 @@
    "min_pt": 7.5
   },
   "margins": {
-   "left_in": 0.4,
+   "left_in": 0.512,
    "right_in": 0.406
   },
   "fonts": {
@@ -103,15 +103,15 @@
    "top_in": 7.182
   },
   "theme_colours": [
-   "002776",
    "00A1DE",
-   "313131",
-   "575757",
+   "18A7F1",
+   "373738",
    "72C7E7",
-   "81BC00",
-   "8C8C8C",
-   "B4B4B4",
+   "747B90",
+   "76CBEF",
+   "C3C7D2",
    "DCDCDC",
+   "DCDCDD",
    "FFFFFF"
   ],
   "render_colours": [
@@ -123,8 +123,7 @@
    "0C9CFC",
    "848484",
    "6C849C",
-   "0C0C54",
-   "6C6C6C"
+   "0C0C54"
   ]
  }
 }

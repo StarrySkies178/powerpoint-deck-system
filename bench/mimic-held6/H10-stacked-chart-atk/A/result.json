@@ -49,14 +49,14 @@
   },
   {
    "check": "colours",
-   "ok": false,
-   "detail": "off-palette #CCCC6C"
+   "ok": true,
+   "detail": "all colours in the reference palette"
   }
  ],
- "layout": 0.81,
- "visual": 0.62,
+ "layout": 0.86,
+ "visual": 0.77,
  "n_std": 10,
- "n_std_ok": 7,
+ "n_std_ok": 8,
  "candidate": {
   "size_in": [
    10.0,
@@ -115,7 +115,7 @@
    "B4B49C",
    "84846C",
    "9C9C9C",
-   "CCCC6C",
+   "848484",
    "CCCCCC"
   ]
  }

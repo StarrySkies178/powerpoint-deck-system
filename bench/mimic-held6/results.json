@@ -26,7 +26,7 @@
    "(b) one-line label wrapped onto 2 lines: '2022E'",
    "(b) one-line label wrapped onto 2 lines: '2023E'"
   ],
-  "layout_raw": 0.9784,
+  "layout_raw": 0.987,
   "floor": 0.72,
   "std": "11/11"
  },
@@ -34,15 +34,16 @@
   "original_from": "LibreOffice render, real fonts",
   "A": "built",
   "handover_A": [
-   "(a) text overlaps: 'Gree' and 'average'",
+   "(a) text overlaps: 'distributors' and 'strong'",
    "(b) one-line label wrapped onto 2 lines: 'bargaining power show offline strength'",
+   "(b) one-line label wrapped onto 2 lines: 'Gree formed interest alliance with\tBroad offline s'",
    "(f) no text where the original has '2017 Bain Cup Case Competition | 05' (at 10.39, 7.27 in)"
   ],
   "B": "built",
   "handover_B": [],
-  "layout_raw": 0.986,
+  "layout_raw": 0.994,
   "floor": 0.75,
-  "std": "7/11"
+  "std": "11/11"
  },
  "H03-chart-commentary-rb": {
   "original_from": "LibreOffice render, real fonts",
@@ -106,23 +107,19 @@
   "handover_A": [],
   "B": "built",
   "handover_B": [],
-  "layout_raw": 0.9806,
+  "layout_raw": 0.9879,
   "floor": 0.633,
-  "std": "9/11"
+  "std": "10/11"
  },
  "H08-opposing-mono": {
   "original_from": "LibreOffice render, real fonts",
   "A": "built",
-  "handover_A": [
-   "(a) text overlaps: 'Last' and 'ç²§'",
-   "(a) text overlaps: 'Modified:' and '10:14'",
-   "(a) text overlaps: 'Modified:' and 'æ¹°å±'"
-  ],
+  "handover_A": [],
   "B": "built",
   "handover_B": [],
-  "layout_raw": 0.449,
+  "layout_raw": 1.0,
   "floor": 0.578,
-  "std": "7/11"
+  "std": "11/11"
  },
  "H09-labelled-rows-case-harvester-lg": {
   "original_from": "LibreOffice render, real fonts",
@@ -142,8 +139,8 @@
   ],
   "B": "built",
   "handover_B": [],
-  "layout_raw": 0.8997,
+  "layout_raw": 0.9261,
   "floor": 0.481,
-  "std": "7/10"
+  "std": "8/10"
  }
 }

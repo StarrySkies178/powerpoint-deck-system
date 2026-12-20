@@ -71,3 +71,18 @@ The old columns continue (Pass and Standards counted with the old bar for every 
 | 2026-11-24 13:35 | Store fix 3 (each stored colour keeps its original; four C decks re-extracted): regression after (7 cases) | 7/7 (regression 7/7, capability 0/0) | 73/73 | 0.74 | 0.80 | 7/7 | 0/0 | – |
 | 2026-11-24 13:37 | Store fix 4 (tags from the reviewed slide map; extend() checks the form): regression after (7 cases) | 7/7 (regression 7/7, capability 0/0) | 73/73 | 0.74 | 0.80 | 7/7 | 0/0 | – |
 | 2026-11-24 13:50 | Store fix 8 (place keeps one-line labels on one line): regression after (7 cases) | 7/7 (regression 7/7, capability 0/0) | 73/73 | 0.74 | 0.80 | 7/7 | 0/0 | – |
+| 2026-12-02 08:24 | before fix A1 layer (7 cases) | 7/7 (regression 7/7, capability 0/0) | 73/73 | 0.74 | 0.80 | 7/7 | 0/0 | – |
+| 2026-12-02 08:24 | after fix A1 layer (7 cases) | 7/7 (regression 7/7, capability 0/0) | 73/73 | 0.74 | 0.80 | 7/7 | 0/0 | – |
+| 2026-12-02 08:27 | after fix A2 connectors (7 cases) | 7/7 (regression 7/7, capability 0/0) | 73/73 | 0.77 | 0.83 | 7/7 | 0/0 | – |
+| 2026-12-02 08:29 | after fix A5 fixed texts (7 cases) | 7/7 (regression 7/7, capability 0/0) | 73/73 | 0.77 | 0.83 | 7/7 | 0/0 | – |
+| 2026-12-02 08:37 | after fix A7b extend units (7 cases) | 7/7 (regression 7/7, capability 0/0) | 73/73 | 0.77 | 0.83 | 7/7 | 0/0 | – |
+| 2026-12-02 08:39 | after fix A7a extend spread (7 cases) | 7/7 (regression 7/7, capability 0/0) | 73/73 | 0.77 | 0.83 | 7/7 | 0/0 | – |
+| 2026-12-02 10:29 | after fix A3 kept text blocks (7 cases, NOT official environment: 26.8.3.1 aarch64) | 7/7 (regression 7/7, capability 0/0) | 73/73 | 0.77 | 0.82 | 7/7 | 0/0 | – |
+| 2026-12-02 10:36 | after fix A4 fonts (7 cases, NOT official environment: 26.8.3.1 aarch64) | 7/7 (regression 7/7, capability 0/0) | 73/73 | 0.77 | 0.82 | 7/7 | 0/0 | – |
+| 2026-12-02 10:39 | after fix F frame (7 cases, NOT official environment: 26.8.3.1 aarch64) | 7/7 (regression 7/7, capability 0/0) | 73/73 | 0.77 | 0.82 | 7/7 | 0/0 | – |
+| 2026-12-02 10:42 | after fix A7c extend (7 cases, NOT official environment: 26.8.3.1 aarch64) | 7/7 (regression 7/7, capability 0/0) | 73/73 | 0.77 | 0.82 | 7/7 | 0/0 | – |
+| 2026-12-02 11:41 | after fix F2 (7 cases, NOT official environment: 26.8.3.1 aarch64) | 7/7 (regression 7/7, capability 0/0) | 73/73 | 0.77 | 0.82 | 7/7 | 0/0 | – |
+| 2026-12-02 11:43 | after fix A1b tables (7 cases, NOT official environment: 26.8.3.1 aarch64) | 7/7 (regression 7/7, capability 0/0) | 73/73 | 0.77 | 0.82 | 7/7 | 0/0 | – |
+| 2026-12-02 11:45 | after fix B1 cell style (7 cases, NOT official environment: 26.8.3.1 aarch64) | 7/7 (regression 7/7, capability 0/0) | 73/73 | 0.77 | 0.82 | 7/7 | 0/0 | – |
+| 2026-12-02 11:47 | after fix B2 one-line refill (7 cases, NOT official environment: 26.8.3.1 aarch64) | 7/7 (regression 7/7, capability 0/0) | 73/73 | 0.77 | 0.82 | 7/7 | 0/0 | – |
+| 2026-12-02 11:49 | after fix B3 map extend (7 cases, NOT official environment: 26.8.3.1 aarch64) | 7/7 (regression 7/7, capability 0/0) | 73/73 | 0.77 | 0.82 | 7/7 | 0/0 | – |

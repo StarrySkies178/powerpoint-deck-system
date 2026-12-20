@@ -1,6 +1,6 @@
 {
  "id": "H01-temple-case22-fusion",
- "passed": false,
+ "passed": true,
  "standards": [
   {
    "check": "slide size",
@@ -39,8 +39,8 @@
   },
   {
    "check": "fonts",
-   "ok": false,
-   "detail": "ref ['Arial'], got ['Arial', 'Calibri']"
+   "ok": true,
+   "detail": "ref ['Arial'], got ['Arial']"
   },
   {
    "check": "Chinese font",
@@ -63,10 +63,10 @@
    "detail": "ref 10.5 pt at 7.20 in; got 10.5 pt at 7.20 in"
   }
  ],
- "layout": 0.55,
- "visual": 0.81,
+ "layout": 0.61,
+ "visual": 0.87,
  "n_std": 12,
- "n_std_ok": 11,
+ "n_std_ok": 12,
  "candidate": {
   "size_in": [
    13.333,
@@ -79,7 +79,7 @@
    "box": [
     0.45,
     0.28,
-    12.5,
+    12.833,
     0.927
    ],
    "above": 0,
@@ -98,8 +98,7 @@
   },
   "fonts": {
    "latin": [
-    "Arial",
-    "Calibri"
+    "Arial"
    ],
    "ea": [
     "Microsoft YaHei"
@@ -129,9 +128,10 @@
    "CCCCCC",
    "9C9C9C",
    "848484",
-   "6C6C6C",
    "545454",
-   "FCE4E4"
+   "6C6C6C",
+   "FCE4E4",
+   "E4CCCC"
   ]
  }
 }

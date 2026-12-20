@@ -53,8 +53,8 @@
    "detail": "all colours in the reference palette"
   }
  ],
- "layout": 0.98,
- "visual": 0.95,
+ "layout": 1.0,
+ "visual": 1.0,
  "n_std": 10,
  "n_std_ok": 10,
  "candidate": {
@@ -94,14 +94,13 @@
    "cjk": false
   },
   "theme_colours": [
-   "002776",
    "00A1DE",
-   "313131",
-   "575757",
+   "333333",
    "72C7E7",
-   "81BC00",
+   "7E242E",
    "8C8C8C",
    "B4B4B4",
+   "C6BAAE",
    "DCDCDC",
    "FFFFFF"
   ],
