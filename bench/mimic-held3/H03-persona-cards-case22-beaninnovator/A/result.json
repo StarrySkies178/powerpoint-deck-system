@@ -39,8 +39,8 @@
   },
   {
    "check": "fonts",
-   "ok": true,
-   "detail": "ref ['Arial'], got ['Arial']"
+   "ok": false,
+   "detail": "ref ['Arial'], got ['Arial', 'Calibri']"
   },
   {
    "check": "body margins",
@@ -58,10 +58,10 @@
    "detail": "ref 8.5 pt at 7.05 in; got 8.5 pt at 7.05 in"
   }
  ],
- "layout": 0.53,
- "visual": 0.87,
+ "layout": 0.51,
+ "visual": 0.89,
  "n_std": 11,
- "n_std_ok": 11,
+ "n_std_ok": 10,
  "candidate": {
   "size_in": [
    13.333,
@@ -93,7 +93,8 @@
   },
   "fonts": {
    "latin": [
-    "Arial"
+    "Arial",
+    "Calibri"
    ],
    "ea": [],
    "cjk": false
@@ -103,28 +104,27 @@
    "top_in": 7.054
   },
   "theme_colours": [
-   "002776",
+   "000000",
    "00A1DE",
-   "313131",
-   "575757",
    "72C7E7",
-   "81BC00",
    "8C8C8C",
+   "AD3023",
    "B4B4B4",
+   "DAD8D9",
    "DCDCDC",
+   "ED8A7A",
    "FFFFFF"
   ],
   "render_colours": [
    "E4E4E4",
-   "9C9C9C",
    "B4B4B4",
+   "9C9C9C",
    "CCCCCC",
    "E4846C",
    "848484",
    "FCE4E4",
-   "6C6C6C",
-   "CCB4B4",
-   "E4CCCC"
+   "E4CCCC",
+   "6C6C6C"
   ]
  }
 }

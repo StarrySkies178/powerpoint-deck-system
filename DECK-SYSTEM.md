@@ -85,9 +85,10 @@ Don't open `maintenance/` files during a normal build. They are for changing the
 
 **Stage 3. Slide plan.** Fill this in for every slide:
 
-| # | Action title | Message type | Data shape | Slide layout (§4b) | Archetype per panel | Variant | Why |
-|---|---|---|---|---|---|---|---|
+| # | Action title | Message type | Data shape | Slide layout (§4b) | Archetype per panel | Form source per exhibit (reference deck + slide) | Variant | Why |
+|---|---|---|---|---|---|---|---|---|
 
+- **Form source (hard rule: every exhibit, every deck, every chat, no exceptions):** before anything is drawn, the plan names for each exhibit the reference deck and slide its form comes from (e.g. "ruled table, Polaris 2019 s19"; "values in grey chips, Harvester s7"). An exhibit with no reference slide is not built: choose a studied form instead (`Style/table-forms.md`, `Style/refs/case-competitions.md` §5). Drawing by hand inside a panel (a custom `draw`) is no exemption: the hand-drawn shape must still copy a named reference form. Never invent furniture: cards, tiles, badges, KPI boxes, pills. Before handing over (Stage 5), list every exhibit with its form source; any without one is redrawn. *Why: on 2026-12-02 the Dingxin GP one-pager got hand-drawn deal cards that no reference uses; the user: "so ugly", and asked that this rule is never broken again in any future project or chat.*
 - *Data shape* means the number of items, periods and dimensions, and whether the parts sum to a whole.
 - *Variant* means orientation, light or dark, number of items, and which side the image goes on.
 - Below the table, add an **assets needed** list: every photo, logo and headshot, each marked "in Objects/" or "missing, please supply".
@@ -201,6 +202,7 @@ Each archetype has a spec in `catalogue/`, in the format set out in `catalogue/R
 **Visual (on rendered images)**
 - Can the main point be understood in **5 seconds**?
 - Does the visual match the message type in the plan? Would a simpler visual work as well?
+- Can every exhibit be traced to a named reference slide (form source)? If not, redraw it in a studied form
 - Is the accent colour used only for the key point?
 - Is there enough white space, and are elements aligned to the grid?
 - Does the slide feel like part of the same deck as its neighbours?

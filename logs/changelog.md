@@ -4,6 +4,9 @@ Previous versions of changed files are in `archive/`.
 
 | Version | Date | What changed | Why | Files touched |
 |---|---|---|---|---|
+| 2.212 | 2026-12-04 | Storytelling §9: write in the references' language; PSC pitch phrase bank | User: the deck's wording read unlike the reference PSC decks; learn their language | Style/storytelling.md, Style/refs/psc-pitch-wording.md, logs/lessons-log.md |
+| 2.211 | 2026-12-04 | Lesson: label documented events on pitch stock charts (CLEAR s5 callouts, daily closes) | user correction on APP deck | logs/lessons-log.md |
+| 2.210 | 2026-12-04 | APP December pitch decks (CLEAR + course format, long half size) logged; one lesson (single source for the call in pitch builds) | learning loop after a deck | logs/usage-log.md, logs/lessons-log.md, Claude outputs/2026-12-04 APP pitch deck/ |
 | 2.209 | 2026-12-03 | held8 B gap: set_columns re-divides an evenly spaced column grid (dividers + labels) into n columns | H04 B could not change the week-column count | Generators/objstore.py bench/README.md |
 | 2.208 | 2026-12-03 | held8 B gap: set_bar_values changes drawn bars' lengths on their baseline, value labels following | H09 B kept the stored bar ratios; H02 B relabelled its axis | Generators/objstore.py bench/README.md |
 | 2.207 | 2026-12-03 | held8 B gap: drop(respace) moves an item of several side-by-side parts (arrow + label) as one unit | H10 B: the Low arrow stayed on its L | Generators/objstore.py bench/README.md |

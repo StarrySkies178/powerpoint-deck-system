@@ -53,8 +53,8 @@
    "detail": "all colours in the reference palette"
   }
  ],
- "layout": 0.44,
- "visual": 0.44,
+ "layout": 0.42,
+ "visual": 0.4,
  "n_std": 10,
  "n_std_ok": 8,
  "candidate": {
@@ -111,12 +111,12 @@
    "B4B49C",
    "9C0C0C",
    "E4E4E4",
+   "CCCCCC",
    "B4B4B4",
    "9C9C9C",
-   "CCCCCC",
    "6C843C",
-   "848484",
    "9C2424",
+   "848484",
    "E4CCCC"
   ]
  }

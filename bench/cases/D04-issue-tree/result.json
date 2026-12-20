@@ -10,7 +10,7 @@
   {
    "check": "title position",
    "ok": true,
-   "detail": "ref left 0.51 top 0.43; got left 0.50 top 0.56 in"
+   "detail": "ref left 0.51 top 0.43; got left 0.50 top 0.48 in"
   },
   {
    "check": "title size",
@@ -53,8 +53,8 @@
    "detail": "all colours in the reference palette"
   }
  ],
- "layout": 0.7,
- "visual": 0.66,
+ "layout": 0.87,
+ "visual": 0.82,
  "n_std": 10,
  "n_std_ok": 10,
  "candidate": {
@@ -65,7 +65,7 @@
   "title": {
    "text": "Logic treesVertical",
    "left_in": 0.5,
-   "top_in": 0.562,
+   "top_in": 0.484,
    "box": [
     0.5,
     0.37,

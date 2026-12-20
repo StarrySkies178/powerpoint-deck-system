@@ -7,3 +7,4 @@ Each line is one set of ten comparisons. The judge answered first (its predictio
 | run5 (2026-11-24 16:04) | 2026-11-24 | 8 of 10 | 1 | 1 | C04, C08 |
 | retune to instructions v2 (2026-11-24, md5 7ae39633) | | | | | sets above this line do not count toward the two in a row |
 | run7 (2026-11-24 17:11, judge v2) | 2026-11-24 | 8 of 10 | 1 | 1 | C04, C08 |
+| mimic-8 open book | 2026-12-02 | 10 of 10 | 0 | 0 | - |

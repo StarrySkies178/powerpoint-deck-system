@@ -3,23 +3,13 @@
   "original_from": "LibreOffice render, real fonts",
   "A": "built",
   "handover_A": [
-   "(b) one-line label wrapped onto 2 lines: '2022E'",
-   "(b) one-line label wrapped onto 2 lines: '2023E'",
-   "(b) one-line label wrapped onto 2 lines: '2024E'",
-   "(b) one-line label wrapped onto 2 lines: '2025E'",
-   "(b) one-line label wrapped onto 2 lines: '2026E'"
+   "(f) no text where the original has 'Market Analysis >> Strategy Design – Strategy Summ' (at 0.41, 0.05 in)"
   ],
   "B": "built",
-  "handover_B": [
-   "(b) one-line label wrapped onto 2 lines: '2023E'",
-   "(b) one-line label wrapped onto 2 lines: '2024E'",
-   "(b) one-line label wrapped onto 2 lines: '2025E'",
-   "(b) one-line label wrapped onto 2 lines: '2026E'",
-   "(b) one-line label wrapped onto 2 lines: '2027E'"
-  ],
-  "layout_raw": 0.9587,
+  "handover_B": [],
+  "layout_raw": 0.9165,
   "floor": 0.651,
-  "std": "11/11"
+  "std": "9/11"
  },
  "H02-timeline-del": {
   "original_from": "PowerPoint PDF export",

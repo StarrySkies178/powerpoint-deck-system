@@ -27,7 +27,7 @@
   "handover_A": [],
   "B": "built",
   "handover_B": [],
-  "layout_raw": 0.8745,
+  "layout_raw": 0.8684,
   "floor": 0.734,
   "std": "10/11"
  },
@@ -35,13 +35,14 @@
   "original_from": "LibreOffice render, real fonts",
   "A": "built",
   "handover_A": [
-   "(h?) 91 run(s) in Calibri where the original has Arial, e.g. 'Strategy Recommendation' (a note: does not fail the check)"
+   "(f) no text where the original has 'Market Analysis >> Strategy Recommendation >> Impl' (at 0.29, 0.06 in)",
+   "(h?) 42 run(s) in Calibri where the original has Arial, e.g. 'Increased Willingness of HK re' (a note: does not fail the check)"
   ],
   "B": "built",
   "handover_B": [],
-  "layout_raw": 0.9412,
+  "layout_raw": 0.9011,
   "floor": 0.631,
-  "std": "10/11"
+  "std": "9/11"
  },
  "H05-text-columns-case21-truenorth": {
   "original_from": "LibreOffice render, real fonts",

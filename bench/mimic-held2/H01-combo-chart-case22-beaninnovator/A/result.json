@@ -1,6 +1,6 @@
 {
  "id": "H01-combo-chart-case22-beaninnovator",
- "passed": true,
+ "passed": false,
  "standards": [
   {
    "check": "slide size",
@@ -35,17 +35,17 @@
   {
    "check": "body text size",
    "ok": true,
-   "detail": "ref median 12.0 / min 8.5 pt; got 12.0 / 8.5 pt"
+   "detail": "ref median 12.0 / min 8.5 pt; got 13.0 / 8.5 pt"
   },
   {
    "check": "fonts",
-   "ok": true,
-   "detail": "ref ['Arial'], got ['Arial']"
+   "ok": false,
+   "detail": "ref ['Arial'], got ['Arial', 'Calibri']"
   },
   {
    "check": "body margins",
-   "ok": true,
-   "detail": "ref L 0.04 R 0.33; got L 0.04 R 0.33 in"
+   "ok": false,
+   "detail": "ref L 0.04 R 0.33; got L 0.04 R 0.06 in"
   },
   {
    "check": "colours",
@@ -58,10 +58,10 @@
    "detail": "ref 9.5 pt at 7.22 in; got 9.5 pt at 7.22 in"
   }
  ],
- "layout": 0.88,
- "visual": 0.95,
+ "layout": 0.76,
+ "visual": 0.86,
  "n_std": 11,
- "n_std_ok": 11,
+ "n_std_ok": 9,
  "candidate": {
   "size_in": [
    13.333,
@@ -77,23 +77,24 @@
     14.2,
     0.91
    ],
-   "above": 0.235,
+   "above": 0,
    "pt": 25.5,
    "bold": true,
    "font": "Arial",
    "colour": "000000"
   },
   "body": {
-   "median_pt": 12.0,
+   "median_pt": 13.0,
    "min_pt": 8.5
   },
   "margins": {
    "left_in": 0.038,
-   "right_in": 0.332
+   "right_in": 0.059
   },
   "fonts": {
    "latin": [
-    "Arial"
+    "Arial",
+    "Calibri"
    ],
    "ea": [],
    "cjk": false
@@ -123,7 +124,8 @@
    "FCE4E4",
    "545454",
    "6C6C6C",
-   "FCCCCC"
+   "FCCCCC",
+   "0C0C0C"
   ]
  }
 }

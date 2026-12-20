@@ -1,0 +1,139 @@
+{
+ "source": "Case-2019-Polaris.pptx (layout) + Crybaby colours",
+ "size": [
+  13.333,
+  7.5
+ ],
+ "fonts": {
+  "latin": "方正兰亭大黑简体",
+  "body": "方正兰亭大黑简体",
+  "ea": "方正兰亭大黑简体"
+ },
+ "title": {
+  "text_top": 0.34,
+  "text_bottom": 1.18,
+  "align_to": "bottom",
+  "x": 0.39,
+  "y": 0.33,
+  "w": 12.5,
+  "h": 0.86,
+  "ins_t": 0.01,
+  "ins_b": 0.0,
+  "pt": 21.0,
+  "lines": 2,
+  "bold": false,
+  "colour": "8B5A3C",
+  "anchor": "t",
+  "sub": null,
+  "band": null,
+  "rule": {
+   "colour": "F2B544",
+   "x": 0.0,
+   "y": 1.24,
+   "w": 13.333
+  }
+ },
+ "crumb": {
+  "x": 0.39,
+  "y": 0.08,
+  "pt": 10,
+  "bold": false,
+  "colours": [
+   "D6557A",
+   "9E8E80"
+  ],
+  "boldCurrent": true,
+  "sep": "  ›  "
+ },
+ "body": {
+  "pt": 11.0,
+  "label_pt": 11.0,
+  "text": "2E2018"
+ },
+ "margins": {
+  "left": 0.37,
+  "right": 0.32,
+  "body_top": 1.4
+ },
+ "source_line": {
+  "x": 0.39,
+  "y": 7.16,
+  "pt": 9.0,
+  "colour": "6E5E52"
+ },
+ "page": {
+  "right": 12.98,
+  "y": 7.26,
+  "h": 0.18,
+  "pt": 9.0,
+  "colour": "6E5E52"
+ },
+ "footer": null,
+ "roles": {
+  "main": "8B5A3C",
+  "secondary": "E89AAE",
+  "accent": "D6557A",
+  "text": "2E2018",
+  "grey1": "6E5E52",
+  "grey2": "9E8E80",
+  "grey3": "CDBFB1",
+  "grey4": "EADFD2",
+  "panel": "FFF1CF",
+  "tint": "FCE4EA"
+ },
+ "colours_ranked": [
+  "CC0000",
+  "C30C3D",
+  "009900",
+  "FF8585",
+  "FFC2C2"
+ ],
+ "neutrals_ranked": [
+  "F1F1F1",
+  "D5D5D5",
+  "5C5C5C",
+  "A2A2A2",
+  "7E7E7E",
+  "46637A"
+ ],
+ "chart": {
+  "value_axis": false,
+  "gridlines": false,
+  "pt": null
+ },
+ "table": {
+  "header_fill": null,
+  "header_text": "8B5A3C",
+  "body_fill": null,
+  "pt": 11.0,
+  "header_rule": [
+   "2E2018",
+   1.5
+  ],
+  "row_rule": [
+   "CDBFB1",
+   0.75
+  ],
+  "header_bold": true,
+  "style": "lines"
+ },
+ "panel": null,
+ "theme": [
+  "000000",
+  "0000FF",
+  "1F497D",
+  "4BACC6",
+  "4F81BD",
+  "800080",
+  "8064A2",
+  "9BBB59",
+  "C0504D",
+  "EEECE1",
+  "F79646",
+  "FFFFFF"
+ ],
+ "variants": {},
+ "highlight": {
+  "chart": "main"
+ }
+}

@@ -10,7 +10,7 @@
   {
    "check": "title position",
    "ok": true,
-   "detail": "ref left 0.51 top 0.44; got left 0.50 top 0.53 in"
+   "detail": "ref left 0.51 top 0.44; got left 0.50 top 0.49 in"
   },
   {
    "check": "title size",
@@ -70,7 +70,7 @@
   "title": {
    "text": "Column chartPaired",
    "left_in": 0.5,
-   "top_in": 0.531,
+   "top_in": 0.492,
    "box": [
     0.5,
     0.37,
@@ -116,7 +116,8 @@
    "B4B4B4",
    "84B40C",
    "E4E4E4",
-   "CCCCCC"
+   "CCCCCC",
+   "9C9C9C"
   ]
  }
 }

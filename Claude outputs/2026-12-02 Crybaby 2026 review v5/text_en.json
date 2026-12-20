@@ -1,0 +1,347 @@
+{
+ "deckTitle": "Crybaby 2026 review v5",
+ "crumb": [
+  "Products",
+  "Base body",
+  "Marketing",
+  "Exhibition tour",
+  "Highlights & gaps"
+ ],
+ "s1": {
+  "title": "Crybaby 2026 delivered a full product year and a profitable exhibition tour, but collabs and new lines fell short and no brand licensing is set for 2027",
+  "source": "Source: Crybaby 2026 product plan, design review, marketing timeline, exhibition tour P&L and 2026 review",
+  "items": [
+   {
+    "conclusion": "Four launches brought six blind-box sets, but the Care Bears collab sold below plan",
+    "points": [
+     "2 PVC series themes, 3 vinyl plush sets and 1 soft-face set, with derivatives from May"
+    ]
+   },
+   {
+    "conclusion": "The 2026 base body is cuter, but fans are split on it",
+    "points": [
+     "Bangs cover the frown and tears are smaller; a larger fan test comes next"
+    ]
+   },
+   {
+    "conclusion": "Pop-ups, the Beijing exhibition, SK-II and a Thai store kept Crybaby visible",
+    "points": [
+     "From the 5.11 regional pop-ups to the Thailand theme store opening on 11.7"
+    ]
+   },
+   {
+    "conclusion": "The two-stop exhibition tour made ¥12.83m project profit",
+    "points": [
+     "Beijing cost ¥2.66m less than Shanghai, but made ¥2.59m profit against ¥10.23m"
+    ]
+   },
+   {
+    "conclusion": "2026 built capability: 2027 designs, first costumes, a fuller team",
+    "points": [
+     "Teddy and Crybunny costumes launched; Thai-language operations and a graphic designer in place"
+    ]
+   },
+   {
+    "conclusion": "Five gaps remain, including no brand licensing set for 2027",
+    "points": [
+     "Costume limits, collab fatigue, carousel reviews, late new lines, licensing management"
+    ]
+   }
+  ],
+  "projection": {
+   "title": "Exhibition tour, 2 stops",
+   "items": [
+    {
+     "label": "Revenue (incl. tax)",
+     "value": "¥39.47m"
+    },
+    {
+     "label": "Investment",
+     "value": "¥17.87m"
+    },
+    {
+     "label": "Project profit",
+     "value": "¥12.83m"
+    }
+   ],
+   "risks": {
+    "title": "Watch in 2027",
+    "items": [
+     "Collab fatigue",
+     "Carousel design reviews",
+     "New lines running late"
+    ]
+   }
+  }
+ },
+ "s2": {
+  "title": "Four launches delivered six blind-box sets in 2026, but the Care Bears collab sold below plan, even below regular series",
+  "source": "Source: Crybaby 2026 product plan; Care Bears result from the 2026 review",
+  "p1": "Plush came with every launch; PVC came in May and October, derivatives from May",
+  "unit": "2026 Crybaby launches by product type (date, series)",
+  "months": [
+   [
+    "FEB",
+    "2.20",
+    "Tears Launch Project"
+   ],
+   [
+    "MAY",
+    "5.15",
+    "Cry Me An Ocean"
+   ],
+   [
+    "AUG",
+    "8.14",
+    "CRYBABY × Care Bears"
+   ],
+   [
+    "OCT",
+    "10.30",
+    "Crying Carousel"
+   ]
+  ],
+  "rows": [
+   "PVC figures",
+   "Plush",
+   "Derivatives"
+  ],
+  "rowSub": "vinyl / soft-face",
+  "softFace": "Soft-face set",
+  "withLarge": "with large plush",
+  "insLabel": "Reading",
+  "insights": [
+   "**2 PVC series themes**: Cry Me An Ocean and Crying Carousel",
+   "**3 vinyl plush sets** (Ocean, Care Bears, Carousel) and **1 soft-face set** (Tears Launch Project)",
+   "**Care Bears** relaunched the licensing collab to repeat the earlier hit and draw fans of both IPs",
+   "Its overall sales came in **below expectations, even below regular series**"
+  ],
+  "soWhat": "A second IP no longer sells on its own: screen big licensing collabs more carefully"
+ },
+ "s3": {
+  "title": "Meanwhile, the 2026 base body looks cuter, but fan feedback is split, so its face goes to a larger fan test",
+  "source": "Source: Crybaby 2026 design review",
+  "p1": "Before: the classic base body shows the frown and big tears",
+  "p2": "2026: bangs cover the frown and the tears are smaller, for a cuter look",
+  "p3": "Fan feedback is split and the sample is small, so the face goes to a larger test",
+  "tagBefore": "Classic base body",
+  "tagAfter": "2026 new series",
+  "capBefore": "Frown visible; large tears and tear beads",
+  "capCarousel": "Crying Carousel",
+  "capOcean": "Cry Me An Ocean",
+  "reading": [
+   "**Mixed reactions**: views on the ocean-themed designs contradict each other",
+   "**Small sample**: current data is too limited to draw a conclusion"
+  ],
+  "soWhat": "Next: test the base-body face and its iterations with a larger fan sample"
+ },
+ "s4": {
+  "title": "Cry Me An Ocean pop-ups opened the year abroad, and the Beijing exhibition, SK-II and the Thai store kept Crybaby visible to November",
+  "source": "Source: Crybaby 2026 marketing timeline",
+  "p1": "Pop-ups carried the launch in five places; an exhibition, SK-II and a store followed",
+  "periods": [
+   "May",
+   "Jun",
+   "Jul",
+   "Aug",
+   "Sep",
+   "Oct",
+   "Nov"
+  ],
+  "groups": [
+   "Launch",
+   "Pop-ups & exhibitions",
+   "Partners & stores"
+  ],
+  "rows": {
+   "launch": "Cry Me An Ocean series launch",
+   "global": "Global regional pop-ups",
+   "sg": "Singapore, Sentosa pop-up",
+   "my": "Malaysia artist signing",
+   "ph": "Philippines pop-ups ×2",
+   "indigo": "INDIGO (Beijing) theme exhibition",
+   "pattaya": "Pattaya theme store pop-up",
+   "beijing": "Crybaby IP exhibition, Beijing",
+   "skii": "Crybaby × SK-II announced",
+   "thai": "Thailand theme store opens"
+  },
+  "legend": "■ event period    ◆ event date    dark bars and pink dates: the key moments",
+  "insLabel": "Reading",
+  "insights": [
+   "**5.11–7.30**: regional pop-ups carried the Cry Me An Ocean launch, from Singapore to Pattaya",
+   "**8.1–9.5**: the Beijing IP exhibition, with artist signing and the costume characters' first appearance",
+   "**8.1**: Crybaby × SK-II announced",
+   "**11.7**: the Thailand theme store opened, with artist signing and a costume meet & greet"
+  ],
+  "soWhat": "Events kept Crybaby in front of fans from May to November"
+ },
+ "s5": {
+  "title": "Furthermore, the two-stop exhibition tour turned ¥17.87m of investment into ¥12.83m project profit, with Beijing ¥2.66m cheaper",
+  "source": "Source: Crybaby IP exhibition tour P&L (Shanghai, Beijing). Project profit = sales profit − investment",
+  "p1": "Shanghai made most of the profit; Beijing cost less but earned less",
+  "unit1": "By stop, RMB m",
+  "head": [
+   "Stop",
+   "Revenue (incl. tax)",
+   "Sales profit",
+   "Investment",
+   "Project profit"
+  ],
+  "stops": [
+   "Shanghai",
+   "Beijing",
+   "Total"
+  ],
+  "values": {
+   "sh": [
+    "26.81",
+    "20.50",
+    "10.26",
+    "10.23"
+   ],
+   "bj": [
+    "12.66",
+    "10.20",
+    "7.60",
+    "2.59"
+   ],
+   "tot": [
+    "39.47",
+    "30.69",
+    "17.87",
+    "12.83"
+   ]
+  },
+  "p2": "Investment took ¥17.87m of the ¥30.69m sales profit",
+  "unit2": "Both stops, from revenue to project profit, RMB m",
+  "bridge": [
+   {
+    "label": "Revenue (incl. tax)",
+    "value": 39.47,
+    "total": true
+   },
+   {
+    "label": "Revenue less sales profit",
+    "value": -8.78
+   },
+   {
+    "label": "Sales profit",
+    "value": 30.69,
+    "total": true
+   },
+   {
+    "label": "Investment",
+    "value": -17.87
+   },
+   {
+    "label": "Project profit",
+    "value": 12.83,
+    "total": true
+   }
+  ],
+  "fmt": "#,##0.00;;;",
+  "p3": "On site",
+  "photos": [
+   "Photo: Shanghai stop",
+   "Photo: Beijing stop",
+   "Photo: costume meet & greet"
+  ],
+  "insLabel": "Reading",
+  "insights": [
+   "**Investment**: Shanghai ¥10.26m, Beijing ¥7.60m (build, materials, operations, inflatables, venue, promotion)",
+   "Beijing saved **¥2.66m+** in total cost compared with Shanghai",
+   "**Project profit**: Shanghai ¥10.23m, Beijing ¥2.59m"
+  ],
+  "soWhat": "Two stops: ¥39.47m revenue and ¥12.83m project profit"
+ },
+ "s6": {
+  "title": "2026 also built capability: a stronger 2027 design reserve, the first costume characters and a team running finer operations",
+  "source": "Source: Crybaby 2026 review; costume heights from the approved design sheets (150 cm performer)",
+  "p1": "The 2027 design reserve is more competitive than this year's designs",
+  "unit1": "Design drafts",
+  "p2": "Crybaby costumes launched for the first time, from approved sheet to real costume",
+  "sheet": "Approved design sheet",
+  "real": "Real costume",
+  "chars": [
+   [
+    "Teddy",
+    "~1.9 m"
+   ],
+   [
+    "Crybunny",
+    "~1.7 m"
+   ]
+  ],
+  "p3": "The team is in place and runs finer operations",
+  "teamHead": [
+   "Role",
+   "Now",
+   "Next"
+  ],
+  "team": [
+   [
+    "Thai-language operations",
+    "Faster feedback, more frequent artist contact, regular meetings",
+    "Draw out more of the artist's ideas and turn them into products"
+   ],
+   [
+    "Graphic designer",
+    "Supports the artist's groundwork; design and packaging work adopted",
+    "Try drawing an original series"
+   ]
+  ],
+  "insLabel": "Next for the costumes",
+  "insights": [
+   "Find the right **promo scenes and resources**",
+   "Customise **themed outfits** with the artist",
+   "**Meet fans regularly**",
+   "Grow **exposure**"
+  ],
+  "soWhat": "Costumes become a regular way to meet fans"
+ },
+ "s7": {
+  "title": "However, five gaps remain, from costume limits to no brand licensing set for 2027; two already have a response",
+  "source": "Source: Crybaby 2026 review",
+  "p1": "Five gaps in 2026, with the response where one is set",
+  "head": [
+   "#",
+   "Gap",
+   "What happened",
+   "Response",
+   "Example"
+  ],
+  "rows": [
+   [
+    "Costume movement limited",
+    "Staying true to the design limits movement, so **venues and ideas for fan meet-ups are restricted**",
+    "Discuss a new direction with the artist"
+   ],
+   [
+    "Care Bears did not lift the IP",
+    "Licensing relaunched, but **fans showed aesthetic fatigue** and Crybaby's own popularity did not rise",
+    "Screen big licensing collabs more carefully"
+   ],
+   [
+    "Carousel design hurt sales",
+    "Animal theme plus platform-body design drew **negative reviews and lower sales**",
+    ""
+   ],
+   [
+    "New lines delayed or cancelled",
+    "BJD, building blocks and Mega 1000% **fell behind or were cancelled**",
+    ""
+   ],
+   [
+    "Artist licensing issues",
+    "Problems managing artist licensing projects; **no brand licensing collaboration set for 2027**",
+    ""
+   ]
+  ],
+  "insLabel": "Reading",
+  "insights": [
+   "**Response set**: adjust the costumes with the artist; screen big licensing collabs more carefully",
+   "**Still open**: carousel design, new product lines, licensing management and 2027 brand licensing"
+  ],
+  "soWhat": "Three of the five gaps still need a 2027 response"
+ }
+}

@@ -25,11 +25,13 @@
   "original_from": "LibreOffice render, real fonts",
   "A": "built",
   "handover_A": [
-   "(a) text overlaps: 'Page' and 'Pag'",
-   "(a) text overlaps: '235' and 'Pag'",
+   "(a) text overlaps: 'Page' and 'Page'",
+   "(a) text overlaps: '235' and 'Page'",
    "(a) text overlaps: 'Useful' and 'Advisory:'",
    "(a) text overlaps: 'PowerPoint' and 'Advisory:'",
+   "(a) text overlaps: 'PowerPoint' and 'focus'",
    "(a) text overlaps: 'graphics' and 'focus'",
+   "(a) text overlaps: 'graphics' and 'on'",
    "(h?) 1 run(s) in Arial where the original has Calibri, e.g. 'focus' (a note: does not fail the check)",
    "(h?) 12 run(s) in Tahoma where the original has Calibri, e.g. 'to' (a note: does not fail the check)"
   ],
@@ -38,7 +40,7 @@
    "(a) text runs outside its box 'cell': risk",
    "(a) text runs outside its box 'cell': and"
   ],
-  "layout_raw": 1.0,
+  "layout_raw": 0.9981,
   "floor": 0.412,
   "std": "9/10"
  },

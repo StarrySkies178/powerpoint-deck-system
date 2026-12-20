@@ -10,7 +10,7 @@
   {
    "check": "title position",
    "ok": true,
-   "detail": "ref left 0.51 top 0.47; got left 0.50 top 0.56 in"
+   "detail": "ref left 0.51 top 0.47; got left 0.50 top 0.52 in"
   },
   {
    "check": "title size",
@@ -53,7 +53,7 @@
    "detail": "all colours in the reference palette"
   }
  ],
- "layout": 0.65,
+ "layout": 0.63,
  "visual": 0.72,
  "n_std": 10,
  "n_std_ok": 10,
@@ -65,7 +65,7 @@
   "title": {
    "text": "Text boxesChevrons with text boxes",
    "left_in": 0.5,
-   "top_in": 0.562,
+   "top_in": 0.523,
    "box": [
     0.5,
     0.37,

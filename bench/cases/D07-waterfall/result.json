@@ -10,7 +10,7 @@
   {
    "check": "title position",
    "ok": true,
-   "detail": "ref left 0.51 top 0.43; got left 0.50 top 0.51 in"
+   "detail": "ref left 0.51 top 0.43; got left 0.50 top 0.48 in"
   },
   {
    "check": "title size",
@@ -58,8 +58,8 @@
    "detail": "ref 8.0 pt at 6.72 in; got 8.0 pt at 6.72 in"
   }
  ],
- "layout": 0.79,
- "visual": 0.87,
+ "layout": 0.81,
+ "visual": 0.88,
  "n_std": 11,
  "n_std_ok": 11,
  "candidate": {
@@ -70,7 +70,7 @@
   "title": {
    "text": "WaterfallColumns",
    "left_in": 0.5,
-   "top_in": 0.508,
+   "top_in": 0.484,
    "box": [
     0.5,
     0.37,

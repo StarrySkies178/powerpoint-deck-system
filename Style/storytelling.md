@@ -159,3 +159,15 @@ This is the strongest rule across all 11 decks:
 19. **Annotated charts and mixed forms.** A trend carries its growth rate, a comparison its growth bubbles, a stack its CAGR table, and one series or point is highlighted. Charts alternate with tables, diagrams, maps and matrices; evaluation uses Harvey balls or ticks with a legend. **No form more than twice in a deck, never on neighbouring slides** (since v2.18): the v0.5 sample put a Harvey-ball scoring table on three of four neighbouring slides, and the user asked "you think you do this too many times?". The references use it once or twice per deck, for the decision between options; a market comparison is a positioning map, a shortlist a table of facts.
 20. **Grey boxes and colour bars, not accent-bar cards.** Readings and takeaways are grey filled boxes; the so-what is a full-colour bar. A white card with a coloured bar on its left edge is not in any reference.
 21. **Pictures with a job.** A line icon marks each panel head or label point; the cover and the agenda carry one full-bleed photo with a colour panel. Photos and icons follow `Objects/images.md` (free licence, original resolution, credit logged).
+
+## 9. Write in the references' language (all presentations; learned 2026-12-04 from the PSC pitch decks)
+
+*Why: the APP pitch matched its reference look but still read unlike the references, because the titles stacked two claims behind a colon, the subtitles were chains of semicolons and the bullets were fragments with inline sources. The user: "learn the language from the 3 reference slides".*
+
+1. **Measure the wording of every reference, as well as its look.** Measure title length and case, title grammar, subtitle shape, bullet sentence length, takeaway form, quote attribution and where sources sit. Write the result beside the deck and follow it.
+2. **One claim per title.** Use a plain verb and 11 words or fewer. A colon only labels a page ("Risks & Mitigants: Focus on AI"); it never joins two claims. Standard pages keep the references' label titles (Executive Summary, Thesis Roadmap, Company Overview, Operating Model Scenario Summary, Comparable Companies Summary).
+3. **The subtitle is one sentence** that gives the reason or the evidence, with no semicolons. On a table page the subtitle is the unit line, e.g. "($ in millions, except per share data)".
+4. **Body text is full sentences of 15-30 words.** At most one bold lead phrase per bullet. Contrast views as "Street: … Our view: …".
+5. **One bold takeaway sentence per exhibit page, with no label in front.** Never write "Our read:", "Reading:" or "Why it matters:".
+6. **Sources only in the Source(s) line.** Quotes carry "– Role at Company" on the next line. Never use internal file names, arrows or slashes in sentences, or "~" on every number.
+7. **Pitch decks:** use the phrase bank in `Style/refs/psc-pitch-wording.md`, measured from the DASH, CSL and VVV Pershing Square Challenge decks.

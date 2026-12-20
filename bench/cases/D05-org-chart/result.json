@@ -10,7 +10,7 @@
   {
    "check": "title position",
    "ok": true,
-   "detail": "ref left 0.51 top 0.43; got left 0.50 top 0.56 in"
+   "detail": "ref left 0.51 top 0.43; got left 0.50 top 0.48 in"
   },
   {
    "check": "title size",
@@ -54,7 +54,7 @@
   }
  ],
  "layout": 0.85,
- "visual": 0.92,
+ "visual": 0.94,
  "n_std": 10,
  "n_std_ok": 10,
  "candidate": {
@@ -65,7 +65,7 @@
   "title": {
    "text": "Organization chartSimple",
    "left_in": 0.5,
-   "top_in": 0.555,
+   "top_in": 0.484,
    "box": [
     0.5,
     0.37,
@@ -107,11 +107,10 @@
    "E4E4E4",
    "545454",
    "CCCCCC",
-   "B4B4B4",
    "9C9C9C",
+   "B4B4B4",
    "848484",
-   "6C6C6C",
-   "0C246C"
+   "6C6C6C"
   ]
  }
 }

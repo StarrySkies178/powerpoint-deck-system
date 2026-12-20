@@ -40,7 +40,7 @@
   {
    "check": "fonts",
    "ok": true,
-   "detail": "ref ['Arial', 'Calibri'], got ['Arial']"
+   "detail": "ref ['Arial', 'Calibri'], got ['Arial', 'Calibri']"
   },
   {
    "check": "body margins",
@@ -93,7 +93,8 @@
   },
   "fonts": {
    "latin": [
-    "Arial"
+    "Arial",
+    "Calibri"
    ],
    "ea": [],
    "cjk": false

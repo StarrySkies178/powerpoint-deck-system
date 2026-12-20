@@ -1,8 +1,10 @@
 {
- "checked_at": "2026-11-24T06:19",
- "folder_version_checked": "2.58",
+ "checked_at": "2026-12-20T12:15",
+ "folder_version_checked": "2.212",
  "needs_publish": true,
  "new_generators": [
+  "lineEnds",
+  "shareColumn",
   "table",
   "tableForm"
  ],

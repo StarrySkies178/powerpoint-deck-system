@@ -40,7 +40,7 @@
   {
    "check": "fonts",
    "ok": true,
-   "detail": "ref ['Arial', 'Wingdings'], got ['Arial']"
+   "detail": "ref ['Arial', 'Wingdings'], got ['Arial', 'Wingdings']"
   },
   {
    "check": "body margins",
@@ -88,7 +88,8 @@
   },
   "fonts": {
    "latin": [
-    "Arial"
+    "Arial",
+    "Wingdings"
    ],
    "ea": [],
    "cjk": false

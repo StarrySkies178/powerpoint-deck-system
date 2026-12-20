@@ -1,6 +1,6 @@
 {
  "id": "H09-icon-infographic-del",
- "passed": false,
+ "passed": true,
  "standards": [
   {
    "check": "slide size",
@@ -33,14 +33,19 @@
    "detail": "ref Arial, got Arial"
   },
   {
+   "check": "body text size",
+   "ok": true,
+   "detail": "ref median 10.0 / min 10.0 pt; got 10.0 / 10.0 pt"
+  },
+  {
    "check": "fonts",
    "ok": true,
    "detail": "ref ['Arial'], got ['Arial']"
   },
   {
    "check": "body margins",
-   "ok": false,
-   "detail": "ref L 0.43 R 0.91; got L 0.41 R 2.59 in"
+   "ok": true,
+   "detail": "ref L 0.43 R 0.91; got L 0.41 R 0.91 in"
   },
   {
    "check": "colours",
@@ -48,10 +53,10 @@
    "detail": "all colours in the reference palette"
   }
  ],
- "layout": 0.5,
- "visual": 0.68,
- "n_std": 9,
- "n_std_ok": 8,
+ "layout": 0.87,
+ "visual": 0.93,
+ "n_std": 10,
+ "n_std_ok": 10,
  "candidate": {
   "size_in": [
    10.0,
@@ -73,9 +78,13 @@
    "font": "Arial",
    "colour": "81BC00"
   },
+  "body": {
+   "median_pt": 10.0,
+   "min_pt": 10.0
+  },
   "margins": {
    "left_in": 0.41,
-   "right_in": 2.59
+   "right_in": 0.905
   },
   "fonts": {
    "latin": [
@@ -96,11 +105,11 @@
   ],
   "render_colours": [
    "B4B4B4",
-   "0C9CE4",
    "848484",
+   "0C9CE4",
    "545454",
-   "CCCCCC",
    "E4E4E4",
+   "CCCCCC",
    "9C9C9C"
   ]
  }

@@ -58,7 +58,7 @@
    "detail": "all colours in the reference palette"
   }
  ],
- "layout": 1.0,
+ "layout": 0.98,
  "visual": 0.97,
  "n_std": 11,
  "n_std_ok": 9,
@@ -116,8 +116,8 @@
   "render_colours": [
    "3C3CFC",
    "2424FC",
-   "E4E4E4",
    "5454FC",
+   "E4E4E4",
    "8484FC",
    "6C6CFC",
    "9C9CFC"

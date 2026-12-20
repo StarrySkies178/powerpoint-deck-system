@@ -40,7 +40,7 @@
   {
    "check": "fonts",
    "ok": true,
-   "detail": "ref ['Arial', 'Calibri', 'Tahoma'], got ['Arial', 'Calibri']"
+   "detail": "ref ['Arial', 'Calibri', 'Tahoma'], got ['Arial', 'Calibri', 'Tahoma']"
   },
   {
    "check": "body margins",
@@ -53,7 +53,7 @@
    "detail": "all colours in the reference palette"
   }
  ],
- "layout": 0.86,
+ "layout": 0.88,
  "visual": 0.93,
  "n_std": 10,
  "n_std_ok": 10,
@@ -89,7 +89,8 @@
   "fonts": {
    "latin": [
     "Arial",
-    "Calibri"
+    "Calibri",
+    "Tahoma"
    ],
    "ea": [],
    "cjk": false
