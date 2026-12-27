@@ -1,0 +1,187 @@
+{
+ "page_w": 2264,
+ "charts": [
+  {
+   "name": "Genki revenue breakdown",
+   "type": "column_stacked",
+   "clear": [
+    57,
+    370,
+    690,
+    768
+   ],
+   "frame": [
+    57,
+    330,
+    690,
+    800
+   ],
+   "categories": [
+    "2021A",
+    "2022E",
+    "2023E",
+    "2024E",
+    "2025E",
+    "2026E"
+   ],
+   "series": [
+    {
+     "name": "Other",
+     "values": [
+      null,
+      null,
+      null,
+      11.1,
+      31.1,
+      39
+     ],
+     "color": "F0F0F1",
+     "labels": true,
+     "label_pos": "ctr",
+     "label_size": 15.5,
+     "label_color": "000000",
+     "texts": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "39"
+     ]
+    },
+    {
+     "name": "Electrolyte water",
+     "values": [
+      10.7,
+      14.6,
+      23.4,
+      28.6,
+      32.7,
+      39
+     ],
+     "color": "C9C8CA",
+     "labels": true,
+     "label_pos": "ctr",
+     "label_size": 15.5,
+     "label_color": "000000",
+     "texts": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "39"
+     ]
+    },
+    {
+     "name": "Milk Tea",
+     "values": [
+      4.1,
+      8.1,
+      9.7,
+      12.7,
+      14.4,
+      18
+     ],
+     "color": "AFAFAF",
+     "labels": true,
+     "label_pos": "ctr",
+     "label_size": 15.5,
+     "label_color": "000000",
+     "texts": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "18"
+     ]
+    },
+    {
+     "name": "R Tea",
+     "values": [
+      12.4,
+      15.4,
+      21.8,
+      30.2,
+      34.3,
+      39
+     ],
+     "color": "F9D8D1",
+     "labels": true,
+     "label_pos": "ctr",
+     "label_size": 15.5,
+     "label_color": "000000",
+     "texts": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "39"
+     ]
+    },
+    {
+     "name": "Sparkling Water",
+     "values": [
+      43.8,
+      60.9,
+      86.2,
+      104.2,
+      139.6,
+      164
+     ],
+     "color": "C62F1D",
+     "labels": true,
+     "label_pos": "ctr",
+     "label_size": 15.5,
+     "label_color": "FFFFFF",
+     "texts": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "164"
+     ]
+    }
+   ],
+   "centers": [
+    108,
+    633
+   ],
+   "bar": 60,
+   "overlap": 100,
+   "base": 764,
+   "k": 1.26421,
+   "top": 340,
+   "cat_size": null,
+   "axis_line": "000000",
+   "keep": [
+    "^(?!(164|39|18|39\\n18\\n39)$)"
+   ],
+   "keep_colors": [],
+   "overlays": [
+    {
+     "type": "text",
+     "xy": [
+      82,
+      640
+     ],
+     "w": 50,
+     "h": 33,
+     "lines": [
+      "71"
+     ],
+     "size": 14,
+     "color": "000000"
+    }
+   ],
+   "note": "Native stacked columns: totals (71 ... 299) and the 2026E split (164, 39, 18, 39, 39) are the original's labels; the split of 2021A-2025E is measured from the page and scaled to each total (estimates).",
+   "slide": 14,
+   "pw": 2264,
+   "z": "back",
+   "remove_pictures": true
+  }
+ ]
+}

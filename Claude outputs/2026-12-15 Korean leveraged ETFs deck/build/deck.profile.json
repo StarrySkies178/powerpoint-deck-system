@@ -1,0 +1,153 @@
+{
+ "source": "Case-2019-E-Cluster.pptx",
+ "size": [
+  13.333,
+  7.5
+ ],
+ "fonts": {
+  "latin": "Arial",
+  "body": "Arial MT",
+  "ea": null
+ },
+ "title": {
+  "text_top": 0.47,
+  "text_bottom": 1.29,
+  "align_to": "middle",
+  "x": 0.36,
+  "y": 0.47,
+  "w": 12.6,
+  "h": 0.82,
+  "ins_t": 0.01,
+  "ins_b": 0.0,
+  "pt": 24.0,
+  "lines": 1,
+  "bold": true,
+  "colour": "FFFFFF",
+  "anchor": "t",
+  "sub": null,
+  "band": {
+   "colour": "202C4E",
+   "x": 0,
+   "y": 0.43,
+   "w": 13.333,
+   "h": 0.89
+  },
+  "rule": null
+ },
+ "crumb": {
+  "x": 0.3,
+  "y": 0.09,
+  "pt": 12,
+  "bold": true,
+  "colours": [
+   "202C4E",
+   "BEBEBE"
+  ],
+  "sep": " \u2192 "
+ },
+ "body": {
+  "pt": 14.0,
+  "label_pt": 12.0,
+  "text": "000000"
+ },
+ "margins": {
+  "left": 0.36,
+  "right": 0.36,
+  "body_top": 1.43
+ },
+ "source_line": {
+  "x": 0.36,
+  "y": 7.2,
+  "pt": 9.0,
+  "colour": "585858"
+ },
+ "page": {
+  "right": 12.97,
+  "y": 7.2,
+  "h": 0.2,
+  "pt": 10.0,
+  "colour": "10366C"
+ },
+ "footer": null,
+ "roles": {
+  "main": "202C4E",
+  "secondary": "10366C",
+  "accent": "E8A000",
+  "text": "000000",
+  "grey1": "585858",
+  "grey2": "63A4CC",
+  "grey3": "C1DBEB",
+  "grey4": "F1F1F1",
+  "panel": "F1F1F1",
+  "tint": "DFECF5"
+ },
+ "colours_ranked": [
+  "202C4E",
+  "10366C",
+  "63A4CC",
+  "C1DBEB",
+  "DFECF5",
+  "FDBE28",
+  "E8A000",
+  "CC0000"
+ ],
+ "neutrals_ranked": [
+  "F1F1F1",
+  "585858",
+  "7E7E7E",
+  "BEBEBE",
+  "D9D9D9"
+ ],
+ "chart": {
+  "value_axis": false,
+  "gridlines": false,
+  "pt": null
+ },
+ "table": {
+  "header_fill": "F1F1F1",
+  "header_text": "FFFFFF",
+  "body_fill": "DFECF5",
+  "pt": 13.0,
+  "header_rule": [
+   "FFFFFF",
+   1.5
+  ],
+  "row_rule": [
+   "FFFFFF",
+   1.5
+  ],
+  "header_bold": true,
+  "style": "bands"
+ },
+ "panel": {
+  "chip": "ellipse",
+  "fill": "283954",
+  "text": "FFFFFF",
+  "size": 0.31,
+  "chip_pt": 15.0,
+  "pt": 17.0,
+  "bold": true,
+  "colour": "10366C",
+  "rule": [
+   "10366C",
+   1.56,
+   0.31
+  ],
+  "n": 13
+ },
+ "theme": [
+  "000000",
+  "0000FF",
+  "1F497D",
+  "4BACC6",
+  "4F81BD",
+  "800080",
+  "8064A2",
+  "9BBB59",
+  "C0504D",
+  "EEECE1",
+  "F79646",
+  "FFFFFF"
+ ],
+ "variants": {}
+}

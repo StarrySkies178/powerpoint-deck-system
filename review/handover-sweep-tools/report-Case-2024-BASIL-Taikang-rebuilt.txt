@@ -1,0 +1,7 @@
+slide 5: recoloured '2030E' to 989898 (white on white; the original page shows it)
+slide 5: recoloured '39' to 898787 (white on white; the original page shows it)
+slide 5: recoloured '500' to 999999 (white on white; the original page shows it)
+slide 5: recoloured '2028' to 9E9E9E (white on white; the original page shows it)
+slide 6: recoloured '3' to 929292 (white on white; the original page shows it)
+slide 7: recoloured 'community' to F4F3F3 (white on white; the original page shows it)
+slide 14: recoloured '500' to 888888 (white on white; the original page shows it)

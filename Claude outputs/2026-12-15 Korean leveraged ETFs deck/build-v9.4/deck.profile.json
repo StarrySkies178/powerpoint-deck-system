@@ -1,0 +1,125 @@
+{
+ "source": "mixed references: Baincraft 2020, DoubleClick 2020, BSTORM 2024, YESS 2024, Old Driver 2016, TrueNorth 2021, Bain diagrams",
+ "size": [
+  13.333,
+  7.5
+ ],
+ "fonts": {
+  "latin": "Arial",
+  "body": "Arial MT",
+  "ea": null
+ },
+ "title": {
+  "text_top": 0.22,
+  "text_bottom": 1.08,
+  "align_to": "top",
+  "x": 0.45,
+  "y": 0.22,
+  "w": 11.9,
+  "h": 0.86,
+  "ins_t": 0.01,
+  "ins_b": 0.0,
+  "pt": 24.0,
+  "lines": 1,
+  "bold": false,
+  "colour": "000000",
+  "anchor": "t",
+  "sub": null,
+  "band": null,
+  "rule": null
+ },
+ "crumb": null,
+ "body": {
+  "pt": 14.0,
+  "label_pt": 12.0,
+  "text": "000000"
+ },
+ "margins": {
+  "left": 0.45,
+  "right": 0.45,
+  "body_top": 1.4
+ },
+ "source_line": {
+  "x": 0.45,
+  "y": 7.14,
+  "pt": 9.0,
+  "colour": "6A6A6A"
+ },
+ "page": {
+  "right": 12.9,
+  "y": 7.14,
+  "h": 0.2,
+  "pt": 10.0,
+  "colour": "6A6A6A"
+ },
+ "footer": null,
+ "roles": {
+  "main": "CD2E3A",
+  "secondary": "0047A0",
+  "accent": "CD2E3A",
+  "text": "1A1A1A",
+  "grey1": "4A4A4A",
+  "grey2": "8A8A8A",
+  "grey3": "C9C9C9",
+  "grey4": "F2F2F2",
+  "panel": "F2F2F2",
+  "tint": "FBE4E6"
+ },
+ "colours_ranked": [
+  "CD2E3A",
+  "0047A0",
+  "12284C",
+  "FBE4E6",
+  "DCE6F3",
+  "8FB0DA",
+  "F3A8AE",
+  "8E1B25",
+  "121216",
+  "2F6DB5"
+ ],
+ "neutrals_ranked": [
+  "F2F2F2",
+  "4A4A4A",
+  "8A8A8A",
+  "C9C9C9",
+  "FFFFFF",
+  "D9D9D9"
+ ],
+ "chart": {
+  "value_axis": false,
+  "gridlines": false,
+  "pt": null
+ },
+ "table": {
+  "header_fill": "F1F1F1",
+  "header_text": "FFFFFF",
+  "body_fill": "DFECF5",
+  "pt": 15.5,
+  "header_rule": [
+   "FFFFFF",
+   1.5
+  ],
+  "row_rule": [
+   "FFFFFF",
+   1.5
+  ],
+  "header_bold": true,
+  "style": "bands"
+ },
+ "panel": null,
+ "theme": [
+  "000000",
+  "0000FF",
+  "1F497D",
+  "4BACC6",
+  "4F81BD",
+  "800080",
+  "8064A2",
+  "9BBB59",
+  "C0504D",
+  "EEECE1",
+  "F79646",
+  "FFFFFF"
+ ],
+ "variants": {}
+}

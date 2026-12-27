@@ -1,0 +1,5 @@
+slide 4: recoloured 'carbonatea' to FBFAFD (white on white; the original page shows it)
+slide 8: recoloured 'Keep' to FDFBF5 (white on white; the original page shows it)
+slide 8: recoloured 'marke' to D79495 (white on white; the original page shows it)
+slide 8: recoloured 'RMB' to BCBF86 (white on white; the original page shows it)
+slide 10: recoloured 'Storage' to FBFBFB (white on white; the original page shows it)

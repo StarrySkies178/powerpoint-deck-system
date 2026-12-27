@@ -1,0 +1,265 @@
+{
+ "page_w": 1440,
+ "charts": [
+  {
+   "name": "predicted revenue (waterfall, axis from 1.7t)",
+   "type": "column_stacked",
+   "clear": [
+    [
+     1326,
+     168,
+     1392,
+     434
+    ]
+   ],
+   "frame": [
+    805,
+    140,
+    1395,
+    470
+   ],
+   "categories": [
+    "2023",
+    "2024E",
+    "2025E",
+    "2026E",
+    "2027E",
+    "2028E",
+    "2028T"
+   ],
+   "series": [
+    {
+     "name": "base",
+     "values": [
+      null,
+      1.79,
+      1.975,
+      2.253,
+      2.602,
+      2.987,
+      null
+     ],
+     "color": "FFFFFF",
+     "invisible": true
+    },
+    {
+     "name": "Total",
+     "values": [
+      1.79,
+      null,
+      null,
+      null,
+      null,
+      null,
+      3.39
+     ],
+     "color": "9B1B30",
+     "labels": false,
+     "label_pos": "outEnd",
+     "label_color": "9B1B30",
+     "label_size": 14,
+     "label_bold": true
+    },
+    {
+     "name": "Growth",
+     "values": [
+      null,
+      0.185,
+      0.278,
+      0.349,
+      0.385,
+      0.397,
+      null
+     ],
+     "color": "9B1B30",
+     "labels": true,
+     "label_pos": "ctr",
+     "label_color": "FFFFFF",
+     "label_size": 13,
+     "texts": [
+      null,
+      "+10.3%",
+      "+14.1%",
+      "15.5%",
+      "14.8%",
+      "13.3%",
+      null
+     ]
+    }
+   ],
+   "centers": [
+    840,
+    1357
+   ],
+   "bar": 72,
+   "overlap": 100,
+   "base": 430,
+   "k": 144.379,
+   "min": 1.7,
+   "top": 186,
+   "cat_size": null,
+   "axis_line": "404040",
+   "punch": [
+    [
+     813,
+     378,
+     868,
+     435
+    ],
+    [
+     884,
+     374,
+     969,
+     407
+    ],
+    [
+     970,
+     333,
+     1055,
+     381
+    ],
+    [
+     1062,
+     284,
+     1136,
+     340
+    ],
+    [
+     1148,
+     229,
+     1221,
+     291
+    ],
+    [
+     1235,
+     172,
+     1307,
+     236
+    ],
+    [
+     1323,
+     165,
+     1395,
+     437
+    ],
+    [
+     865,
+     377,
+     887,
+     385
+    ],
+    [
+     966,
+     373,
+     973,
+     381
+    ],
+    [
+     1052,
+     332,
+     1065,
+     340
+    ],
+    [
+     1133,
+     283,
+     1151,
+     291
+    ],
+    [
+     1218,
+     228,
+     1238,
+     236
+    ],
+    [
+     1304,
+     171,
+     1326,
+     179
+    ],
+    [
+     866,
+     384,
+     892,
+     402
+    ],
+    [
+     866,
+     413,
+     895,
+     430
+    ],
+    [
+     866,
+     388,
+     890,
+     428
+    ]
+   ],
+   "keep": [
+    "Picture",
+    "JORU",
+    "the future",
+    "years",
+    "Under",
+    "strategy",
+    "double",
+    "next",
+    "Note",
+    "Estimate",
+    "Total",
+    "Predicted",
+    "revenue",
+    "^20"
+   ],
+   "overlays": [
+    {
+     "type": "line",
+     "from": [
+      811,
+      424
+     ],
+     "to": [
+      869,
+      411
+     ],
+     "color": "FFFFFF",
+     "w": 3
+    },
+    {
+     "type": "line",
+     "from": [
+      1328,
+      424
+     ],
+     "to": [
+      1386,
+      411
+     ],
+     "color": "FFFFFF",
+     "w": 3
+    },
+    {
+     "type": "text",
+     "xy": [
+      806,
+      363
+     ],
+     "w": 70,
+     "h": 24,
+     "lines": [
+      "1.79t"
+     ],
+     "size": 14,
+     "bold": true,
+     "color": "9B1B30"
+    }
+   ],
+   "note": "Native waterfall: 1.79t, 3.39t and the yearly growth rates are the original's labels; steps = previous total x growth rate. The value axis starts at 1.7t (marked by the break lines on the first and last bars, as in the original), so the steps are to scale.",
+   "slide": 12,
+   "pw": 1440,
+   "punch_color": "FFFFFF"
+  }
+ ]
+}

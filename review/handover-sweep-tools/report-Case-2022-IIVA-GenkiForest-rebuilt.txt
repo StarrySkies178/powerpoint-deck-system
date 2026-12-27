@@ -1,0 +1,3 @@
+slide 14: recoloured '-reezer C' to FBFBFD (white on white; the original page shows it)
+slide 14: recoloured 'gy' to 888688 (white on white; the original page shows it)
+slide 18: recoloured '0.34' to FDF0E8 (white on white; the original page shows it)

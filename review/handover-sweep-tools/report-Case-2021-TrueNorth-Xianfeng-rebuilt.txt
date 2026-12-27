@@ -1,0 +1,3 @@
+slide 8: recoloured '2' to 929AA6 (white on white; the original page shows it)
+slide 11: recoloured 'STARBUCKS' to 858486 (white on white; the original page shows it)
+slide 26: recoloured 'Year' to 8995B9 (white on white; the original page shows it)

@@ -1,0 +1,20 @@
+# Slide plan, version 3: Buying the Dip, Shorting the Rally
+
+Version 1's slides in the red template of version 2, plus the five version 2 slides the user picked (marked *).
+
+| # | Slide | From | Form source |
+|---|---|---|---|
+| 1 | Cover * | v2 | Polaris 2019 s1, DoubleClick s1 |
+| 2 | Executive summary | v1 | E-Cluster s2 |
+| 3 | Agenda, three parts | v1, renumbered to match the dividers | E-Cluster s3 |
+| 4 | Divider 1, dice * | v2 | Old Driver s3, Neptune s4 |
+| 5 | The bet in 2026 | v1 | E-Cluster s4 |
+| 6 | The theory, split arrow * | v2, replaces v1's theory slide | Bain diagrams s33, Vaccine s5 |
+| 7 | Divider 2, roulette * | v2 | Polaris 2019 s3 |
+| 8 to 15 | Data, run, size, volatility, sequence, leverage, timing, single stock | v1 | E-Cluster s4 to s7, see slide-plan.md |
+| 16 | Divider 3, die showing three | new, to complete the set | Polaris 2019 s3 |
+| 17 | Who fits | v1's comparison table at full width | see slide-plan.md |
+| 18 | The limit, iceberg * | v2, replaces v1's list of open points | Bain diagrams s79 |
+| 19 to 22 | Appendix | v1 | tables and lists |
+
+Colours: red CD2E3A for the bullish fund and highlights, blue 0047A0 for the inverse fund, navy 12284C for headings.

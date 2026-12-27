@@ -1,0 +1,6 @@
+slide 2: recoloured 'B' to F5C3C1 (white on white; the original page shows it)
+slide 2: recoloured 'C' to ECEDF2 (white on white; the original page shows it)
+slide 4: recoloured '1' to 6F8E88 (white on white; the original page shows it)
+slide 9: recoloured '3' to 8C8A8D (white on white; the original page shows it)
+slide 12: recoloured 'reach' to 979698 (white on white; the original page shows it)
+slide 13: recoloured '3' to FCCACA (white on white; the original page shows it)

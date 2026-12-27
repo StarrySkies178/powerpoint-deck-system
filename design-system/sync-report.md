@@ -1,6 +1,6 @@
 # Design system sync report
 
-Folder version 2.212; checked 2026-12-20 12:15.
+Folder version 2.212; checked 2026-12-27 12:56.
 
 ## House look → tokens
 

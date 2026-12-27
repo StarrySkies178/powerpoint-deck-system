@@ -1,0 +1,61 @@
+slide 2: 'New players need to overcome several critical challenges to enter US c'
+slide 3: 'Storyline'
+slide 3: '字号'
+slide 3: '字体'
+slide 3: '资料来源：罗兰贝格分析'
+slide 4: 'Storyline'
+slide 4: '字号'
+slide 4: '字体'
+slide 5: 'Storyline'
+slide 5: '字号'
+slide 5: '字体'
+slide 6: 'Storyline'
+slide 6: '字号'
+slide 6: '字体'
+slide 9: 'Storyline'
+slide 9: '字号'
+slide 9: '字体'
+slide 10: 'Storyline'
+slide 10: '字号'
+slide 10: '字体'
+slide 11: 'Storyline'
+slide 11: '字号'
+slide 11: '字体'
+slide 12: 'ortant in China cosmetic market'
+slide 13: 'Storyline'
+slide 13: '字号'
+slide 13: '字体'
+slide 14: 'Storyline'
+slide 14: '字号'
+slide 14: '字体'
+slide 16: 'Strategy implementation timeline'
+slide 7: removed 'Range' (part of a longer box written over it)
+slide 7: removed '(11’-14’)' (part of a longer box written over it)
+slide 7: removed '(Expense/ppl CNY)' (part of a longer box written over it)
+slide 7: removed 'cosmetic market' (part of a longer box written over it)
+slide 9: removed 'Shanghai Cluster' (part of a longer box written over it)
+slide 9: removed 'Beijing Cluster' (part of a longer box written over it)
+slide 9: removed 'High tier' (part of a longer box written over it)
+slide 11: removed '25' (part of a longer box written over it)
+slide 11: removed '24' (part of a longer box written over it)
+slide 11: removed '24' (part of a longer box written over it)
+slide 11: removed '22' (part of a longer box written over it)
+slide 11: removed '20' (part of a longer box written over it)
+slide 11: removed '25' (part of a longer box written over it)
+slide 11: removed '23' (part of a longer box written over it)
+slide 11: removed '24' (part of a longer box written over it)
+slide 12: removed 'Source:' (part of a longer box written over it)
+slide 12: removed '122' (part of a longer box written over it)
+slide 12: removed '33' (part of a longer box written over it)
+slide 12: removed '2013' (part of a longer box written over it)
+slide 12: removed '2012' (part of a longer box written over it)
+slide 12: removed 'Online' (part of a longer box written over it)
+slide 12: removed 'Offline' (part of a longer box written over it)
+slide 12: removed '2020E' (part of a longer box written over it)
+slide 12: removed '2015' (part of a longer box written over it)
+slide 12: removed '2014' (part of a longer box written over it)
+slide 12: removed '2011' (part of a longer box written over it)
+slide 12: removed '14%' (part of a longer box written over it)
+slide 12: removed '30%' (part of a longer box written over it)
+slide 13: removed '(RMB bn)' (part of a longer box written over it)
+slide 14: removed 'Q2' (part of a longer box written over it)
