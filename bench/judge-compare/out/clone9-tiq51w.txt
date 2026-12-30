@@ -1,0 +1,2 @@
+NOT OK
+Near pixel copy that keeps broken text: "and show understanding" runs over the panel edge, "Deliverto Consumers" and "Chaos in Operation" are jammed patches

@@ -1,0 +1,35 @@
+{
+ "id": "H07-chart-commentary-mck",
+ "deck": "McKinsey-frequently-used",
+ "slide": 282,
+ "kind": "chart-commentary",
+ "suite": "held-out",
+ "palette": "deck",
+ "floor": {
+  "layout": 0.242,
+  "visual": 0.588,
+  "others": [
+   22,
+   247,
+   195,
+   162,
+   79,
+   65,
+   29,
+   110
+  ],
+  "deck_colours": [
+   "0C0C0C",
+   "242424",
+   "3C3C3C",
+   "545454",
+   "6C6C6C",
+   "848484",
+   "9C9C9C",
+   "B4B4B4",
+   "CCCCCC",
+   "E4E4E4"
+  ]
+ },
+ "skip_checks": []
+}

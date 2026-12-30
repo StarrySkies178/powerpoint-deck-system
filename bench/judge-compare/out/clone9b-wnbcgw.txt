@@ -1,0 +1,2 @@
+NOT OK
+same look with the new content, but the column headers (UK, DE, FR, US, CN) are broken, each wrapped letter by letter onto two lines

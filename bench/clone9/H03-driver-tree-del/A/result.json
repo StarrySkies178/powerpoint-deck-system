@@ -1,0 +1,120 @@
+{
+ "id": "H03-driver-tree-del",
+ "passed": true,
+ "standards": [
+  {
+   "check": "slide size",
+   "ok": true,
+   "detail": "ref [10.0, 7.5] in, got [10.0, 7.5] in"
+  },
+  {
+   "check": "title position",
+   "ok": true,
+   "detail": "ref left 0.51 top 0.44; got left 0.51 top 0.45 in"
+  },
+  {
+   "check": "title size",
+   "ok": true,
+   "detail": "ref 30.0 pt, got 30.0 pt"
+  },
+  {
+   "check": "title bold",
+   "ok": true,
+   "detail": "ref False, got False"
+  },
+  {
+   "check": "title colour",
+   "ok": true,
+   "detail": "ref #81BC00, got #81BC00 (ΔE 0)"
+  },
+  {
+   "check": "title font",
+   "ok": true,
+   "detail": "ref Arial, got Arial"
+  },
+  {
+   "check": "body text size",
+   "ok": true,
+   "detail": "ref median 14.0 / min 10.0 pt; got 14.0 / 10.0 pt"
+  },
+  {
+   "check": "fonts",
+   "ok": true,
+   "detail": "ref ['Arial'], got ['Arial']"
+  },
+  {
+   "check": "body margins",
+   "ok": true,
+   "detail": "ref L 0.42 R 0.50; got L 0.42 R 0.50 in"
+  },
+  {
+   "check": "colours",
+   "ok": true,
+   "detail": "all colours in the reference palette"
+  }
+ ],
+ "layout": 0.99,
+ "visual": 0.98,
+ "n_std": 10,
+ "n_std_ok": 10,
+ "candidate": {
+  "size_in": [
+   10.0,
+   7.5
+  ],
+  "title": {
+   "text": "Driver trees Moons showing base trends",
+   "left_in": 0.505,
+   "top_in": 0.445,
+   "box": [
+    0.405,
+    0.323,
+    9.173,
+    0.513
+   ],
+   "above": 0,
+   "pt": 30.0,
+   "bold": false,
+   "font": "Arial",
+   "colour": "81BC00"
+  },
+  "body": {
+   "median_pt": 14.0,
+   "min_pt": 10.0
+  },
+  "margins": {
+   "left_in": 0.42,
+   "right_in": 0.497
+  },
+  "fonts": {
+   "latin": [
+    "Arial"
+   ],
+   "ea": [],
+   "cjk": false
+  },
+  "theme_colours": [
+   "000000",
+   "002776",
+   "00A1DE",
+   "313131",
+   "3C8A2E",
+   "72C7E7",
+   "81BC00",
+   "BDD203",
+   "FFFFFF"
+  ],
+  "render_colours": [
+   "0C9CE4",
+   "E4E4E4",
+   "B4E4FC",
+   "CCCCCC",
+   "9CE4FC",
+   "24B4E4",
+   "CCE4FC",
+   "3CB4E4",
+   "9C9C9C",
+   "B4B4B4"
+  ]
+ }
+}

@@ -1,0 +1,133 @@
+{
+ "id": "H08-options-branch-case-harvester-lg",
+ "passed": true,
+ "standards": [
+  {
+   "check": "slide size",
+   "ok": true,
+   "detail": "ref [10.0, 7.5] in, got [10.0, 7.5] in"
+  },
+  {
+   "check": "title position",
+   "ok": true,
+   "detail": "ref left 0.09 top 0.91; got left 0.09 top 0.91 in"
+  },
+  {
+   "check": "title size",
+   "ok": true,
+   "detail": "ref 36.0 pt, got 36.0 pt"
+  },
+  {
+   "check": "title bold",
+   "ok": true,
+   "detail": "ref False, got False"
+  },
+  {
+   "check": "title colour",
+   "ok": true,
+   "detail": "ref #FFFFFF, got #FFFFFF (ΔE 0)"
+  },
+  {
+   "check": "title font",
+   "ok": true,
+   "detail": "ref Calibri, got Calibri"
+  },
+  {
+   "check": "body text size",
+   "ok": true,
+   "detail": "ref median 14.0 / min 14.0 pt; got 14.0 / 14.0 pt"
+  },
+  {
+   "check": "fonts",
+   "ok": true,
+   "detail": "ref ['Calibri', 'SimSun'], got ['Calibri', 'SimSun']"
+  },
+  {
+   "check": "body margins",
+   "ok": true,
+   "detail": "ref L 0.12 R 0.14; got L 0.12 R 0.14 in"
+  },
+  {
+   "check": "colours",
+   "ok": true,
+   "detail": "all colours in the reference palette"
+  },
+  {
+   "check": "source line",
+   "ok": true,
+   "detail": "ref 10.0 pt at 7.27 in; got 10.0 pt at 7.27 in"
+  }
+ ],
+ "layout": 1.0,
+ "visual": 1.0,
+ "n_std": 11,
+ "n_std_ok": 11,
+ "candidate": {
+  "size_in": [
+   10.0,
+   7.5
+  ],
+  "title": {
+   "text": "APremiumskincareandmid-tiercolorcosmeticsmarketsare recommendedtofocusoninthenextfiveyears",
+   "left_in": 0.089,
+   "top_in": 0.914,
+   "box": [
+    0.089,
+    0.651,
+    9.124,
+    0.906
+   ],
+   "above": 0.492,
+   "pt": 36.0,
+   "bold": false,
+   "font": "Calibri",
+   "colour": "FFFFFF"
+  },
+  "body": {
+   "median_pt": 14.0,
+   "min_pt": 14.0
+  },
+  "margins": {
+   "left_in": 0.125,
+   "right_in": 0.135
+  },
+  "fonts": {
+   "latin": [
+    "Calibri",
+    "SimSun"
+   ],
+   "ea": [],
+   "cjk": false
+  },
+  "source": {
+   "pt": 10.0,
+   "top_in": 7.267
+  },
+  "theme_colours": [
+   "000000",
+   "0000FF",
+   "1F497D",
+   "4BACC6",
+   "4F81BD",
+   "800080",
+   "8064A2",
+   "9BBB59",
+   "C0504D",
+   "EEECE1",
+   "F79646",
+   "FFFFFF"
+  ],
+  "render_colours": [
+   "CC0C0C",
+   "E4E4E4",
+   "CCCCCC",
+   "B4B4B4",
+   "848484",
+   "9C9C9C",
+   "B40C0C",
+   "6C6C6C",
+   "CC3C3C",
+   "E46C6C"
+  ]
+ }
+}

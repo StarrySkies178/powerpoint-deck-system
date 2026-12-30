@@ -1,0 +1,131 @@
+{
+ "id": "H04-gantt-case24-bstorm",
+ "passed": false,
+ "standards": [
+  {
+   "check": "slide size",
+   "ok": true,
+   "detail": "ref [13.333, 7.5] in, got [13.333, 7.5] in"
+  },
+  {
+   "check": "title position",
+   "ok": true,
+   "detail": "ref left 0.43 top 0.19; got left 0.43 top 0.19 in"
+  },
+  {
+   "check": "title size",
+   "ok": true,
+   "detail": "ref 26.0 pt, got 26.0 pt"
+  },
+  {
+   "check": "title bold",
+   "ok": true,
+   "detail": "ref True, got True"
+  },
+  {
+   "check": "title colour",
+   "ok": true,
+   "detail": "ref #010102, got #010102 (ΔE 0)"
+  },
+  {
+   "check": "title font",
+   "ok": true,
+   "detail": "ref Arial, got Arial"
+  },
+  {
+   "check": "body text size",
+   "ok": true,
+   "detail": "ref median 13.5 / min 9.5 pt; got 13.5 / 9.5 pt"
+  },
+  {
+   "check": "fonts",
+   "ok": false,
+   "detail": "ref ['Arial'], got ['Arial', 'Calibri']"
+  },
+  {
+   "check": "body margins",
+   "ok": true,
+   "detail": "ref L 0.00 R 0.35; got L 0.00 R 0.35 in"
+  },
+  {
+   "check": "colours",
+   "ok": true,
+   "detail": "all colours in the reference palette"
+  },
+  {
+   "check": "source line",
+   "ok": true,
+   "detail": "ref 8.5 pt at 7.32 in; got 8.5 pt at 7.32 in"
+  }
+ ],
+ "layout": 0.6,
+ "visual": 0.86,
+ "n_std": 11,
+ "n_std_ok": 10,
+ "candidate": {
+  "size_in": [
+   13.333,
+   7.5
+  ],
+  "title": {
+   "text": "Implementation: The POP strategy should be properly implemented, with actions taken to mitigate potential risks",
+   "left_in": 0.43,
+   "top_in": 0.187,
+   "box": [
+    0.43,
+    0.08,
+    12.853,
+    0.927
+   ],
+   "above": 0,
+   "pt": 26.0,
+   "bold": true,
+   "font": "Arial",
+   "colour": "010102"
+  },
+  "body": {
+   "median_pt": 13.5,
+   "min_pt": 9.5
+  },
+  "margins": {
+   "left_in": 0.0,
+   "right_in": 0.352
+  },
+  "fonts": {
+   "latin": [
+    "Arial",
+    "Calibri"
+   ],
+   "ea": [],
+   "cjk": false
+  },
+  "source": {
+   "pt": 8.5,
+   "top_in": 7.319
+  },
+  "theme_colours": [
+   "00A1DE",
+   "2E2E2F",
+   "72C7E7",
+   "AFB1AF",
+   "B3212E",
+   "B4B4B4",
+   "DCDCDC",
+   "DEDCDB",
+   "E39AA7",
+   "FFFFFF"
+  ],
+  "render_colours": [
+   "E4E4E4",
+   "B4B4B4",
+   "CCCCCC",
+   "9C9C9C",
+   "848484",
+   "B42424",
+   "E49C9C",
+   "6C6C6C",
+   "B49C9C",
+   "B40C24"
+  ]
+ }
+}

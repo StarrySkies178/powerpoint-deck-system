@@ -1,0 +1,65 @@
+{
+ "size_in": [
+  10.83,
+  7.5
+ ],
+ "title": {
+  "text": "MARKET PROJECTION PRIMARILY BASED ON COUNTRY STATISTICS AND CONSUMER RESEARCHProjection Methodology",
+  "left_in": 1.033,
+  "top_in": 0.272,
+  "box": [
+   0.934,
+   0.333,
+   9.382,
+   0.977
+  ],
+  "above": 0,
+  "pt": 22.0,
+  "bold": true,
+  "font": "Arial",
+  "colour": "000000"
+ },
+ "body": {
+  "median_pt": 12.0,
+  "min_pt": 10.0
+ },
+ "margins": {
+  "left_in": 0.144,
+  "right_in": 0.503
+ },
+ "fonts": {
+  "latin": [
+   "Arial"
+  ],
+  "ea": [],
+  "cjk": false
+ },
+ "source": {
+  "pt": 12.0,
+  "top_in": 5.755
+ },
+ "theme_colours": [
+  "000000",
+  "0000EE",
+  "0369A3",
+  "18A303",
+  "551A8B",
+  "8E03A3",
+  "A33E03",
+  "C9211E",
+  "C99C00",
+  "FFFFFF"
+ ],
+ "render_colours": [
+  "0C0C0C",
+  "242424",
+  "3C3C3C",
+  "545454",
+  "6C6C6C",
+  "848484",
+  "9C9C9C",
+  "B4B4B4",
+  "CCCCCC",
+  "E4E4E4"
+ ]
+}

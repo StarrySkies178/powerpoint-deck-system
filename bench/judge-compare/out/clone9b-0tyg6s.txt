@@ -1,0 +1,2 @@
+NOT OK
+Tier-1 chart is a broken black blob, Tier-2 column is blank, and Tier-3 keeps old 1990-1997 line chart and values under the new 2022-2025 labels.

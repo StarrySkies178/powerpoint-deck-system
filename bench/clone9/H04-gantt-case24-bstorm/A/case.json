@@ -1,0 +1,49 @@
+{
+ "id": "H04-gantt-case24-bstorm",
+ "deck": "Case-2024-BSTORM-DAJIA-rebuilt",
+ "slide": 15,
+ "kind": "gantt",
+ "suite": "held-out",
+ "palette": "deck",
+ "floor": {
+  "layout": 0.731,
+  "visual": 0.621,
+  "others": [
+   5,
+   2,
+   10,
+   12,
+   4,
+   3,
+   11,
+   7
+  ],
+  "deck_colours": [
+   "0C0C0C",
+   "242424",
+   "3C3C3C",
+   "54543C",
+   "545454",
+   "6C6C6C",
+   "848484",
+   "9C8484",
+   "9C9C84",
+   "9C9C9C",
+   "B40C0C",
+   "B4240C",
+   "B42424",
+   "B49C9C",
+   "B4B49C",
+   "B4B4B4",
+   "CCB4B4",
+   "CCCCCC",
+   "E49C9C",
+   "E4B4B4",
+   "E4CCCC",
+   "E4CCE4",
+   "E4E4E4",
+   "FCE4E4"
+  ]
+ },
+ "skip_checks": []
+}

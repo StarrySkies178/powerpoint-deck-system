@@ -1,6 +1,6 @@
 """regen_parts.py STORE key slide : after a whole-slide object was re-extracted, rebuild its single-diagram parts
 (<key>-NNNpK) from the new object: each part keeps its id, kind, pattern and note, and takes the new object's
-top-level shapes whose centre lies inside the part's old box (so a part no longer carries pictures or traced
+top-level shapes whose centre lies inside the part's old box (and that are not much larger than it) (so a part no longer carries pictures or traced
 glyphs the slide has lost). Parts left empty are dropped. Updates the store file and index.json rows."""
 import sys, gzip, json, copy, re
 sys.path.insert(0, "/tmp/nr/rx/gen"); import objstore as O
@@ -16,6 +16,7 @@ for o in objs:
             b = O._xfrm(el)
             if not b: continue
             cx, cy = b[0] + b[2] / 2, b[1] + b[3] / 2
+            if b[2] > bw * 1.2 or b[3] > bh * 1.2: f.remove(el); continue   # a page-wide plate is not part of the diagram
             if not (bx - tx <= cx <= bx + bw + tx and by_ - ty <= cy <= by_ + bh + ty): f.remove(el)
         if len([e for e in f if O._xfrm(e)]) == 0: changed.append((o["id"], "dropped")); continue
         n = copy.deepcopy(o); O._store(n, f)

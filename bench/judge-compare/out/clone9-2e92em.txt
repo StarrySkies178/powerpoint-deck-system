@@ -1,0 +1,2 @@
+OK
+Build is pixel-identical to the original (same layout, charts, tables, logos); its only text overlaps are the ones already in the original.

@@ -1,0 +1,74 @@
+{
+ "size_in": [
+  10.0,
+  7.5
+ ],
+ "title": {
+  "text": "APremiumskincareandmid-tiercolorcosmeticsmarketsare recommendedtofocusoninthenextfiveyears",
+  "left_in": 0.089,
+  "top_in": 0.653,
+  "box": [
+   0.089,
+   0.651,
+   9.124,
+   0.906
+  ],
+  "above": 0.492,
+  "pt": 36.0,
+  "bold": false,
+  "font": "Calibri",
+  "colour": "FFFFFF"
+ },
+ "body": {
+  "median_pt": 14.0,
+  "min_pt": 14.0
+ },
+ "margins": {
+  "left_in": 0.125,
+  "right_in": 0.135
+ },
+ "fonts": {
+  "latin": [
+   "Calibri",
+   "SimSun"
+  ],
+  "ea": [],
+  "cjk": false
+ },
+ "source": {
+  "pt": 10.0,
+  "top_in": 7.267
+ },
+ "theme_colours": [
+  "000000",
+  "0000FF",
+  "1F497D",
+  "4BACC6",
+  "4F81BD",
+  "800080",
+  "8064A2",
+  "9BBB59",
+  "C0504D",
+  "EEECE1",
+  "F79646",
+  "FFFFFF"
+ ],
+ "render_colours": [
+  "0C0C0C",
+  "242424",
+  "3C3C3C",
+  "545454",
+  "6C6C6C",
+  "848484",
+  "9C9C9C",
+  "B40C0C",
+  "B4B4B4",
+  "CC0C0C",
+  "CC2424",
+  "CC3C3C",
+  "CCCCCC",
+  "E46C6C",
+  "E49C9C",
+  "E4E4E4"
+ ]
+}

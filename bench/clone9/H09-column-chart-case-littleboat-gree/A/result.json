@@ -1,0 +1,124 @@
+{
+ "id": "H09-column-chart-case-littleboat-gree",
+ "passed": true,
+ "standards": [
+  {
+   "check": "slide size",
+   "ok": true,
+   "detail": "ref [18.903, 14.181] in, got [18.903, 14.181] in"
+  },
+  {
+   "check": "title position",
+   "ok": true,
+   "detail": "ref left 0.74 top 0.77; got left 0.74 top 0.77 in"
+  },
+  {
+   "check": "title size",
+   "ok": true,
+   "detail": "ref 35.0 pt, got 35.0 pt"
+  },
+  {
+   "check": "title bold",
+   "ok": true,
+   "detail": "ref True, got True"
+  },
+  {
+   "check": "title colour",
+   "ok": true,
+   "detail": "ref #FFFFFF, got #FFFFFF (ΔE 0)"
+  },
+  {
+   "check": "title font",
+   "ok": true,
+   "detail": "ref Arial, got Arial"
+  },
+  {
+   "check": "body text size",
+   "ok": true,
+   "detail": "ref median 26.0 / min 14.0 pt; got 26.0 / 14.0 pt"
+  },
+  {
+   "check": "fonts",
+   "ok": true,
+   "detail": "ref ['Arial', 'Arial MT', 'Calibri'], got ['Arial', 'Arial MT', 'Calibri']"
+  },
+  {
+   "check": "body margins",
+   "ok": true,
+   "detail": "ref L 0.50 R 0.02; got L 0.50 R 0.02 in"
+  },
+  {
+   "check": "colours",
+   "ok": true,
+   "detail": "all colours in the reference palette"
+  }
+ ],
+ "layout": 1.0,
+ "visual": 1.0,
+ "n_std": 10,
+ "n_std_ok": 10,
+ "candidate": {
+  "size_in": [
+   18.903,
+   14.181
+  ],
+  "title": {
+   "text": "PotentialWGcustomershavelargerpurchasingpowerandlesssensitivity ofprice",
+   "left_in": 0.736,
+   "top_in": 0.768,
+   "box": [
+    0.736,
+    0.612,
+    17.299,
+    1.196
+   ],
+   "above": 0.509,
+   "pt": 35.0,
+   "bold": true,
+   "font": "Arial",
+   "colour": "FFFFFF"
+  },
+  "body": {
+   "median_pt": 26.0,
+   "min_pt": 14.0
+  },
+  "margins": {
+   "left_in": 0.497,
+   "right_in": 0.023
+  },
+  "fonts": {
+   "latin": [
+    "Arial",
+    "Arial MT",
+    "Calibri"
+   ],
+   "ea": [],
+   "cjk": false
+  },
+  "theme_colours": [
+   "000000",
+   "0000FF",
+   "1F497D",
+   "4BACC6",
+   "4F81BD",
+   "800080",
+   "8064A2",
+   "9BBB59",
+   "C0504D",
+   "EEECE1",
+   "F79646",
+   "FFFFFF"
+  ],
+  "render_colours": [
+   "CC0C0C",
+   "9C9C9C",
+   "CCCCCC",
+   "E4E4E4",
+   "B4B4B4",
+   "848484",
+   "B40C0C",
+   "6C6C6C",
+   "FCE4E4"
+  ]
+ }
+}

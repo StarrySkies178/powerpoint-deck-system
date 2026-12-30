@@ -1,4 +1,3 @@
-# Planner's pending messages (Accessing Claude skills across devices chat)
+# Planner pending messages
 
-Written 2026-12-02 16:12 local because Claude in Chrome could not reach a browser. Send when a browser is back, then delete these lines.
-
+None. Both messages of 2026-12-29 16:58 were sent at 17:55.

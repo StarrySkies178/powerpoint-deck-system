@@ -1,0 +1,2 @@
+NOT OK
+"10 weeks" wrapped onto two lines while "6 weeks" sits on one, and with box 4 dropped the stretched phase boxes are left with large white blank gaps below the bullets

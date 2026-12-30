@@ -1,0 +1,2 @@
+NOT OK
+Broken text: "entry-luxury" overflows onto the footnotes, "Brands" collides with the header line, and the "SSSG 10" legend/axis labels overlap

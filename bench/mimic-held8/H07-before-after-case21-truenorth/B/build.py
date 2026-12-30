@@ -74,6 +74,13 @@ def idx(obj, text=None, near=None):
 # production / - Next-day delivery / - KPC: Price &", "SKU") and has no vectorised version to swap in: left out, with
 # the two small labels that only continued its bullets. The flow picture of panel 2 (boxes, dashed frame, arrows,
 # baked-in "Regional Storage") is kept: B's panel-2 flow starts at the same step, so its label still holds.
+# v2.224 (coordinator, tuning after the held run): panel 2's business-model row and current-situation icons exist in
+# the reference only as that blurred picture; panel 1 has the same form natively. clone_parts repeats panel 1's grey
+# box and bullets, its two thermometer icons and its person icon in panel 2, where the picture showed them.
+ob = o.clone_parts(ob, {2: (6.22, 0), 41: (6.22, 0), 19: (6.72, 0), 30: (6.72, 0), 22: (6.37, 0), 23: (6.37, 0),
+                        31: (6.49, 0), 58: (7.88, 0)},
+                   texts={41: ["Orders through office group chats", "Daily lunch delivery at fixed times", ["KPC: ", "Price & Variety"]],
+                          58: "Menu"})
 strip = [e["i"] for e in o.elements(ob) if e["kind"] == "pic" and e["bbox"][2] / EMU > 4.5]
 ob = o.drop(ob, strip + [idx(ob, "with   more"), idx(ob, "Variety")])
 # one item fewer: the third "Current situation" item of panel 1 (its label and its traced icon)

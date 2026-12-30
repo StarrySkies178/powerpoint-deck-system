@@ -1,0 +1,2 @@
+NOT OK
+Mitigation column has a blank white gap where the copy has the risk b (operations) bullets, leaving the two boxes floating apart

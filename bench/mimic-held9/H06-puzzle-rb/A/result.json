@@ -1,0 +1,85 @@
+{
+ "id": "H06-puzzle-rb",
+ "passed": false,
+ "standards": [
+  {
+   "check": "slide size",
+   "ok": true,
+   "detail": "ref [10.835, 7.5] in, got [10.835, 7.5] in"
+  },
+  {
+   "check": "body text size",
+   "ok": true,
+   "detail": "ref median 20.0 / min 20.0 pt; got 20.0 / 20.0 pt"
+  },
+  {
+   "check": "fonts",
+   "ok": true,
+   "detail": "ref ['Arial', 'Times New Roman'], got ['Arial', 'Times New Roman']"
+  },
+  {
+   "check": "Chinese font",
+   "ok": false,
+   "detail": "want ['DejaVu Sans'], got ['Microsoft YaHei']"
+  },
+  {
+   "check": "body margins",
+   "ok": false,
+   "detail": "ref L 2.44 R 2.35; got L 0.80 R 0.68 in"
+  },
+  {
+   "check": "colours",
+   "ok": true,
+   "detail": "all colours in the reference palette"
+  }
+ ],
+ "layout": 1.0,
+ "visual": 0.97,
+ "n_std": 6,
+ "n_std_ok": 4,
+ "candidate": {
+  "size_in": [
+   10.835,
+   7.5
+  ],
+  "body": {
+   "median_pt": 20.0,
+   "min_pt": 20.0
+  },
+  "margins": {
+   "left_in": 0.8,
+   "right_in": 0.675
+  },
+  "fonts": {
+   "latin": [
+    "Arial",
+    "Times New Roman"
+   ],
+   "ea": [
+    "Microsoft YaHei"
+   ],
+   "cjk": true
+  },
+  "theme_colours": [
+   "000000",
+   "00A1DE",
+   "55FF55",
+   "575757",
+   "72C7E7",
+   "8C8C8C",
+   "B4B4B4",
+   "DCDCDC",
+   "FFA7FF",
+   "FFFF4D",
+   "FFFFFF"
+  ],
+  "render_colours": [
+   "FCFC54",
+   "54FC54",
+   "FC9CFC",
+   "9CFCFC",
+   "9C9CE4",
+   "E4E4E4"
+  ]
+ }
+}

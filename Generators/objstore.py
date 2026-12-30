@@ -516,8 +516,11 @@ def load_deck(store_dir, deck):
             _CACHE[k] = {o["id"]: o for o in map(json.loads, f)}
     return _CACHE[k]
 def get(store_dir, oid): return copy.deepcopy(load_deck(store_dir, oid.rsplit("-", 1)[0])[oid])
-def find(store_dir, words, limit=20):
+def find(store_dir, words, limit=20, include_needs_redraw=False):
+    """v2.254: pages quarantined as needs_redraw (scripts/scan_rebuilt.py: still the automatic OCR rebuild) are left
+    out unless asked for; redraw such a page natively from its original first."""
     idx = json.load(open(os.path.join(store_dir, "index.json")))
+    if not include_needs_redraw: idx = [o for o in idx if not o.get("needs_redraw")]
     ws = [w.lower() for w in words]
     hits = [o for o in idx if all(w in (o["pattern"] + " " + o["title"] + " " + o["note"] + " " + o["text"]).lower() for w in ws)]
     return hits[:limit]
@@ -952,6 +955,145 @@ def set_bar_values(obj, bars, values, old_values=None, labels=None):
                         rs[0].find("a:t", NS).text = str(labels[n])
                         for r in rs[1:]: ps[0].remove(r)
             break
+    return _store(obj, f)
+
+def flow_span(obj, _vis=None):
+    """The left and right edge (EMU) of an object's parts as drawn (rotated parts measured turned), for stretch_flow."""
+    if _vis is None:
+        f = _frag(ungroup(obj)); _vis = []
+        for e in f:
+            b = _xfrm(e)
+            if not b: continue
+            x_ = e.find("p:spPr/a:xfrm", NS) if e.find("p:spPr/a:xfrm", NS) is not None else e.find("p:grpSpPr/a:xfrm", NS)
+            q = round((int(x_.get("rot", 0)) if x_ is not None else 0) / 5400000) % 2 == 1
+            _vis.append((b[0] + b[2] / 2, 0, b[3] if q else b[2]))
+    xs = [v for v in _vis if v]
+    return min(v[0] - v[2] / 2 for v in xs), max(v[0] + v[2] / 2 for v in xs)
+
+def stretch_flow(obj, width_in, keep=None):
+    """v2.225 (held8 B gap, H08): a flow drawn left to right (pipes, discs, an arrow: Bain 77's funnel) stretched to a new
+    width along x only, so a drawing that lost an item fills its old span again instead of leaving white space. Each
+    part's centre moves in proportion from the object's left edge; parts longer than tall as drawn (the pipes, the
+    arrow) get longer in proportion; the rest (discs, labels, text boxes) keep their size. Rotated parts are measured
+    as drawn (a can turned a quarter is as wide as its box is tall). keep: indices that keep their size whatever
+    their shape. Place the result at its own bbox (scale 1)."""
+    obj = ungroup(obj); f = _frag(obj); kids = list(f)
+    vis = []
+    for e in kids:
+        b = _xfrm(e)
+        if not b: vis.append(None); continue
+        x_ = e.find("p:spPr/a:xfrm", NS) if e.find("p:spPr/a:xfrm", NS) is not None else e.find("p:grpSpPr/a:xfrm", NS)
+        rot = int(x_.get("rot", 0)) if x_ is not None else 0
+        q = round(rot / 5400000) % 2 == 1
+        cx, cy = b[0] + b[2] / 2, b[1] + b[3] / 2
+        vw, vh = (b[3], b[2]) if q else (b[2], b[3])
+        vis.append((cx, cy, vw, vh, q, b))
+    L, R = flow_span(obj, vis)
+    k = (width_in * EMU) / max(1, R - L)
+    for i, (e, v) in enumerate(zip(kids, vis)):
+        if not v: continue
+        cx, cy, vw, vh, q, b = v
+        ncx = L + (cx - L) * k
+        if (keep is None or i not in keep) and vw > vh: vw = vw * k
+        if (keep is not None and i in keep) or not vw > vh: vw = vw
+        bw, bh = (vh, vw) if q else (vw, vh)
+        if e.tag == P + "grpSp" and (bw != b[2] or bh != b[3]): bw, bh = b[2], b[3]
+        _set_xfrm(e, int(ncx - bw / 2), int(cy - bh / 2), int(bw), int(bh))
+    return _store(obj, f)
+
+def clone_parts(obj, parts, texts=None):
+    """v2.224 (held8 B gap, H07): copies of parts of the object, each moved by its own offset: the slide's own native
+    form repeated where the reference has only a picture of it (TrueNorth 12: panel 1's grey business-model box,
+    its bullets and the thermometer icons, copied into panel 2, whose row is a blurred screenshot). parts: {index:
+    (dx_in, dy_in)} with top-level part indices (numbered as elements(obj) lists them); each copy sits just above its
+    original in the stacking. texts: {index: text} for the copies (as set_texts takes it: a string, a list of
+    paragraphs, runs inside). Returns the object; the copies are named "<name> (copy)"."""
+    obj = ungroup(obj); f = _frag(obj); kids = list(f)
+    ids = [int(c.get("id")) for c in f.iter(P + "cNvPr") if (c.get("id") or "").isdigit()]; nid = max(ids + [1000]) + 1
+    made = {}
+    for i, (dx, dy) in parts.items():
+        e = kids[i]; c = copy.deepcopy(e)
+        for cn in c.iter(P + "cNvPr"):   # a copy is not one of the form's slots: set_texts(fixed=) reaches it
+            cn.set("id", str(nid)); nid += 1; cn.set("name", (cn.get("name") or "") + " (copy)"); cn.attrib.pop("descr", None)
+        b = _xfrm(c)
+        if b: _set_xfrm(c, b[0] + int(dx * EMU), b[1] + int(dy * EMU), b[2], b[3])
+        e.addnext(c); made[i] = c
+    obj = _store(obj, f)
+    if texts:
+        f = _frag(obj)
+        slot = [tb for tb in f.iter(P + "txBody") if (tb.getparent().find("p:nvSpPr/p:cNvPr", NS) is not None and tb.getparent().find("p:nvSpPr/p:cNvPr", NS).get("descr") == "slot")]
+        bodies = _fixed_bodies(f, set(map(id, slot)), _reading_pos, empty=True)
+        names = {i: made[i].find(".//p:cNvPr", NS).get("id") for i in texts}
+        fixed = {}
+        for k, tb in enumerate(bodies):
+            cn = tb.getparent().find("p:nvSpPr/p:cNvPr", NS)
+            for i, nm in names.items():
+                if cn is not None and cn.get("id") == nm: fixed[k] = texts[i]
+        missing = [i for i in texts if names[i] not in [tb.getparent().find("p:nvSpPr/p:cNvPr", NS).get("id") for tb in bodies if tb.getparent().find("p:nvSpPr/p:cNvPr", NS) is not None]]
+        if missing: raise KeyError(f"copies of parts {missing} have no text body set_texts can reach")
+        obj = set_texts(obj, [], fixed=fixed)
+    return obj
+
+def set_bridge(obj, total, steps, values, labels=None, links=None, top_link=None):
+    """v2.214 (held8 B gap, H06): a drawn bridge (waterfall) of a total bar and the steps that build it up from the
+    baseline, each step starting where the one before ends (BearingPoint 170), set to new step values, one step more
+    or fewer included. total, steps: top-level part indices (numbered as elements(obj) lists them), steps left to
+    right; values: one per new step, in the order they stack. The total bar and the baseline stay; the steps share
+    the total's height in proportion to their values; the bars are spread evenly over the span from the total to the
+    last old step (narrowed if the pitch shrinks). labels: the label above each bar, total first (moved with its bar;
+    a new step copies the last label, emptied); links: the connectors from one step's top to the next (re-laid, copied
+    or dropped); top_link: the connector from the total's top to the last step (its end follows the last step).
+    Fill the new labels afterwards with set_texts. Raises ValueError when the steps do not stack on the total."""
+    obj = ungroup(obj); f = _frag(obj); kids = list(f)
+    if not steps or not values: raise ValueError("steps and values needed")
+    tb = _xfrm(kids[total]); S = [kids[i] for i in steps]; sb = [_xfrm(e) for e in S]
+    base = tb[1] + tb[3]; top = tb[1]; H = tb[3]
+    if abs(sb[0][1] + sb[0][3] - base) > 0.05 * H: raise ValueError("the first step does not stand on the total's baseline")
+    x_t = tb[0]; span = sb[-1][0] - x_t; n = len(values)
+    p_old = span / max(1, len(S)); p = span / n; wk = min(1.0, p / p_old)
+    ids = [int(c.get("id")) for c in f.iter(P + "cNvPr") if (c.get("id") or "").isdigit()]; nid = [max(ids + [1000]) + 1]
+    def copy_of(e, empty=False):
+        c = copy.deepcopy(e); cn = c.find(".//p:cNvPr", NS)
+        if cn is not None: cn.set("id", str(nid[0])); nid[0] += 1
+        if empty:
+            for t in c.iter(A + "t"): t.text = ""
+        e.addnext(c); return c
+    def fit(lst, m, empty=False):
+        lst = list(lst)
+        while len(lst) < m: lst.append(copy_of(lst[-1], empty))
+        for e in lst[m:]: e.getparent().remove(e)
+        return lst[:m]
+    Lb = [kids[i] for i in labels] if labels else None
+    lab_old = [_xfrm(e) for e in Lb] if Lb else None
+    bar_old = [tb] + sb
+    Ln = [kids[i] for i in links] if links else None
+    ln_old = [_xfrm(e) for e in Ln] if Ln else None
+    S = fit(S, n)
+    k = H / max(1e-9, sum(values)); y = base; new = []
+    for i, (e, v) in enumerate(zip(S, values)):
+        w = sb[min(i, len(sb) - 1)][2] * wk; x = x_t + (i + 1) * p
+        h = v * k; y -= h; _set_xfrm(e, x, y, w, h); new.append((x, y, w, h))
+    if Lb:
+        Lb = fit(Lb, n + 1, empty=True)
+        for j, e in enumerate(Lb):
+            ob = lab_old[min(j, len(lab_old) - 1)]; bo = bar_old[min(j, len(bar_old) - 1)]
+            bx = tb if j == 0 else new[j - 1]; dy = ob[1] - bo[1]
+            _set_xfrm(e, bx[0] + bx[2] / 2 - ob[2] / 2, bx[1] + dy, ob[2], ob[3])
+    def unhook(e):   # a re-laid connector keeps its place: no glue to shapes (renderers re-route glued ones)
+        c = e.find("p:nvCxnSpPr/p:cNvCxnSpPr", NS)
+        if c is not None:
+            for x in list(c): c.remove(x)
+    if Ln:
+        Ln = fit(Ln, max(0, n - 1))
+        for e in Ln: unhook(e)
+        for j, e in enumerate(Ln):
+            ob = ln_old[min(j, len(ln_old) - 1)]; a = bar_old[min(j + 1, len(bar_old) - 1)]; b2 = bar_old[min(j + 2, len(bar_old) - 1)]
+            s0 = new[j][0] + (ob[0] - a[0]) * wk; s1 = new[j + 1][0] + (ob[0] + ob[2] - b2[0]) * wk
+            _set_xfrm(e, s0, new[j][1], max(0, s1 - s0), ob[3])
+    if top_link is not None:
+        e = kids[top_link]; ob = _xfrm(e); last_old = bar_old[-1]; unhook(e)
+        s1 = new[-1][0] + (ob[0] + ob[2] - last_old[0]) * wk
+        _set_xfrm(e, ob[0], ob[1], max(0, s1 - ob[0]), ob[3])
     return _store(obj, f)
 
 def set_columns(obj, lines, labels, n):
@@ -2760,6 +2902,21 @@ def place(pptx_path, slide_no, obj, box_in, store_dir, keep_aspect=True, align="
         if not _filled(el) and ((words <= 3 if n_cjk else len(t_.split()) <= 3) or _one_line(el)) and not _drawn_lines(el):
             bp = el.find("p:txBody/a:bodyPr", NS)
             if bp is not None: bp.set("wrap", "none")
+    # v2.223 (held8 H02 B): a line laid out with tab stops whose last segment ends past the box's own width (Neptune
+    # 7's category axis "tier-1 .. tier-4": its last stop sits beyond the box) wraps, and its last label lands on the
+    # one before: a box holding such a row of short labels (three or more, none over three words) does not wrap, so
+    # each label stays at its stop
+    for el in frag.iter(P + "sp"):
+        _tb = _xfrm(el); _bp = el.find("p:txBody/a:bodyPr", NS)
+        if not _tb or _bp is None or _bp.get("wrap") == "none": continue
+        _tw = _tb[2] - int(_bp.get("lIns", 91440)) - int(_bp.get("rIns", 91440))
+        for p_ in el.iter(A + "p"):
+            _stops = [int(t.get("pos", 0)) for t in p_.iter(A + "tab")]
+            _segs = _para_text(p_).split("\t")
+            if not _stops or len([x for x in _segs if x.strip()]) < 3 or any(len(x.split()) > 3 for x in _segs): continue   # a row of short labels
+            _szs = [int(r.get("sz")) for r in p_.iter(A + "rPr") if r.get("sz")] or [1800]
+            if max(_stops) + _text_width(_segs[-1].strip(), max(_szs)) > _tw:
+                _bp.set("wrap", "none"); break
     for bp in frag.iter(A + "bodyPr"):        # a box that must not wrap must not resize either: LibreOffice 26 wraps a
         if bp.get("wrap") == "none":          # wrap="none" box that carries spAutoFit (C08 "Top priority", v2.88)
             for af in bp.findall("a:spAutoFit", NS): bp.replace(af, etree.Element(A + "noAutofit"))

@@ -1,0 +1,84 @@
+{
+ "size_in": [
+  14.042,
+  7.903
+ ],
+ "title": {
+  "text": "Pandoraissufferingfromarevenuegrowthdeclineafterfastgrowthin MainlandChinaasanewentranttothefragmentedfashionjewelrymark",
+  "left_in": 0.167,
+  "top_in": 0.378,
+  "box": [
+   0.167,
+   0.364,
+   12.782,
+   0.895
+  ],
+  "above": 0.298,
+  "pt": 26.0,
+  "bold": true,
+  "font": "Arial",
+  "colour": "FFFFFF"
+ },
+ "body": {
+  "median_pt": 12.0,
+  "min_pt": 8.0
+ },
+ "margins": {
+  "left_in": 0.086,
+  "right_in": 0.342
+ },
+ "fonts": {
+  "latin": [
+   "Arial",
+   "Arial MT"
+  ],
+  "ea": [],
+  "cjk": false
+ },
+ "source": {
+  "pt": 9.0,
+  "top_in": 7.615
+ },
+ "theme_colours": [
+  "000000",
+  "0000FF",
+  "1F497D",
+  "4BACC6",
+  "4F81BD",
+  "800080",
+  "8064A2",
+  "9BBB59",
+  "C0504D",
+  "EEECE1",
+  "F79646",
+  "FFFFFF"
+ ],
+ "render_colours": [
+  "0C0C0C",
+  "242424",
+  "246CB4",
+  "3C3C3C",
+  "3C5484",
+  "3C549C",
+  "3C84B4",
+  "543C3C",
+  "545454",
+  "546C9C",
+  "6C6C6C",
+  "848484",
+  "849CB4",
+  "9C9C9C",
+  "9CB4CC",
+  "9CB4E4",
+  "B4B4B4",
+  "B4B4CC",
+  "CCCCCC",
+  "CCCCE4",
+  "CCE4E4",
+  "E4CCCC",
+  "E4E4CC",
+  "E4E4E4",
+  "E4E4FC",
+  "FCFCCC"
+ ]
+}

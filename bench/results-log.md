@@ -86,3 +86,15 @@ The old columns continue (Pass and Standards counted with the old bar for every 
 | 2026-12-02 11:45 | after fix B1 cell style (7 cases, NOT official environment: 26.8.3.1 aarch64) | 7/7 (regression 7/7, capability 0/0) | 73/73 | 0.77 | 0.82 | 7/7 | 0/0 | – |
 | 2026-12-02 11:47 | after fix B2 one-line refill (7 cases, NOT official environment: 26.8.3.1 aarch64) | 7/7 (regression 7/7, capability 0/0) | 73/73 | 0.77 | 0.82 | 7/7 | 0/0 | – |
 | 2026-12-02 11:49 | after fix B3 map extend (7 cases, NOT official environment: 26.8.3.1 aarch64) | 7/7 (regression 7/7, capability 0/0) | 73/73 | 0.77 | 0.82 | 7/7 | 0/0 | – |
+| 2026-12-29 08:54 | bridge (7 cases, NOT official environment: 26.8.3.1 aarch64) | 7/7 (regression 7/7, capability 0/0) | 73/73 | 0.77 | 0.82 | 7/7 | 0/0 | – |
+| 2026-12-29 09:55 | tabs (7 cases, NOT official environment: 26.8.3.1 aarch64) | 4/7 (regression 4/7, capability 0/0) | 70/73 | 0.48 | 0.58 | 4/7 | 0/0 | – |
+| 2026-12-29 09:55 | base (7 cases, NOT official environment: 26.8.3.1 aarch64) | 7/7 (regression 7/7, capability 0/0) | 73/73 | 0.77 | 0.82 | 7/7 | 0/0 | – |
+| 2026-12-29 09:55 | tabs (7 cases, NOT official environment: 26.8.3.1 aarch64) | 4/7 (regression 4/7, capability 0/0) | 70/73 | 0.48 | 0.58 | 4/7 | 0/0 | – |
+| 2026-12-29 09:56 | tabs (7 cases, NOT official environment: 26.8.3.1 aarch64) | 7/7 (regression 7/7, capability 0/0) | 73/73 | 0.77 | 0.82 | 7/7 | 0/0 | – |
+| 2026-12-29 09:57 | tabs (7 cases, NOT official environment: 26.8.3.1 aarch64) | 7/7 (regression 7/7, capability 0/0) | 73/73 | 0.77 | 0.82 | 7/7 | 0/0 | – |
+| 2026-12-29 09:59 | clone (7 cases, NOT official environment: 26.8.3.1 aarch64) | 7/7 (regression 7/7, capability 0/0) | 73/73 | 0.77 | 0.82 | 7/7 | 0/0 | – |
+| 2026-12-29 10:01 | stretch (7 cases, NOT official environment: 26.8.3.1 aarch64) | 7/7 (regression 7/7, capability 0/0) | 73/73 | 0.77 | 0.82 | 7/7 | 0/0 | – |
+| 2026-12-29 11:21 | clone9 (7 cases, NOT official environment: 26.8.3.1 aarch64) | 7/7 (regression 7/7, capability 0/0) | 73/73 | 0.77 | 0.82 | 7/7 | 0/0 | – |
+| 2026-12-29 14:21 | c10 (7 cases, NOT official environment: 26.8.3.1 aarch64) | 7/7 (regression 7/7, capability 0/0) | 73/73 | 0.77 | 0.82 | 7/7 | 0/0 | – |
+| 2026-12-29 15:27 | q (7 cases, NOT official environment: 26.8.3.1 aarch64) | 7/7 (regression 7/7, capability 0/0) | 73/73 | 0.77 | 0.82 | 7/7 | 0/0 | – |
+| 2026-12-29 15:35 | c11 (7 cases, NOT official environment: 26.8.3.1 aarch64) | 7/7 (regression 7/7, capability 0/0) | 73/73 | 0.77 | 0.82 | 7/7 | 0/0 | – |

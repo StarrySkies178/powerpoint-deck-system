@@ -1,0 +1,92 @@
+[
+ {
+  "id": "H01-combo-chart-case24-cvcj",
+  "deck": "Case-2024-CVCJ-JORU-rebuilt",
+  "key": "case24-cvcj",
+  "slide": 4,
+  "object": "case24-cvcj-004",
+  "why": "native chart",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H02-stacked-chart-case19-bainology",
+  "deck": "Case-2019-Bainology",
+  "key": "case19-bainology",
+  "slide": 5,
+  "object": "case19-bainology-005",
+  "why": "table",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H03-driver-tree-del",
+  "deck": "Deloitte-timesaver",
+  "key": "del",
+  "slide": 43,
+  "object": "del-043",
+  "why": "connectors",
+  "original_from": "PowerPoint PDF export"
+ },
+ {
+  "id": "H04-gantt-case24-bstorm",
+  "deck": "Case-2024-BSTORM-DAJIA-rebuilt",
+  "key": "case24-bstorm",
+  "slide": 15,
+  "object": "case24-bstorm-015",
+  "why": "timeline",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H05-text-columns-rb",
+  "deck": "Roland-Berger-modules",
+  "key": "rb",
+  "slide": 216,
+  "object": "rb-216",
+  "why": "text-led",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H06-puzzle-rb",
+  "deck": "Roland-Berger-modules",
+  "key": "rb",
+  "slide": 399,
+  "object": "rb-399",
+  "why": "Chinese",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H07-chart-commentary-mck",
+  "deck": "McKinsey-frequently-used",
+  "key": "mck",
+  "slide": 282,
+  "object": "mck-282",
+  "why": "random",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H08-options-branch-case-harvester-lg",
+  "deck": "Case-2016-Harvester-LG-HH-expansion",
+  "key": "case-harvester-lg",
+  "slide": 16,
+  "object": "case-harvester-lg-016",
+  "why": "random",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H09-column-chart-case-littleboat-gree",
+  "deck": "Case-2017-LittleBoat-GREE-digital",
+  "key": "case-littleboat-gree",
+  "slide": 5,
+  "object": "case-littleboat-gree-005",
+  "why": "random",
+  "original_from": "LibreOffice render, real fonts"
+ },
+ {
+  "id": "H10-storytelling-rule-bcg",
+  "deck": "BCG-writing-clear-slides",
+  "key": "bcg",
+  "slide": 22,
+  "object": "bcg-022",
+  "why": "random",
+  "original_from": "LibreOffice render, real fonts"
+ }
+]

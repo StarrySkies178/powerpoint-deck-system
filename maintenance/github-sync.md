@@ -3,12 +3,14 @@
 The folder on the Mac is the source of truth. `github.com/StarrySkies178/powerpoint-deck-system` (private) is its mirror and full history.
 
 ## When
+- At the end of every work session, by the planner chat, even when the worker chats logged the changes (added 2026-12-30: versions 2.213 to 2.256 had waited on the Mac only).
 - After every applied change (end of `maintenance/learning-loop.md` "Applying an approved change").
 - After a deck is built and logged.
 - Weekly safety net: a scheduled task runs this file to catch hand edits (e.g. logos dropped into `Objects/`).
 
 ## How (Claude)
 0. Sign in for the sync on the Mac: `python3 scripts/work.py start "<your chat>" "GitHub sync" GITHUB`, or `add <id> GITHUB` if you are already signed in (`maintenance/working-together.md`). `CONFLICT` means another chat is syncing right now: wait for it to finish, then sync.
+0a. **Check that the repo is private, every time, before anything is uploaded.** Open it without signing in, e.g. `curl -s -o /dev/null -w "%{http_code}" https://github.com/StarrySkies178/powerpoint-deck-system` from the Mac (a plain, unauthenticated request): it must answer `404`, and `git fetch origin main` must still work. `200` means it is PUBLIC: stop, push nothing, tell Mike. *Why: on 2026-12-30 the repo was found public, although this file said private.*
 1. Attach the repo: `add_repo(owner="StarrySkies178", repo="powerpoint-deck-system", access="push")`, then clone it as the tool says (`git clone --depth 1 ...`).
 2. List the folder on the Mac (skip `.DS_Store` and `~$*` lock files), and stage every file with `device_stage_files` (max 50 paths per call). They land in `/mnt/user-data/uploads/Powerpoint/`.
 3. Mirror into the clone, so deletions and renames sync too: delete everything in the clone except `.git/`, `.gitignore` and `README.md`, then copy the staged folder in.
@@ -56,3 +58,4 @@ This is what the `deck-system` skill does when the Mac can't be reached.
 - **`_to_delete/`** holds files waiting for the user to delete (sessions can't delete in the folder). It is never synced.
 - **Many small files:** zip them on the Mac into `_to_delete/`, stage the zip, unzip into the clone. One call instead of ten.
 - **iCloud offloading (2026-11-23):** the folder sits in iCloud Drive, and macOS had removed 472 of 1,474 files from the Mac, some within an hour of being written. In the device shell such a file fails with `Resource deadlock avoided` (and a script that is itself offloaded runs as an empty file: no output, exit 0). The folder is now set to **Keep Downloaded** in Finder (right-click the Powerpoint folder), which stopped it. If the error comes back, the setting was lost: staging a file with `device_stage_files` downloads it again; then set Keep Downloaded once more.
+- **Faster way (2026-12-30):** compare the Mac with `git ls-tree -r -l` of the clone (size, then git blob hash for files with a newer date), pack only the changed files into zips of about 60 MB in `_to_delete/sync/` (`pack.py` there), stage 3 or 4 zips per call, unzip into the clone, then do the size check. 922 files, 697 MB, went across in under two minutes.

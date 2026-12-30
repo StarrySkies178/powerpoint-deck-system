@@ -1,0 +1,2 @@
+NOT OK
+Near-identical mimic, but broken text: last line "care products" runs over the footer rule and the title "A" is overlapped by a box

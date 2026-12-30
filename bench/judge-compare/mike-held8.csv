@@ -1,0 +1,10 @@
+case,verdict,reason
+H01-A,ok,
+H02-A,ok,
+H03-A,not ok,
+H04-A,ok,
+H05-A,ok,
+H07-A,not ok,
+H08-A,ok,
+H09-A,ok,
+H10-A,ok,

@@ -1,0 +1,84 @@
+{
+ "size_in": [
+  10.835,
+  7.5
+ ],
+ "title": {
+  "text": "Project",
+  "left_in": 0.804,
+  "top_in": 1.102,
+  "box": [
+   0.804,
+   1.102,
+   9.361,
+   0.722
+  ],
+  "above": 0,
+  "pt": 21.0,
+  "bold": true,
+  "font": "Arial",
+  "colour": "000000"
+ },
+ "body": {
+  "median_pt": 12.0,
+  "min_pt": 12.0
+ },
+ "margins": {
+  "left_in": 0.769,
+  "right_in": 0.633
+ },
+ "fonts": {
+  "latin": [
+   "Arial"
+  ],
+  "ea": [],
+  "cjk": false
+ },
+ "theme_colours": [
+  "000000",
+  "0000EE",
+  "0369A3",
+  "18A303",
+  "551A8B",
+  "8E03A3",
+  "A33E03",
+  "C9211E",
+  "C99C00",
+  "FFFFFF"
+ ],
+ "render_colours": [
+  "242424",
+  "246C6C",
+  "246C84",
+  "3C3C3C",
+  "3C6C84",
+  "545454",
+  "546C84",
+  "54849C",
+  "549CB4",
+  "6C6C6C",
+  "6C8484",
+  "6C9C9C",
+  "6C9CB4",
+  "6CB4B4",
+  "6CB4CC",
+  "848484",
+  "84849C",
+  "849C9C",
+  "849CB4",
+  "84B4B4",
+  "9C843C",
+  "9C9C6C",
+  "9C9C9C",
+  "9CB4B4",
+  "9CCCCC",
+  "B4B4B4",
+  "B4CCCC",
+  "B4CCE4",
+  "B4E4E4",
+  "CCCC9C",
+  "CCCCCC",
+  "CCE4E4",
+  "E4E4E4"
+ ]
+}

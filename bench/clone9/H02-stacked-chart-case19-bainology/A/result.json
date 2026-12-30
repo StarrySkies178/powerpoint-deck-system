@@ -1,0 +1,133 @@
+{
+ "id": "H02-stacked-chart-case19-bainology",
+ "passed": true,
+ "standards": [
+  {
+   "check": "slide size",
+   "ok": true,
+   "detail": "ref [14.042, 7.903] in, got [14.042, 7.903] in"
+  },
+  {
+   "check": "title position",
+   "ok": true,
+   "detail": "ref left 0.17 top 0.48; got left 0.17 top 0.48 in"
+  },
+  {
+   "check": "title size",
+   "ok": true,
+   "detail": "ref 26.0 pt, got 26.0 pt"
+  },
+  {
+   "check": "title bold",
+   "ok": true,
+   "detail": "ref True, got True"
+  },
+  {
+   "check": "title colour",
+   "ok": true,
+   "detail": "ref #FFFFFF, got #FFFFFF (ΔE 0)"
+  },
+  {
+   "check": "title font",
+   "ok": true,
+   "detail": "ref Arial, got Arial"
+  },
+  {
+   "check": "body text size",
+   "ok": true,
+   "detail": "ref median 12.0 / min 8.0 pt; got 12.0 / 8.0 pt"
+  },
+  {
+   "check": "fonts",
+   "ok": true,
+   "detail": "ref ['Arial', 'Arial MT'], got ['Arial', 'Arial MT']"
+  },
+  {
+   "check": "body margins",
+   "ok": true,
+   "detail": "ref L 0.09 R 0.34; got L 0.09 R 0.34 in"
+  },
+  {
+   "check": "colours",
+   "ok": true,
+   "detail": "all colours in the reference palette"
+  },
+  {
+   "check": "source line",
+   "ok": true,
+   "detail": "ref 9.0 pt at 7.62 in; got 9.0 pt at 7.62 in"
+  }
+ ],
+ "layout": 1.0,
+ "visual": 1.0,
+ "n_std": 11,
+ "n_std_ok": 11,
+ "candidate": {
+  "size_in": [
+   14.042,
+   7.903
+  ],
+  "title": {
+   "text": "Pandoraissufferingfromarevenuegrowthdeclineafterfastgrowthin MainlandChinaasanewentranttothefragmentedfashionjewelrymark",
+   "left_in": 0.167,
+   "top_in": 0.483,
+   "box": [
+    0.167,
+    0.364,
+    12.782,
+    0.895
+   ],
+   "above": 0.298,
+   "pt": 26.0,
+   "bold": true,
+   "font": "Arial",
+   "colour": "FFFFFF"
+  },
+  "body": {
+   "median_pt": 12.0,
+   "min_pt": 8.0
+  },
+  "margins": {
+   "left_in": 0.086,
+   "right_in": 0.342
+  },
+  "fonts": {
+   "latin": [
+    "Arial",
+    "Arial MT"
+   ],
+   "ea": [],
+   "cjk": false
+  },
+  "source": {
+   "pt": 9.0,
+   "top_in": 7.615
+  },
+  "theme_colours": [
+   "000000",
+   "0000FF",
+   "1F497D",
+   "4BACC6",
+   "4F81BD",
+   "800080",
+   "8064A2",
+   "9BBB59",
+   "C0504D",
+   "EEECE1",
+   "F79646",
+   "FFFFFF"
+  ],
+  "render_colours": [
+   "E4E4E4",
+   "3C549C",
+   "CCCCCC",
+   "3C5484",
+   "B4B4B4",
+   "9C9C9C",
+   "CCE4E4",
+   "546C9C",
+   "9CB4CC",
+   "CCCCE4"
+  ]
+ }
+}

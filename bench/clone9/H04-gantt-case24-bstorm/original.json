@@ -1,0 +1,81 @@
+{
+ "size_in": [
+  13.333,
+  7.5
+ ],
+ "title": {
+  "text": "Implementation: The POP strategy should be properly implemented, withactions taken to mitigate potential risks",
+  "left_in": 0.426,
+  "top_in": 0.077,
+  "box": [
+   0.426,
+   0.077,
+   12.092,
+   0.868
+  ],
+  "above": 0,
+  "pt": 26.0,
+  "bold": true,
+  "font": "Arial",
+  "colour": "010102"
+ },
+ "body": {
+  "median_pt": 13.5,
+  "min_pt": 9.5
+ },
+ "margins": {
+  "left_in": 0.0,
+  "right_in": 0.352
+ },
+ "fonts": {
+  "latin": [
+   "Arial"
+  ],
+  "ea": [],
+  "cjk": false
+ },
+ "source": {
+  "pt": 8.5,
+  "top_in": 7.319
+ },
+ "theme_colours": [
+  "000000",
+  "0000FF",
+  "1F497D",
+  "4BACC6",
+  "4F81BD",
+  "800080",
+  "8064A2",
+  "9BBB59",
+  "C0504D",
+  "EEECE1",
+  "F79646",
+  "FFFFFF"
+ ],
+ "render_colours": [
+  "0C0C0C",
+  "242424",
+  "3C3C3C",
+  "54543C",
+  "545454",
+  "6C6C6C",
+  "848484",
+  "9C8484",
+  "9C9C84",
+  "9C9C9C",
+  "B40C0C",
+  "B4240C",
+  "B42424",
+  "B49C9C",
+  "B4B49C",
+  "B4B4B4",
+  "CCB4B4",
+  "CCCCCC",
+  "E49C9C",
+  "E4B4B4",
+  "E4CCCC",
+  "E4CCE4",
+  "E4E4E4",
+  "FCE4E4"
+ ]
+}

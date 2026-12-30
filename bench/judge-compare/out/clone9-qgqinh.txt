@@ -1,0 +1,2 @@
+NOT OK
+broken text: top nav labels wrap into the title band, legend "class" overlaps the section 2 header, donut labels spill onto the rings, and the text box and footer are cut off

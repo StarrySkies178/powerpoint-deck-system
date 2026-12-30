@@ -1,0 +1,85 @@
+{
+ "size_in": [
+  13.333,
+  7.5
+ ],
+ "title": {
+  "text": "Competitive Analysis: The whole market is very prospective; the communitycare and mid-end service may become the blue oc",
+  "left_in": 0.213,
+  "top_in": 0.146,
+  "box": [
+   0.213,
+   0.146,
+   12.055,
+   0.792
+  ],
+  "above": 0,
+  "pt": 26.0,
+  "bold": false,
+  "font": "Arial",
+  "colour": "000000"
+ },
+ "body": {
+  "median_pt": 14.5,
+  "min_pt": 6.0
+ },
+ "margins": {
+  "left_in": 0.0,
+  "right_in": 0.009
+ },
+ "fonts": {
+  "latin": [
+   "Arial"
+  ],
+  "ea": [],
+  "cjk": false
+ },
+ "source": {
+  "pt": 10.0,
+  "top_in": 7.27
+ },
+ "theme_colours": [
+  "000000",
+  "0000FF",
+  "1F497D",
+  "4BACC6",
+  "4F81BD",
+  "800080",
+  "8064A2",
+  "9BBB59",
+  "C0504D",
+  "EEECE1",
+  "F79646",
+  "FFFFFF"
+ ],
+ "render_colours": [
+  "3C2424",
+  "545454",
+  "6C6C6C",
+  "848484",
+  "9C0C0C",
+  "9C240C",
+  "9C243C",
+  "9C9C84",
+  "9C9C9C",
+  "B42424",
+  "B43C24",
+  "B43C3C",
+  "B45454",
+  "B48484",
+  "B49C9C",
+  "B4B49C",
+  "B4B4B4",
+  "CC6C6C",
+  "CC9C9C",
+  "CCB49C",
+  "CCB4B4",
+  "CCCCCC",
+  "E4B4B4",
+  "E4CCCC",
+  "E4CCE4",
+  "E4E4E4",
+  "FCCCCC",
+  "FCE4E4"
+ ]
+}

@@ -1,0 +1,2 @@
+NOT OK
+faithful mimic overall, but both "... weeks" labels wrap onto two lines with "weeks" jammed against the box bottom edge

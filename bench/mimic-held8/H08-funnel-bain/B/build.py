@@ -20,6 +20,10 @@ ob = O.set_texts(ob, [["Fits the mandate", "140 pass", "Stage"],
                       ["Beats peer returns", "38 pass", "DPI"],
                       ["Fair fees and terms", "12 pass", "LPA"]],
                  fixed={"Filter 2": "Strategy", "Filter 3": "Returns", "Filter 4": "Terms"})
+# v2.225 (coordinator, tuning after the held run): the three filters fill the 4-filter drawing's span again
+L0, R0 = O.flow_span(O.get(STORE, "bain-077")); L1, _ = O.flow_span(ob)
+ob = O.stretch_flow(ob, (R0 - L0) / E)
+L2, _ = O.flow_span(ob)
 X, Y, W, H = [v / E for v in ob["bbox"]]
-O.place(OUT, 1, ob, (X0 + (W0 - W) / 2, Y, W, H), STORE, colours="original", fonts="original")
-print("placed", ob["id"], round(X0 + (W0 - W) / 2, 2), round(Y, 2), round(W, 2), round(H, 2))
+O.place(OUT, 1, ob, (X + (L0 - L2) / E, Y, W, H), STORE, colours="original", fonts="original")
+print("placed", ob["id"], round(X + (L0 - L2) / E, 2), round(Y, 2), round(W, 2), round(H, 2))

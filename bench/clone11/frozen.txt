@@ -1,0 +1,5 @@
+Frozen before the pick, 2026-12-29T15:35:21+00:00
+f8bbe2f12bb7cf460dd6be6a16d4e56a  Generators/slideclone.py
+f692032b61e50f6254c15d95291522fb  scripts/test_slideclone.py
+f4c0d6a13956ef49dd1ebc5fc574c962  bench/scripts/pick_heldout.py
+edba7301fd473cecb0f5c69b500de169  bench/clone11/rule.md

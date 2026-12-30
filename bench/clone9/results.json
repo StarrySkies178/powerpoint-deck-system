@@ -1,0 +1,152 @@
+{
+ "H01-combo-chart-case24-cvcj": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [
+   "(a) text overlaps: '1%' and '3%'",
+   "(a) text overlaps: '3%' and '7%'",
+   "(b) one-line label wrapped onto 2 lines: 'High, most above 90%'"
+  ],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 1.0,
+  "floor": 0.867,
+  "std": "11/11"
+ },
+ "H02-stacked-chart-case19-bainology": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [
+   "(a) text overlaps: 'entry-luxury' and 'Group'",
+   "(a) text overlaps: 'entry-luxury' and 'took'",
+   "(a) text overlaps: 'entry-luxury' and 'control'",
+   "(a) text runs outside its box 'object 121': 1. 1",
+   "(a) text runs outside its box 'object 7': 2. 2",
+   "(a) text runs outside its box 'object 76': 3",
+   "(b) one-line label wrapped onto 2 lines: '2015-2023E Mainland China Jewelry Market Size USD '"
+  ],
+  "B": "built",
+  "handover_B": [
+   "(a) text runs outside its box 'object 121': 1. 1",
+   "(a) text runs outside its box 'object 7': 2. 2",
+   "(a) text runs outside its box 'object 76': 3",
+   "(b) one-line label wrapped onto 2 lines: '4'",
+   "(b) one-line label wrapped onto 2 lines: ' 97.4  103.7'",
+   "(b) one-line label wrapped onto 2 lines: '2016-2024E Mainland China Jewelry Market Size EUR '"
+  ],
+  "layout_raw": 1.0,
+  "floor": 0.777,
+  "std": "11/11"
+ },
+ "H03-driver-tree-del": {
+  "original_from": "PowerPoint PDF export",
+  "A": "built",
+  "handover_A": [
+   "(a) text runs outside its box 'Rectangle 4': text)"
+  ],
+  "B": "built",
+  "handover_B": [
+   "(a) text runs outside its box 'Rectangle 3': Revenue",
+   "(a) text runs outside its box 'Rectangle 6': Price"
+  ],
+  "layout_raw": 0.9947,
+  "floor": 0.32,
+  "std": "10/10"
+ },
+ "H04-gantt-case24-bstorm": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 1.0,
+  "floor": 0.731,
+  "std": "11/11"
+ },
+ "H05-text-columns-rb": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [
+   "(a) text runs outside its box '': 1"
+  ],
+  "B": "built",
+  "handover_B": [
+   "(a) text runs outside its box '': 1",
+   "(b) one-line label wrapped onto 2 lines: '10 weeks'"
+  ],
+  "layout_raw": 0.9969,
+  "floor": 0.526,
+  "std": "10/10"
+ },
+ "H06-puzzle-rb": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 0.9967,
+  "floor": 0.469,
+  "std": "6/6"
+ },
+ "H07-chart-commentary-mck": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 0.7122,
+  "floor": 0.242,
+  "std": "10/10"
+ },
+ "H08-options-branch-case-harvester-lg": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [
+   "(b) one-line label wrapped onto 2 lines: 'Source:Company website, Harvester analysis'",
+   "(b) one-line label wrapped onto 2 lines: 'Product strategy'"
+  ],
+  "B": "built",
+  "handover_B": [
+   "(b) one-line label wrapped onto 2 lines: 'Source: Company reports, Harvester estimates'",
+   "(b) one-line label wrapped onto 2 lines: 'Growth strategy'"
+  ],
+  "layout_raw": 1.0,
+  "floor": 0.804,
+  "std": "11/11"
+ },
+ "H09-column-chart-case-littleboat-gree": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [
+   "(a) text overlaps: 'Overview' and 'Potential'",
+   "(a) text overlaps: 'intelligentization' and 'have'",
+   "(a) text overlaps: 'intelligentization' and 'larger'",
+   "(a) text overlaps: 'class' and 'into'",
+   "(b) one-line label wrapped onto 2 lines: 'Rich class\tMiddle wealthy class\tMiddle class'",
+   "(b) one-line label wrapped onto 2 lines: 'Low-income class'",
+   "(b) one-line label wrapped onto 2 lines: 'Market Analysis: Market Overview'",
+   "(b) one-line label wrapped onto 2 lines: 'Strategy 1: Omni-channel\tStrategy 2: Product intel'",
+   "(h?) 3 run(s) in Calibri where the original has Arial MT, e.g. '2011' (a note: does not fail the check)",
+   "(h?) 1 run(s) in Calibri where the original has Arial, e.g. 'price' (a note: does not fail the check)"
+  ],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 1.0,
+  "floor": 0.703,
+  "std": "10/10"
+ },
+ "H10-storytelling-rule-bcg": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [
+   "(a) text overlaps: 'Example' and 'Example'"
+  ],
+  "B": "built",
+  "handover_B": [
+   "(a) text overlaps: 'Sample' and 'Sample'"
+  ],
+  "layout_raw": 0.9524,
+  "floor": 0.214,
+  "std": "11/11"
+ }
+}

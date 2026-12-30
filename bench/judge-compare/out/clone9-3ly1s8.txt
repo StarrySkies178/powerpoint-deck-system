@@ -1,0 +1,2 @@
+NOT OK
+Charts broken: first drawn as a black blob, second empty, other two replaced by line charts with squashed overlapping labels

@@ -1,0 +1,2 @@
+NOT OK
+"Geography" broken across two lines; Revenue box left empty (no $) and $$$ and bottle tops dropped from the icons

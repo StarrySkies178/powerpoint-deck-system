@@ -1,0 +1,50 @@
+{
+ "id": "H02-stacked-chart-case19-bainology",
+ "deck": "Case-2019-Bainology",
+ "slide": 5,
+ "kind": "stacked-chart",
+ "suite": "held-out",
+ "palette": "deck",
+ "floor": {
+  "layout": 0.777,
+  "visual": 0.674,
+  "others": [
+   24,
+   13,
+   16,
+   25,
+   21,
+   2,
+   19,
+   12
+  ],
+  "deck_colours": [
+   "0C0C0C",
+   "242424",
+   "246CB4",
+   "3C3C3C",
+   "3C5484",
+   "3C549C",
+   "3C84B4",
+   "543C3C",
+   "545454",
+   "546C9C",
+   "6C6C6C",
+   "848484",
+   "849CB4",
+   "9C9C9C",
+   "9CB4E4",
+   "B4B4B4",
+   "B4B4CC",
+   "CCCCCC",
+   "CCCCE4",
+   "CCE4E4",
+   "E4CCCC",
+   "E4E4CC",
+   "E4E4E4",
+   "E4E4FC",
+   "FCFCCC"
+  ]
+ },
+ "skip_checks": []
+}

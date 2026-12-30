@@ -1,0 +1,150 @@
+{
+ "H01-combo-chart-case24-cvcj": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [
+   "(a) text overlaps: '1%' and '3%'",
+   "(a) text overlaps: '3%' and '7%'",
+   "(f) no text where the original has 'Low-end' (at 7.06, 1.70 in)",
+   "(f) no text where the original has 'Mid-end' (at 9.22, 1.70 in)",
+   "(f) no text where the original has 'High-end' (at 11.40, 1.70 in)",
+   "(f) no text where the original has 'More than 8000 yuan' (at 10.95, 2.28 in)",
+   "(f) no text where the original has 'Less than 4000 yuan' (at 6.61, 2.29 in)",
+   "(f) no text where the original has '8000 yuan' (at 9.51, 2.30 in)",
+   "(f) no text where the original has 'Hardware and' (at 9.03, 2.73 in)",
+   "(f) no text where the original has 'Hardware' (at 5.43, 2.97 in)",
+   "(f) no text where the original has 'mostly villas.' (at 11.27, 3.19 in)",
+   "(f) no text where the original has 'Occupancy' (at 5.36, 3.65 in)",
+   "(f) no text where the original has 'High, most above 90%' (at 8.67, 3.65 in)",
+   "(f) no text where the original has 'Low, about 30%' (at 11.18, 3.66 in)",
+   "(f) no text where the original has 'Obvious brand effect:' (at 8.64, 4.20 in)",
+   "(f) no text where the original has 'Features' (at 5.46, 4.33 in)",
+   "(f) no text where the original has 'hard to get a bed' (at 8.86, 4.46 in)",
+   "(f) no text where the original has 'Community care' (at 1.44, 4.81 in)",
+   "(f) no text where the original has 'Institutional care' (at 3.26, 4.81 in)",
+   "(f) no text where the original has 'Typical' (at 5.61, 5.17 in)",
+   "(f) no text where the original has 'Our Client' (at 8.72, 5.81 in)",
+   "(f) no text where the original has 'Huge scale' (at 9.11, 6.14 in)",
+   "(f) no text where the original has 'and so on' (at 6.94, 6.15 in)",
+   "(g) 3 of the original's 8 connector lines are missing"
+  ],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 0.4148,
+  "floor": 0.867,
+  "std": "10/11"
+ },
+ "H02-stacked-chart-case19-bainology": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [
+   "(a) text overlaps: 'entry-luxury' and 'Group'",
+   "(a) text overlaps: 'entry-luxury' and 'took'",
+   "(a) text overlaps: 'entry-luxury' and 'control'",
+   "(a) text runs outside its box 'object 121': 1. 1",
+   "(a) text runs outside its box 'object 7': 2. 2",
+   "(a) text runs outside its box 'object 76': 3",
+   "(b) one-line label wrapped onto 2 lines: '2015-2023E Mainland China Jewelry Market Size USD '"
+  ],
+  "B": "built",
+  "handover_B": [
+   "(a) text runs outside its box 'object 121': 1.",
+   "(a) text runs outside its box 'object 7': 2."
+  ],
+  "layout_raw": 1.0,
+  "floor": 0.777,
+  "std": "11/11"
+ },
+ "H03-driver-tree-del": {
+  "original_from": "PowerPoint PDF export",
+  "A": "built",
+  "handover_A": [],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 0.959,
+  "floor": 0.32,
+  "std": "10/10"
+ },
+ "H04-gantt-case24-bstorm": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [
+   "(h?) 79 run(s) in Calibri where the original has Arial, e.g. 'Risk' (a note: does not fail the check)"
+  ],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 0.8913,
+  "floor": 0.731,
+  "std": "10/11"
+ },
+ "H05-text-columns-rb": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 1.0,
+  "floor": 0.526,
+  "std": "10/10"
+ },
+ "H06-puzzle-rb": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 1.0,
+  "floor": 0.469,
+  "std": "4/6"
+ },
+ "H07-chart-commentary-mck": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 0.9799,
+  "floor": 0.242,
+  "std": "10/10"
+ },
+ "H08-options-branch-case-harvester-lg": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 1.0,
+  "floor": 0.804,
+  "std": "11/11"
+ },
+ "H09-column-chart-case-littleboat-gree": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [
+   "(a) text overlaps: 'Overview' and 'Potential'",
+   "(b) one-line label wrapped onto 2 lines: 'Market Analysis: Market Overview'",
+   "(f) no text where the original has 'Strategy 1: Omni-channel\tStrategy 2: Product intel' (at 6.54, 0.06 in)",
+   "(h?) 1 run(s) in Calibri where the original has Arial, e.g. 'price' (a note: does not fail the check)",
+   "(h?) 3 run(s) in Calibri where the original has Arial MT, e.g. '2011' (a note: does not fail the check)"
+  ],
+  "B": "built",
+  "handover_B": [],
+  "layout_raw": 0.9979,
+  "floor": 0.703,
+  "std": "10/10"
+ },
+ "H10-storytelling-rule-bcg": {
+  "original_from": "LibreOffice render, real fonts",
+  "A": "built",
+  "handover_A": [
+   "(a) text overlaps: 'Example' and 'Example'"
+  ],
+  "B": "built",
+  "handover_B": [
+   "(a) text overlaps: 'Example' and 'Example'"
+  ],
+  "layout_raw": 0.9169,
+  "floor": 0.214,
+  "std": "11/11"
+ }
+}
